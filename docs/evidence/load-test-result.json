@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-11T15:37:28.887Z",
+  "node": "v24.18.1",
+  "users": 600,
+  "levels": [
+    {
+      "concurrency": 50,
+      "users": 600,
+      "seconds": 6.3,
+      "flowsPerSecond": 95,
+      "coupon": 155,
+      "poolUnavailable": 445,
+      "other": 0,
+      "httpErrors": 0,
+      "latencyMs": {
+        "terms": {
+          "p50": 37,
+          "p95": 190,
+          "p99": 201,
+          "max": 246
+        },
+        "accept": {
+          "p50": 69,
+          "p95": 164,
+          "p99": 188,
+          "max": 209
+        },
+        "verify": {
+          "p50": 106,
+          "p95": 177,
+          "p99": 202,
+          "max": 240
+        },
+        "me": {
+          "p50": 66,
+          "p95": 132,
+          "p99": 146,
+          "max": 159
+        },
+        "draw": {
+          "p50": 124,
+          "p95": 253,
+          "p99": 393,
+          "max": 406
+        },
+        "results": {
+          "p50": 63,
+          "p95": 122,
+          "p99": 184,
+          "max": 220
+        }
+      }
+    },
+    {
+      "concurrency": 100,
+      "users": 600,
+      "seconds": 5.7,
+      "flowsPerSecond": 106,
+      "coupon": 0,
+      "poolUnavailable": 600,
+      "other": 0,
+      "httpErrors": 0,
+      "latencyMs": {
+        "terms": {
+          "p50": 98,
+          "p95": 125,
+          "p99": 141,
+          "max": 145
+        },
+        "accept": {
+          "p50": 94,
+          "p95": 142,
+          "p99": 163,
+          "max": 179
+        },
+        "verify": {
+          "p50": 239,
+          "p95": 285,
+          "p99": 313,
+          "max": 331
+        },
+        "me": {
+          "p50": 134,
+          "p95": 170,
+          "p99": 184,
+          "max": 186
+        },
+        "draw": {
+          "p50": 204,
+          "p95": 310,
+          "p99": 334,
+          "max": 347
+        },
+        "results": {
+          "p50": 161,
+          "p95": 215,
+          "p99": 221,
+          "max": 228
+        }
+      }
+    },
+    {
+      "concurrency": 200,
+      "users": 600,
+      "seconds": 5.7,
+      "flowsPerSecond": 106,
+      "coupon": 0,
+      "poolUnavailable": 600,
+      "other": 0,
+      "httpErrors": 0,
+      "latencyMs": {
+        "terms": {
+          "p50": 173,
+          "p95": 305,
+          "p99": 325,
+          "max": 337
+        },
+        "accept": {
+          "p50": 199,
+          "p95": 285,
+          "p99": 301,
+          "max": 306
+        },
+        "verify": {
+          "p50": 403,
+          "p95": 517,
+          "p99": 564,
+          "max": 574
+        },
+        "me": {
+          "p50": 296,
+          "p95": 334,
+          "p99": 359,
+          "max": 377
+        },
+        "draw": {
+          "p50": 425,
+          "p95": 558,
+          "p99": 805,
+          "max": 812
+        },
+        "results": {
+          "p50": 331,
+          "p95": 444,
+          "p99": 473,
+          "max": 482
+        }
+      }
+    }
+  ],
+  "integrity": {
+    "stockBefore": 155,
+    "couponsReportedByClients": 155,
+    "newDrawRows": 155,
+    "stockRemainingNow": 0,
+    "negativeStockRows": 0,
+    "overUsedEligibilities": 0,
+    "duplicateChanceRows": 0,
+    "usedChancesVsDraws": 0,
+    "serverErrors": 0,
+    "stockDeltaEqualsCoupons": true
+  },
+  "note": "Local single machine, app + DB + load generator on the same host. Informational only; no approved peak target (D09).",
+  "importMs": 631,
+  "imported": 1800
+}

@@ -1,0 +1,51 @@
+{
+  "name": "seasonal-reward-campaign",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "demo:dev": "cross-env APP_TARGET=demo next dev -p 3200",
+    "demo:build": "cross-env APP_TARGET=demo next build",
+    "demo:start": "cross-env APP_TARGET=demo next start -p 3200",
+    "db:start": "node scripts/db-start.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:seed": "node --conditions=react-server --import tsx scripts/seed.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
+    "test": "node scripts/vitest.mjs run",
+    "test:unit": "node scripts/vitest.mjs run tests/unit",
+    "test:integration": "node scripts/vitest.mjs run tests/integration",
+    "test:e2e": "npm run build && npm run demo:build && playwright test",
+    "test:load": "node scripts/load-test.mjs",
+    "verify:artifact": "node scripts/verify-artifact.mjs"
+  },
+  "dependencies": {
+    "@fontsource/kanit": "^5.3.1",
+    "exceljs": "^4.4.0",
+    "next": "^16.5.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "cross-env": "^10.1.0",
+    "embedded-postgres": "^18.7.0-beta.19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}

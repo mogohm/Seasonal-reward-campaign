@@ -1,0 +1,46 @@
+ID,Area,Scenario,Expected,Priority
+T01,Terms,Direct verify before acceptance,Reject server-side,P0
+T02,Terms,Accept old terms after version changes,Require new version,P0
+T03,Verify,ID matches different phone,Generic rejection,P0
+T04,Verify,Leading zeros and +66 phone,Exact ID and normalized phone match,P0
+T05,Verify,Invalid phone or rate limit,Generic error and throttling,P0
+T06,Campaign,Before start or after end,No new draws,P0
+T07,Campaign,Missing approved config,Activation rejected,P0
+T08,Draw,Locked inactive or stock zero,Excluded from pool,P0
+T09,Draw,All rewards unavailable,No chance consumed,P0
+T10,Draw,Two customers race for last stock,At most one gets final stock; never negative,P0
+T11,Draw,Double tap same intent,One draw one decrement,P0
+T12,Draw,Two tabs different keys same intent,Same committed outcome,P0
+T13,Draw,Retry after response lost,Same result and reference,P0
+T14,Draw,Inject exception before commit,All mutations rolled back,P0
+T15,Draw,Replay stale intent when another chance available,Return old draw; no new allocation,P0
+T16,Draw,Multiple chances with explicit next action,Exactly one draw per chance,P0
+T17,Draw,Admin changes config concurrently,Consistent version and snapshot,P0
+T18,Draw,Approved no reward mode,Explicit outcome and no stock decrement,P1
+T19,History,Session expires or wrong owner reference,No result disclosure,P0
+T20,History,Campaign ended after committed result,Verified recovery allowed per approved retention policy,P0
+T21,Import,Multiple CSV and XLSX files,Preview with correct mapping and counts,P1
+T22,Import,ID numeric Excel lost leading zero,Flag row; do not reconstruct guessed ID,P0
+T23,Import,Same file reimport,No duplicated rights,P0
+T24,Import,Same ID different phone,Conflict no overwrite,P0
+T25,Import,Existing used chances,Preserve history and used counter,P0
+T26,Import,Malicious formulas or oversized file,Reject safely,P0
+T27,Admin,Unauthorized role tries change stock,403 and no mutation,P0
+T28,Admin,Stale expected version,Conflict no lost update,P1
+T29,Claim,Concurrent CS claim,Only allowed transition; one fulfillment record,P0
+T30,Claim,Cancel with reason,Audited; no automatic stock return,P0
+T31,Claim,Screenshot alone or forged reference,CS verifies real DB record,P0
+T32,Export,Formula injection and role restrictions,Safe output and audit; unauthorized rejected,P0
+T33,Demo,Forced reward request in production,Endpoint absent or rejected without side effect,P0
+T34,Demo,Mock reset replay and capture,No prod writes; simulation watermark remains,P0
+T35,Privacy,Inspect URLs logs analytics cache,No full phone or ID in public data,P0
+T36,UI,390x844 and 360x740 six screens,No horizontal overflow; data accessible,P1
+T37,UI,iOS Safari Android Chrome tablet desktop,Flow and responsive layout usable,P1
+T38,UI,Keyboard and reduced motion,All controls reachable and result works,P1
+T39,UI,Network failure during draw,Recovery instead of reroll,P0
+T40,Load,Approved concurrent peak,Measured latency errors and invariants meet approved threshold,P0
+T41,Security,CSRF XSS SQL injection auth bypass,Rejected or escaped; no leakage,P0
+T42,Dashboard,Compare aggregate with committed rows,Counts reconcile and no PII,P1
+T43,Theme,Switch seasonal manifest,Core flow unaffected,P1
+T44,Deployment,Production build inspect,No demo routes or fake secrets,P0
+T45,Claim,Actual CS URL and terms unset,Production activation fails,P0

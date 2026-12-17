@@ -1,0 +1,7 @@
+concurrency 50: 600 flows in 6.3s (95/s) coupon=155 poolUnavailable=445 other=0 errors=0 | draw p50=124ms p95=253ms p99=393ms | verify p95=177ms
+concurrency 100: 600 flows in 5.7s (106/s) coupon=0 poolUnavailable=600 other=0 errors=0 | draw p50=204ms p95=310ms p99=334ms | verify p95=285ms
+concurrency 200: 600 flows in 5.7s (106/s) coupon=0 poolUnavailable=600 other=0 errors=0 | draw p50=425ms p95=558ms p99=805ms | verify p95=517ms
+integrity: {"stockBefore":155,"couponsReportedByClients":155,"newDrawRows":155,"stockRemainingNow":0,"negativeStockRows":0,"overUsedEligibilities":0,"duplicateChanceRows":0,"usedChancesVsDraws":0,"serverErrors":0,"stockDeltaEqualsCoupons":true}
+LOAD RUN: integrity OK (performance numbers are informational — no approved target)
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.
+load test exit 0

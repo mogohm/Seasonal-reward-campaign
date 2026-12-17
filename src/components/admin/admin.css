@@ -1,0 +1,51 @@
+/* Back office: desktop-first, neutral content surface, deep purple sidebar. No decorative animation. */
+.ad { --bg: #f7f5fa; --panel: #fff; --line: #e3dcec; --ink: #21172d; --muted: #645a70; --brand: #5b2a86; --brand-dark: #2a1245; --ok: #17693a; --warn: #8a5a00; --bad: #a3203a;
+  min-height: 100dvh; display: grid; grid-template-columns: 232px minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 14.5px/1.5 Kanit, 'Segoe UI', Tahoma, sans-serif; }
+.ad *, .ad *::before, .ad *::after { box-sizing: border-box; }
+.ad h1 { font-size: 22px; margin: 0; } .ad h2 { font-size: 17px; margin: 0 0 10px; } .ad h3 { font-size: 15px; margin: 0 0 8px; } .ad p { margin: 0 0 8px; }
+.ad-side { background: var(--brand-dark); color: #efe6f8; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100dvh; overflow-y: auto; }
+.ad-side .brand { font-weight: 700; font-size: 16px; padding: 4px 10px 14px; line-height: 1.3; }
+.ad-side a { color: #e6d9f3; text-decoration: none; padding: 9px 12px; border-radius: 9px; display: block; min-height: 40px; }
+.ad-side a:hover { background: rgba(255, 255, 255, .08); } .ad-side a[aria-current='page'] { background: #6d37a0; color: #fff; font-weight: 500; }
+.ad-side .foot { margin-top: auto; font-size: 13px; padding: 10px; border-top: 1px solid rgba(255, 255, 255, .15); display: grid; gap: 8px; overflow-wrap: anywhere; }
+.ad-main { min-width: 0; display: flex; flex-direction: column; }
+.ad-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.ad-top select { min-width: 240px; }
+.ad-content { padding: 22px 24px 60px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; }
+.ad-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; max-width: 100%; }
+.ad-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .ad-row.end { justify-content: flex-end; } .ad-row.between { justify-content: space-between; }
+.ad-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.ad-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.ad-kpi b { display: block; font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; } .ad-kpi span { color: var(--muted); font-size: 13px; }
+.ad-muted { color: var(--muted); font-size: 13px; }
+.ad table { width: 100%; border-collapse: collapse; font-size: 14px; } .ad-scroll { overflow-x: auto; }
+.ad th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 2px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+.ad td { border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; overflow-wrap: anywhere; } .ad td.num, .ad th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ad tr.click { cursor: pointer; } .ad tr.click:hover td { background: #faf6fd; }
+.ad button, .ad .btn { font: inherit; min-height: 38px; padding: 7px 14px; border-radius: 9px; border: 1px solid #b9a7cb; background: #fff; color: var(--brand); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.ad button.primary { background: var(--brand); border-color: var(--brand); color: #fff; } .ad button.danger { background: #fff; border-color: var(--bad); color: var(--bad); }
+.ad button:disabled { opacity: .5; cursor: not-allowed; } .ad button.link { border: 0; background: none; padding: 0; min-height: 0; text-decoration: underline; }
+.ad input, .ad select, .ad textarea { font: inherit; min-height: 38px; padding: 7px 10px; border: 1px solid #b9a7cb; border-radius: 9px; background: #fff; color: var(--ink); max-width: 100%; }
+.ad textarea { width: 100%; min-height: 84px; resize: vertical; } .ad input[type='checkbox'] { min-height: 0; width: 18px; height: 18px; }
+.ad :focus-visible { outline: 3px solid #c69a2b; outline-offset: 2px; }
+.ad label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .ad label.f > input, .ad label.f > select, .ad label.f > textarea { color: var(--ink); width: 100%; }
+.ad-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } .ad-form .wide { grid-column: 1 / -1; }
+.ad-tag { display: inline-block; padding: 1px 9px; border-radius: 20px; font-size: 12.5px; border: 1px solid currentColor; white-space: nowrap; }
+.ad-tag.ok { color: var(--ok); } .ad-tag.warn { color: var(--warn); } .ad-tag.bad { color: var(--bad); } .ad-tag.neutral { color: var(--muted); }
+.ad-env { font-weight: 700; letter-spacing: .04em; } .ad-env.production { color: var(--bad); }
+.ad-alert { border-radius: 10px; padding: 10px 14px; border: 1px solid; } .ad-alert.bad { color: var(--bad); background: #fdf1f3; } .ad-alert.ok { color: var(--ok); background: #eff8f2; } .ad-alert.warn { color: var(--warn); background: #fdf7e8; }
+.ad-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--line); }
+.ad-tabs button { border: 0; border-radius: 9px 9px 0 0; background: none; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; } .ad-tabs button[aria-selected='true'] { color: var(--brand); border-bottom-color: var(--brand); font-weight: 500; }
+.ad-drawer-back { position: fixed; inset: 0; background: rgba(25, 12, 40, .45); z-index: 20; display: flex; justify-content: flex-end; }
+.ad-drawer { width: min(560px, 100%); height: 100%; background: #fff; padding: 20px 22px 40px; overflow-y: auto; display: grid; gap: 14px; align-content: start; box-shadow: -8px 0 30px rgba(0, 0, 0, .2); }
+.ad-dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 12px; margin: 0; } .ad-dl dt { color: var(--muted); } .ad-dl dd { margin: 0; overflow-wrap: anywhere; }
+.ad-login { min-height: 100dvh; display: grid; place-items: center; background: var(--brand-dark); padding: 20px; grid-template-columns: 1fr; }
+.ad-login form { background: #fff; border-radius: 14px; padding: 26px; width: min(380px, 100%); display: grid; gap: 14px; }
+.ad pre { margin: 0; font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; background: #f6f2fa; padding: 8px; border-radius: 8px; max-height: 180px; overflow: auto; }
+@media (max-width: 860px) {
+  .ad { grid-template-columns: 1fr; }
+  .ad-side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px; }
+  .ad-side .brand { padding: 4px 8px; width: 100%; } .ad-side .foot { margin: 0; border: 0; padding: 4px 8px; display: flex; flex-wrap: wrap; align-items: center; width: 100%; }
+  .ad-content, .ad-top { padding-left: 14px; padding-right: 14px; } .ad-top { position: static; }
+  .ad-dl { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" preserveAspectRatio="none">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6410"/><stop offset=".18" stop-color="#f6c54e"/><stop offset=".4" stop-color="#fff1b8"/><stop offset=".62" stop-color="#e2a52f"/><stop offset=".82" stop-color="#ffe28a"/><stop offset="1" stop-color="#8f5d12"/></linearGradient>
+<radialGradient id="face" cx=".32" cy=".2" r="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#fff9ed"/><stop offset="1" stop-color="#ffe7bd"/></radialGradient>
+<path id="tk" d="M26 4h588a22 22 0 0 1 22 22v104a40 40 0 0 0 0 80v104a22 22 0 0 1-22 22H26A22 22 0 0 1 4 314V210a40 40 0 0 0 0-80V26A22 22 0 0 1 26 4Z"/>
+</defs>
+<use href="#tk" fill="url(#gold)"/>
+<path d="M28 13h584a13 13 0 0 1 13 13v96a48 48 0 0 0 0 96v96a13 13 0 0 1-13 13H28a13 13 0 0 1-13-13v-96a48 48 0 0 0 0-96V26a13 13 0 0 1 13-13Z" fill="url(#face)"/>
+<rect x="56" y="28" width="528" height="284" rx="10" fill="none" stroke="#c98a1c" stroke-width="1.800" stroke-dasharray="1.500 7" stroke-linecap="round"/>
+<use href="#tk" fill="none" stroke="#fff3bf" stroke-opacity=".9" stroke-width="1.500"/>
+</svg>

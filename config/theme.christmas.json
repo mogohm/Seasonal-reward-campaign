@@ -1,0 +1,55 @@
+{
+  "key": "christmas-2026",
+  "status": "draft",
+  "tokens": {
+    "ink": "#4A0612",
+    "deep": "#A50E24",
+    "primary": "#D71932",
+    "accent": "#FF4D5E",
+    "gold": "#FFD36A",
+    "ivory": "#FFF9ED",
+    "lavender": "#FFF1DC",
+    "green": "#008D49",
+    "emerald": "#075432",
+    "font": "Kanit"
+  },
+  "assets": {
+    "background": "/themes/christmas-v4/festive-background.webp",
+    "mobileBackground": "/themes/christmas-v4/festive-background-mobile.webp",
+    "tree": "/themes/christmas-v4/tree.webp",
+    "logo": "/themes/christmas-v4/brand-placeholder.svg",
+    "coupon": "/themes/christmas-v4/coupon-frame.svg",
+    "sparkle": "/themes/christmas-v4/sparkle.svg",
+    "ornament": "/themes/christmas-v4/ornament.svg",
+    "gifts": [
+      {
+        "color": "red",
+        "closed": "/themes/christmas-v4/gift-red-closed.webp",
+        "body": "/themes/christmas-v4/gift-red-body.webp",
+        "lid": "/themes/christmas-v4/gift-red-lid.webp"
+      },
+      {
+        "color": "green",
+        "closed": "/themes/christmas-v4/gift-green-closed.webp",
+        "body": "/themes/christmas-v4/gift-green-body.webp",
+        "lid": "/themes/christmas-v4/gift-green-lid.webp"
+      },
+      {
+        "color": "ivory",
+        "closed": "/themes/christmas-v4/gift-ivory-closed.webp",
+        "body": "/themes/christmas-v4/gift-ivory-body.webp",
+        "lid": "/themes/christmas-v4/gift-ivory-lid.webp"
+      }
+    ],
+    "snowFloor": "/themes/christmas-v4/snow-floor.webp",
+    "laurel": "/themes/christmas-v4/laurel.svg",
+    "garland": "/themes/christmas-v4/garland.webp",
+    "mysteryCoupon": "/themes/christmas-v4/mystery-coupon.svg",
+    "couponBack": "/themes/christmas-v4/coupon-back.svg",
+    "bow": "/themes/christmas-v4/bow-red.webp"
+  },
+  "giftCount": 6,
+  "animationMs": 4000,
+  "revealMs": 1100,
+  "artDirection": "christmas-festive-v4-photoreal-red-green-gold"
+}

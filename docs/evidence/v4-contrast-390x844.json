@@ -1,0 +1,372 @@
+[
+ {
+  "screen": "landing",
+  "selector": ".cs-ribbon",
+  "px": 17,
+  "bold": false,
+  "large": false,
+  "low": 7.87,
+  "min": 7.81,
+  "need": 4.5
+ },
+ {
+  "screen": "landing",
+  "selector": ".cs-info-row b",
+  "px": 15,
+  "bold": false,
+  "large": false,
+  "low": 16.06,
+  "min": 16.05,
+  "need": 4.5
+ },
+ {
+  "screen": "landing",
+  "selector": ".cs-info-row span",
+  "px": 14.5,
+  "bold": false,
+  "large": false,
+  "low": 11.17,
+  "min": 11.16,
+  "need": 4.5
+ },
+ {
+  "screen": "landing",
+  "selector": ".cs-info .cs-btn",
+  "px": 17,
+  "bold": false,
+  "large": false,
+  "low": 5.54,
+  "min": 5.4,
+  "need": 4.5
+ },
+ {
+  "screen": "landing",
+  "selector": ".cs-link.dark",
+  "px": 14.5,
+  "bold": false,
+  "large": false,
+  "low": 6.9,
+  "min": 6.79,
+  "need": 4.5
+ },
+ {
+  "screen": "landing",
+  "selector": ".cs-disclosure",
+  "px": 12,
+  "bold": false,
+  "large": false,
+  "low": 9.92,
+  "min": 9.78,
+  "need": 4.5
+ },
+ {
+  "screen": "terms",
+  "selector": ".cs-title",
+  "px": 26.91,
+  "bold": true,
+  "large": true,
+  "low": 6.17,
+  "min": 3.17,
+  "need": 3
+ },
+ {
+  "screen": "terms",
+  "selector": ".cs-terms-body h2",
+  "px": 16.5,
+  "bold": true,
+  "large": false,
+  "low": 16.07,
+  "min": 16.05,
+  "need": 4.5
+ },
+ {
+  "screen": "terms",
+  "selector": ".cs-terms-body p",
+  "px": 14.5,
+  "bold": false,
+  "large": false,
+  "low": 16.05,
+  "min": 15.94,
+  "need": 4.5
+ },
+ {
+  "screen": "terms",
+  "selector": ".cs-terms-body h3",
+  "px": 15,
+  "bold": true,
+  "large": false,
+  "low": 6.31,
+  "min": 6.3,
+  "need": 4.5
+ },
+ {
+  "screen": "terms",
+  "selector": ".cs-terms-version",
+  "px": 12,
+  "bold": false,
+  "large": false,
+  "low": 6.78,
+  "min": 6.78,
+  "need": 4.5
+ },
+ {
+  "screen": "terms",
+  "selector": ".cs-check span",
+  "px": 15,
+  "bold": false,
+  "large": false,
+  "low": 15.3,
+  "min": 15.19,
+  "need": 4.5
+ },
+ {
+  "screen": "terms",
+  "selector": "[data-screen=\"terms\"] > .cs-link",
+  "px": 14.5,
+  "bold": false,
+  "large": false,
+  "low": 7.4,
+  "min": 7.36,
+  "need": 4.5
+ },
+ {
+  "screen": "verify",
+  "selector": ".cs-title",
+  "px": 28.86,
+  "bold": true,
+  "large": true,
+  "low": 7.22,
+  "min": 6.49,
+  "need": 3
+ },
+ {
+  "screen": "verify",
+  "selector": ".cs-sub",
+  "px": 16,
+  "bold": false,
+  "large": false,
+  "low": 6.96,
+  "min": 6.85,
+  "need": 4.5
+ },
+ {
+  "screen": "verify",
+  "selector": ".cs-field label",
+  "px": 15.5,
+  "bold": false,
+  "large": false,
+  "low": 15.82,
+  "min": 15.81,
+  "need": 4.5
+ },
+ {
+  "screen": "verify",
+  "selector": ".cs-verify-form .cs-btn",
+  "px": 17,
+  "bold": false,
+  "large": false,
+  "low": 5.54,
+  "min": 5.48,
+  "need": 4.5
+ },
+ {
+  "screen": "verify",
+  "selector": ".cs-privacy",
+  "px": 13.5,
+  "bold": false,
+  "large": false,
+  "low": 7.99,
+  "min": 7.36,
+  "need": 4.5
+ },
+ {
+  "screen": "verify",
+  "selector": "[data-screen=\"verify\"] > .cs-link",
+  "px": 14.5,
+  "bold": false,
+  "large": false,
+  "low": 7.97,
+  "min": 7.9,
+  "need": 4.5
+ },
+ {
+  "screen": "select",
+  "selector": ".cs-title.gold",
+  "px": 26.91,
+  "bold": true,
+  "large": true,
+  "low": 4.76,
+  "min": 1.08,
+  "need": 3
+ },
+ {
+  "screen": "select",
+  "selector": ".cs-remaining",
+  "px": 15,
+  "bold": false,
+  "large": false,
+  "low": 5.5,
+  "min": 5.36,
+  "need": 4.5
+ },
+ {
+  "screen": "select",
+  "selector": ".cs-hint",
+  "px": 14,
+  "bold": false,
+  "large": false,
+  "low": 7.21,
+  "min": 7.21,
+  "need": 4.5
+ },
+ {
+  "screen": "coupon",
+  "selector": ".cs-coupon .cs-title .gold",
+  "px": 30.42,
+  "bold": true,
+  "large": true,
+  "low": 5.96,
+  "min": 2.61,
+  "need": 3
+ },
+ {
+  "screen": "coupon",
+  "selector": ".cs-tap",
+  "px": 17,
+  "bold": false,
+  "large": false,
+  "low": 5.69,
+  "min": 5.63,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-congrats .gold",
+  "px": 27.3,
+  "bold": true,
+  "large": true,
+  "low": 3.55,
+  "min": 3.26,
+  "need": 3
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-congrats",
+  "px": 27.3,
+  "bold": true,
+  "large": true,
+  "low": 4.41,
+  "min": 2.88,
+  "need": 3
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-voucher b",
+  "px": 17,
+  "bold": false,
+  "large": false,
+  "low": 8.54,
+  "min": 6.21,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-voucher strong",
+  "px": 46.8,
+  "bold": true,
+  "large": true,
+  "low": 4.58,
+  "min": 1,
+  "need": 3
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-voucher span",
+  "px": 13,
+  "bold": false,
+  "large": false,
+  "low": 10.25,
+  "min": 10.16,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-data h2",
+  "px": 15.5,
+  "bold": true,
+  "large": false,
+  "low": 15.39,
+  "min": 15.01,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-data-row dt",
+  "px": 13.5,
+  "bold": false,
+  "large": false,
+  "low": 11.26,
+  "min": 11.26,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-data-row dd",
+  "px": 14.5,
+  "bold": true,
+  "large": false,
+  "low": 15.94,
+  "min": 15.94,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-data-date",
+  "px": 12,
+  "bold": false,
+  "large": false,
+  "low": 10.73,
+  "min": 10.71,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-notice span",
+  "px": 13.5,
+  "bold": false,
+  "large": false,
+  "low": 10.12,
+  "min": 10.05,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-notice p",
+  "px": 13.5,
+  "bold": false,
+  "large": false,
+  "low": 10.2,
+  "min": 10.05,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": "[data-testid=\"cs-link\"]",
+  "px": 17,
+  "bold": false,
+  "large": false,
+  "low": 5.54,
+  "min": 5.4,
+  "need": 4.5
+ },
+ {
+  "screen": "result",
+  "selector": ".cs-btn.secondary",
+  "px": 17,
+  "bold": false,
+  "large": false,
+  "low": 8.32,
+  "min": 8.26,
+  "need": 4.5
+ }
+]

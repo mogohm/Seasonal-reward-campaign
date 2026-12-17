@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ขนาดรูป Christmas Rewards V4</title>
+<meta name="claude:search" content="คู่มือขนาดรูปสำหรับธีมคริสต์มาสแดง เขียว ทอง ของเว็บแคมเปญรางวัล แสดงเจ็ดหน้าจอของลูกค้าพร้อมรายการรูปที่ใช้ในแต่ละหน้า และการ์ดของรูปแต่ละไฟล์ที่บอกความกว้าง ความสูง สัดส่วน พื้นหลังโปร่งใสหรือทึบ และข้อควรระวัง ใช้เป็น asset size guide หรือ image spec sheet สำหรับนักออกแบบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a drawing-office spec sheet. Screens first (where), then one dimensioned card per file (how big). */
+:root {
+  --paper: #F3F5F2;
+  --card: #FFFFFF;
+  --ink: #16211B;
+  --muted: #5A695F;
+  --line: #D3DBD5;
+  --accent: #C2182F;
+  --green: #0B7A45;
+  --chip: #E8EEE9;
+  --font-body: "IBM Plex Sans Thai", "Leelawadee UI", "Sarabun", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0F1612; --card: #18221C; --ink: #E7EEE9; --muted: #98A89E; --line: #2B3A31;
+    --accent: #FF7381; --green: #55C990; --chip: #223028;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0F1612; --card: #18221C; --ink: #E7EEE9; --muted: #98A89E; --line: #2B3A31;
+  --accent: #FF7381; --green: #55C990; --chip: #223028;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 48px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: 30px; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 15px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.num, code { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+code { font-size: .92em; overflow-wrap: anywhere; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+img { max-width: 100%; }
+
+header { display: flex; flex-direction: column; gap: 12px; }
+.lede { color: var(--muted); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+.rules li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 14px; font-size: 14.5px; }
+.rules b { display: block; font-weight: 600; }
+
+section { display: flex; flex-direction: column; gap: 16px; }
+.sec-note { color: var(--muted); font-size: 15px; }
+
+/* screens */
+.screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; }
+.screen { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); }
+.screen .step { font-family: var(--font-num); font-size: 12px; color: var(--accent); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.chips a { display: block; font-size: 12px; line-height: 1.35; padding: 3px 7px; border-radius: 4px; background: var(--chip); text-decoration: none; border: 1px solid transparent; }
+.chips a:hover { border-color: var(--accent); }
+
+/* asset cards */
+.group { display: flex; flex-direction: column; gap: 12px; }
+.group > h3 { color: var(--muted); letter-spacing: .02em; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 16px; }
+.card:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.card .file { font-family: var(--font-num); font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.card .what { font-size: 14px; color: var(--muted); }
+
+/* dimensioned drawing */
+.draw { display: grid; grid-template-columns: 22px auto; grid-template-rows: 22px auto; justify-content: center; gap: 6px; }
+.dim { font-family: var(--font-num); font-size: 12px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dim::before, .dim::after { content: ""; flex: 1; height: 1px; background: currentColor; min-width: 6px; }
+.dim.w { grid-column: 2; border-left: 1px solid currentColor; border-right: 1px solid currentColor; }
+.dim.h { grid-row: 2; writing-mode: vertical-rl; transform: rotate(180deg); border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.dim.h::before, .dim.h::after { width: 1px; height: auto; min-width: 0; min-height: 6px; }
+.box { grid-column: 2; grid-row: 2; border: 1px dashed var(--muted); display: block; }
+.box img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.box.alpha { background: repeating-conic-gradient(#9aa39d 0% 25%, #c4cbc6 0% 50%) 0 0 / 14px 14px; }
+.box.solid { background: #7d2030; }
+
+.size { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.size .big { font-family: var(--font-num); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.size .unit { color: var(--muted); font-size: 13px; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13.5px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.alpha { color: var(--green); }
+.pill.solid { color: var(--muted); }
+.warn { font-size: 13.5px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.warn b { color: var(--accent); font-weight: 600; }
+
+/* table */
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 640px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 13px; }
+tr:last-child td { border-bottom: 0; }
+td.num { white-space: nowrap; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+#copied { font-size: 13.5px; color: var(--green); }
+footer { color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ขนาดรูป Christmas Rewards V4</h1>
+    <p class="lede">รูปทุกไฟล์ที่หน้าเว็บลูกค้าใช้ ว่าอยู่หน้าไหน และต้องทำขนาดเท่าไร ตัวเลขใหญ่บนการ์ดคือขนาดที่ต้องส่งมอบ ซึ่งเป็น 2 เท่าของไฟล์ที่ใช้อยู่ตอนนี้ เพื่อให้คมบนจอมือถือความละเอียดสูง</p>
+    <ul class="rules">
+      <li><b>ห้ามมีตัวหนังสือในรูป</b>ข้อความ ตัวเลข และโลโก้เป็น HTML ที่วางทับภายหลัง</li>
+      <li><b>ชื่อไฟล์ต้องตรงตามการ์ด</b>วางทับใน <code>public/themes/christmas-v4/</code> ได้เลย ยกเว้นคูปอง 3 ไฟล์</li>
+      <li><b>ส่งเป็น WebP คุณภาพประมาณ 90</b>ไฟล์โปร่งใสต้องตัดขอบสะอาด ไม่มีเงาพื้น</li>
+      <li><b>ไม่ใช้ภาพหน้าจอทั้งหน้าเป็นพื้นหลัง</b>และไม่มีกรอบโทรศัพท์ในรูป</li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="h-screens">
+    <h2 id="h-screens">รูปไหนอยู่หน้าไหน</h2>
+    <p class="sec-note">ภาพหน้าจอจริงของเว็บที่ 390×844 กดชื่อรูปเพื่อไปดูขนาดของไฟล์นั้น</p>
+    <div class="screens" id="screens"></div>
+  </section>
+
+  <section aria-labelledby="h-assets">
+    <h2 id="h-assets">ขนาดของแต่ละไฟล์</h2>
+    <p class="sec-note">เส้นสีแดงคือความกว้างและความสูงที่ต้องส่งมอบ ช่องลายตารางหมายถึงพื้นหลังโปร่งใส รูปตัวอย่างในกรอบคือไฟล์ที่ใช้อยู่ตอนนี้</p>
+    <div id="groups" style="display:flex;flex-direction:column;gap:32px"></div>
+  </section>
+
+  <section aria-labelledby="h-table">
+    <div class="bar">
+      <h2 id="h-table">ตารางสรุป</h2>
+      <button type="button" id="copy">คัดลอกตาราง</button>
+      <span id="copied" role="status"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ไฟล์</th><th>ขนาดที่ต้องส่ง (px)</th><th>ตอนนี้ (px)</th><th>สัดส่วน</th><th>พื้นหลัง</th><th>หน้าที่ใช้</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>ไอคอนเล็กเป็น SVG และไม่ต้องทำใหม่: <code>ornament.svg</code> 64×80, <code>sparkle.svg</code> 128×128, <code>laurel.svg</code> 60×85 ส่วน <code>brand-placeholder.svg</code> 160×40 เป็นโลโก้ชั่วคราวที่รอโลโก้จริงของแบรนด์ ไฟล์ <code>bow-gold.webp</code> มีอยู่ในโฟลเดอร์แต่หน้าเว็บยังไม่ได้ใช้</p>
+  </footer>
+</main>
+
+<script>
+const SCREENS = [
+  { n: '01', name: 'หน้าแรก', use: ['bg-mobile', 'garland', 'tree', 'gift-closed', 'snow'] },
+  { n: '02', name: 'เงื่อนไข', use: ['bg-mobile', 'garland'] },
+  { n: '03', name: 'ยืนยันตัวตน', use: ['bg-mobile', 'garland', 'tree', 'gift-closed', 'snow'] },
+  { n: '04', name: 'เลือกกล่อง', use: ['bg-mobile', 'garland', 'tree', 'gift-closed', 'snow'] },
+  { n: '05', name: 'เปิดกล่อง', use: ['bg-mobile', 'garland', 'gift-body', 'gift-lid', 'mystery', 'bow'] },
+  { n: '06', name: 'คูปองปริศนา', use: ['bg-mobile', 'garland', 'mystery', 'coupon-back', 'bow'] },
+  { n: '07', name: 'ผลรางวัล', use: ['bg-mobile', 'garland', 'coupon-frame', 'bow'] },
+];
+const GROUPS = [
+  { title: 'พื้นหลังและฉาก', items: [
+    { id: 'bg-mobile', label: 'พื้นหลังมือถือ', file: 'festive-background-mobile.webp', img: 'festive-background-mobile.webp', w: 1080, h: 1920, now: '720×1080', alpha: false, screens: '01–07 บนมือถือ',
+      what: 'ฉากหลังเต็มจอบนโทรศัพท์', warn: 'ถูกตัดขอบให้เต็มจอโดยยึดขอบล่าง 60% ด้านบนควรเรียบเพื่อวางข้อความ' },
+    { id: 'bg', label: 'พื้นหลังจอใหญ่', file: 'festive-background.webp', img: 'festive-background.webp', w: 1600, h: 2400, now: '1024×1536', alpha: false, screens: '01–07 บนแท็บเล็ตและเดสก์ท็อป',
+      what: 'ฉากเดียวกับมือถือ มุมกว้างกว่า', warn: 'ถูกตัดขอบให้เต็มพื้นที่เช่นกัน เก็บรายละเอียดสำคัญไว้ช่วงล่าง' },
+    { id: 'snow', label: 'พื้นหิมะ', file: 'snow-floor.webp', img: 'snow-floor.webp', w: 1600, h: 650, now: '800×325', alpha: false, screens: '01, 03, 04',
+      what: 'หิมะด้านหน้าตรงขอบล่างของจอ', warn: 'ยึดขอบบนของรูป ขอบบนจึงควรเป็นแนวหิมะที่กลืนกับฉากหลังได้' },
+    { id: 'garland', label: 'พวงมาลัย', file: 'garland.webp', img: 'garland.webp', w: 2400, h: 256, now: '1200×128', alpha: true, screens: '01–07',
+      what: 'แถบพวงมาลัยใต้แถบหัวเว็บ', warn: 'แสดงแบบเรียงซ้ำแนวนอน ขอบซ้ายกับขอบขวาต้องต่อกันเนียน' },
+    { id: 'tree', label: 'ต้นคริสต์มาส', file: 'tree.webp', img: 'tree.webp', w: 1234, h: 1320, now: '617×660', alpha: true, screens: '01 (สองต้น), 03, 04',
+      what: 'ต้นคริสต์มาสตกแต่งเต็มต้น มุมตรง', warn: 'โคนต้นต้องชิดขอบล่างของรูป เพราะวางโดยยึดขอบล่าง' },
+  ]},
+  { title: 'กล่องของขวัญ (3 สี: red, green, ivory รวม 9 ไฟล์)', items: [
+    { id: 'gift-closed', label: 'กล่องปิด', file: 'gift-{red,green,ivory}-closed.webp', img: 'gift-red-closed.webp', w: 1106, h: 1164, now: '553×582', alpha: true, screens: '01, 03, 04',
+      what: 'กล่องปิดฝาพร้อมโบว์ มุมสามส่วนสี่จากด้านบนเล็กน้อย', warn: 'ทั้งสามสีต้องมุมกล้องและสเกลเดียวกัน เพราะเรียงคู่กันในหน้าเลือกกล่อง' },
+    { id: 'gift-body', label: 'ตัวกล่อง', file: 'gift-{red,green,ivory}-body.webp', img: 'gift-red-body.webp', w: 1136, h: 928, now: '568×464', alpha: true, screens: '05',
+      what: 'กล่องใบเดิมไม่มีฝา เห็นด้านในกล่อง', warn: 'ต้องมุมกล้องและสเกลเดียวกับฝา ไม่อย่างนั้นตอนเปิดฝาจะไม่ตรงกัน' },
+    { id: 'gift-lid', label: 'ฝากล่อง', file: 'gift-{red,green,ivory}-lid.webp', img: 'gift-red-lid.webp', w: 1236, h: 888, now: '618×444', alpha: true, screens: '05',
+      what: 'ฝาของกล่องใบเดิมพร้อมโบว์', warn: 'ต้องเข้าคู่กับตัวกล่องสีเดียวกัน' },
+  ]},
+  { title: 'คูปอง', items: [
+    { id: 'mystery', label: 'คูปองปริศนา', file: 'mystery-coupon.webp', img: 'mystery-coupon.svg', w: 1280, h: 800, now: '640×400 (SVG)', alpha: true, screens: '05, 06',
+      what: 'คูปองทองที่ลอยออกจากกล่องและรอให้แตะ', warn: 'ตรงกลางต้องว่าง รูปถูกยืดให้เต็มกรอบ ต้องคงสัดส่วน 8:5 ตอนนี้เป็น <code>.svg</code> ถ้าส่งเป็น WebP ต้องแก้ชื่อไฟล์ใน <code>config/theme.christmas.json</code>' },
+    { id: 'coupon-back', label: 'ด้านหลังคูปอง', file: 'coupon-back.webp', img: 'coupon-back.svg', w: 1280, h: 800, now: '640×400 (SVG)', alpha: true, screens: '06',
+      what: 'อีกด้านของคูปองใบเดียวกัน เห็นตอนพลิก', warn: 'ขนาดและรูปทรงขอบต้องเท่ากับคูปองปริศนาทุกจุด ต้องแก้ชื่อไฟล์ใน theme เช่นกัน' },
+    { id: 'coupon-frame', label: 'กรอบคูปองรางวัล', file: 'coupon-frame.webp', img: 'coupon-frame.svg', w: 1280, h: 680, now: '640×340 (SVG)', alpha: true, screens: '07',
+      what: 'กรอบกระดาษหลังข้อความชื่อรางวัล', warn: 'ถูกยืดตามความยาวข้อความ ลายขอบจึงควรเรียบง่าย ตรงกลางว่าง ต้องแก้ชื่อไฟล์ใน theme เช่นกัน' },
+    { id: 'bow', label: 'โบว์', file: 'bow-red.webp', img: 'bow-red.webp', w: 1024, h: 666, now: '512×333', alpha: true, screens: '05, 06, 07',
+      what: 'โบว์ซาตินมุมตรง ติดบนคูปอง', warn: 'แสดงแบบย่อให้พอดีกรอบโดยไม่ตัดขอบ เว้นขอบโปร่งใสรอบโบว์ให้น้อยที่สุด' },
+  ]},
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const ratio = (w, h) => { const g = gcd(w, h), a = w / g, b = h / g; return a <= 40 && b <= 40 ? `${a}:${b}` : `${(w / h).toFixed(2)}:1`; };
+const all = GROUPS.flatMap(g => g.items);
+const byId = Object.fromEntries(all.map(a => [a.id, a]));
+
+document.getElementById('screens').innerHTML = SCREENS.map(s => `
+  <div class="screen">
+    <img src="screens/${s.n}.webp" alt="ภาพหน้าจอ ${esc(s.name)}" width="390" height="844" loading="lazy">
+    <div><span class="step">${s.n}</span> <strong>${esc(s.name)}</strong></div>
+    <ul class="chips">${s.use.map(id => `<li><a href="#${id}">${esc(byId[id].label)}</a></li>`).join('')}</ul>
+  </div>`).join('');
+
+document.getElementById('groups').innerHTML = GROUPS.map(g => `
+  <div class="group">
+    <h3>${esc(g.title)}</h3>
+    <div class="cards">${g.items.map(a => {
+      const maxH = 190, maxW = 250;
+      const k = Math.min(maxW / a.w, maxH / a.h);
+      const bw = Math.round(a.w * k), bh = Math.max(Math.round(a.h * k), 22);
+      return `
+      <article class="card" id="${a.id}">
+        <div>
+          <div class="file">${esc(a.file)}</div>
+          <div class="what">${esc(a.what)}</div>
+        </div>
+        <div class="draw" role="img" aria-label="กว้าง ${a.w} พิกเซล สูง ${a.h} พิกเซล">
+          <div class="dim w">${a.w}</div>
+          <div class="dim h">${a.h}</div>
+          <div class="box ${a.alpha ? 'alpha' : 'solid'}" style="width:${bw}px;height:${bh}px"><img src="img/${a.img}" alt="" loading="lazy"></div>
+        </div>
+        <div class="size"><span class="big">${a.w} × ${a.h}</span><span class="unit">px</span>
+          <span class="pill ${a.alpha ? 'alpha' : 'solid'}">${a.alpha ? 'พื้นหลังโปร่งใส' : 'พื้นหลังทึบ'}</span></div>
+        <dl>
+          <dt>สัดส่วน</dt><dd class="num">${ratio(a.w, a.h)}</dd>
+          <dt>ไฟล์ตอนนี้</dt><dd class="num">${esc(a.now)}</dd>
+          <dt>หน้าที่ใช้</dt><dd>${esc(a.screens)}</dd>
+        </dl>
+        <div class="warn"><b>ระวัง</b> ${a.warn}</div>
+      </article>`; }).join('')}
+    </div>
+  </div>`).join('');
+
+document.getElementById('rows').innerHTML = all.map(a => `
+  <tr><td><code>${esc(a.file)}</code></td><td class="num">${a.w} × ${a.h}</td><td class="num">${esc(a.now)}</td>
+  <td class="num">${ratio(a.w, a.h)}</td><td>${a.alpha ? 'โปร่งใส' : 'ทึบ'}</td><td>${esc(a.screens)}</td></tr>`).join('');
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = ['ไฟล์\tขนาดที่ต้องส่ง (px)\tตอนนี้ (px)\tสัดส่วน\tพื้นหลัง\tหน้าที่ใช้']
+    .concat(all.map(a => [a.file, `${a.w}x${a.h}`, a.now, ratio(a.w, a.h), a.alpha ? 'โปร่งใส' : 'ทึบ', a.screens].join('\t'))).join('\n');
+  const out = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(text); out.textContent = 'คัดลอกแล้ว วางใน Excel หรือ Sheets ได้'; }
+  catch { out.textContent = 'คัดลอกไม่ได้ในหน้านี้ ให้ลากเลือกตารางแล้วคัดลอกเอง'; }
+});
+</script>
+</body>
+</html>

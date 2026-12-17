@@ -1,0 +1,371 @@
+/* Customer campaign surface — Christmas Festive V4: red / emerald / gold, photographic 2.5D assets, real HTML UI, seven screens.
+   Colours and asset paths come from the theme manifest via CSS variables set on .cs-root, so a new season
+   changes tokens/assets only. Mobile-first; tablet/desktop centre a fixed-width stage.
+   Art sizes use container units (cqw) of the stage so the composition keeps its proportions from 320 to 460 px. */
+.cs-root {
+  --ink: #4a0612; --deep: #a50e24; --primary: #d71932; --accent: #ff4d5e; --gold: #ffd36a; --ivory: #fff9ed; --lavender: #fff1dc; --green: #008d49; --emerald: #075432;
+  --on-dark: #fffaf0; --on-light: #3a1018; --gold-hi: color-mix(in srgb, var(--gold) 70%, #fff);
+  min-height: 100dvh; color: var(--on-dark); background: radial-gradient(ellipse at 50% 18%, color-mix(in srgb, var(--green) 70%, var(--emerald)), var(--emerald) 55%, color-mix(in srgb, var(--emerald) 62%, #000) 100%);
+  font: 16px/1.48 Kanit, 'Noto Sans Thai', 'Leelawadee UI', Tahoma, sans-serif;
+  display: flex; justify-content: center; position: relative; isolation: isolate;
+}
+.cs-root, .cs-root *, .cs-root *::before, .cs-root *::after { box-sizing: border-box; }
+/* Desktop surround: emerald with warm bokeh, so the red stage sits in a red-and-green scene. */
+.cs-backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(circle at 12% 20%, rgba(255, 221, 140, .5) 0 10px, transparent 34px), radial-gradient(circle at 86% 14%, rgba(255, 221, 140, .42) 0 14px, transparent 44px), radial-gradient(circle at 78% 72%, rgba(255, 221, 140, .34) 0 9px, transparent 30px),
+    radial-gradient(circle at 20% 80%, rgba(255, 221, 140, .38) 0 12px, transparent 40px), radial-gradient(circle at 6% 52%, rgba(255, 255, 255, .28) 0 5px, transparent 18px), radial-gradient(circle at 94% 46%, rgba(255, 255, 255, .26) 0 6px, transparent 20px); }
+.cs-stage {
+  position: relative; width: 100%; max-width: 460px; min-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  container-type: inline-size;
+  background: var(--primary) var(--bg-mobile) center bottom / cover no-repeat;
+}
+/* Legibility veil over the photographic backdrop: darker behind the headline, clear over the snow. */
+.cs-stage::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 34%, transparent) 0%, color-mix(in srgb, var(--ink) 8%, transparent) 32%, transparent 60%); }
+.cs-stage[data-subdued='true']::before { background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 44%, transparent) 0%, color-mix(in srgb, var(--ink) 24%, transparent) 55%, color-mix(in srgb, var(--ink) 4%, transparent) 100%); }
+.cs-stage > * { position: relative; z-index: 1; }
+@media (min-width: 520px) {
+  .cs-root { padding: 28px 16px; align-items: flex-start; }
+  .cs-stage { min-height: min(900px, calc(100dvh - 56px)); border-radius: 28px; border: 1px solid color-mix(in srgb, var(--gold) 85%, transparent);
+    box-shadow: 0 24px 80px rgba(2, 30, 16, .7), 0 0 0 5px color-mix(in srgb, var(--gold) 22%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent); background-image: var(--bg-desktop); }
+}
+
+.cs-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(13px + env(safe-area-inset-top)) 19px 13px; min-height: 58px;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--deep) 70%, var(--ink)), var(--deep) 50%, color-mix(in srgb, var(--deep) 70%, var(--ink))); border-bottom: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); box-shadow: 0 2px 10px rgba(58, 4, 12, .4); z-index: 3 !important; }
+/* Pine garland hung under the header (decorative). */
+.cs-garland { position: absolute !important; top: calc(58px + env(safe-area-inset-top)); left: 0; right: 0; height: 9.5cqw; max-height: 44px; z-index: 2 !important; pointer-events: none; background: var(--garland) left top / auto 100% repeat-x; filter: drop-shadow(0 4px 4px rgba(58, 4, 12, .45)); }
+.cs-stage:has(.cs-garland) .cs-screen { padding-top: 34px; }
+.cs-header img { height: 32px; width: auto; max-width: 180px; }
+.cs-header img:only-child { margin: 0 auto; }
+.cs-badge { font-size: 10.5px; letter-spacing: .1em; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); color: var(--gold-hi); border-radius: 20px; white-space: nowrap; }
+
+.cs-screen { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); text-align: center; position: relative; }
+.cs-screen h1, .cs-screen h2, .cs-screen h3, .cs-screen p { margin: 0; }
+.cs-title { font-size: clamp(24px, 6.9vw, 28px); line-height: 1.3; font-weight: 700; color: #fff5e8; text-shadow: 0 3px 10px rgba(58, 4, 12, .9); }
+.cs-title .gold { display: block; color: var(--gold-hi); letter-spacing: -.01em; text-shadow: 0 1px 0 #7a3d10, 0 2px 8px rgba(58, 4, 12, .9), 0 0 18px rgba(244, 196, 119, .35); }
+.cs-sub { color: color-mix(in srgb, var(--on-dark) 92%, transparent); text-shadow: 0 2px 8px rgba(58, 4, 12, .85); }
+.cs-muted { font-size: 13.5px; color: color-mix(in srgb, var(--on-dark) 86%, transparent); text-shadow: 0 1px 6px rgba(58, 4, 12, .9); }
+.cs-pill { align-self: center; max-width: 100%; padding: 5px 14px; border-radius: 20px; font-size: 13.5px; color: #fff7ec; text-shadow: none;
+  background: color-mix(in srgb, var(--ink) 82%, transparent); border: 1px solid rgba(255, 255, 255, .14); }
+.cs-spacer { flex: 1; }
+
+/* 01 Landing — layered hero: framing trees, warm backlight, overlapping gift cluster, snow contact, compact info card */
+.cs-screen[data-screen='landing'] { gap: 8px; padding-top: 14px; }
+.cs-headline { position: relative; z-index: 3; font: italic 700 clamp(46px, 14cqw, 64px) / .94 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; margin: 4px 0 6px; padding: 0 6px 6px; overflow-wrap: anywhere;
+  color: #fff1c0; background: linear-gradient(175deg, #fff8e6 9%, #ffebba 40%, #dca45e 58%, #fff2c9 78%, #c78a47); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 1px #754220) drop-shadow(0 0 16px rgba(255, 204, 118, .42)); }
+.cs-ribbon { position: relative; z-index: 3; align-self: center; min-width: 62%; max-width: 92%; padding: 10px 26px 11px; font-weight: 600; font-size: 17px; line-height: 1.28; color: #fff; text-wrap: balance;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--deep) 78%, #000), var(--deep) 48%, color-mix(in srgb, var(--deep) 76%, #000));
+  border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+  border-radius: 50% 50% 12% 12% / 16% 16% 10% 10%; box-shadow: inset 0 1px 1px rgba(255, 246, 255, .35), 0 7px 14px rgba(58, 4, 12, .5); text-shadow: 0 1px 3px rgba(58, 4, 12, .8); }
+.cs-hero { position: relative; flex: 1 1 auto; min-height: 60cqw; max-height: 96cqw; margin: -6px -18px -30px; isolation: isolate; pointer-events: none; }
+.cs-hero img { position: absolute; object-fit: contain; }
+.cs-hero .tree { object-position: bottom; filter: drop-shadow(2px 9px 12px rgba(58, 4, 12, .55)); }
+.cs-hero .tree.left { height: 112%; left: -33%; bottom: 2%; rotate: -4deg; z-index: 0; }
+.cs-hero .tree.right { height: 86%; right: -29%; bottom: 3%; rotate: 3deg; z-index: 0; filter: brightness(.94) drop-shadow(0 5px 8px rgba(58, 4, 12, .6)); }
+.cs-hero-light { position: absolute; left: 50%; bottom: 2%; width: 104%; height: 100%; translate: -50% 0; z-index: 1; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 62%, #fff7ce 0%, rgba(255, 227, 163, .62) 11%, rgba(232, 160, 120, .3) 26%, rgba(255, 150, 120, .12) 42%, transparent 64%); }
+.cs-hero::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; /* small bokeh lights */
+  background: radial-gradient(circle at 26% 22%, #fff9df 0 1px, transparent 4px), radial-gradient(circle at 73% 30%, #fff4c5 0 2px, transparent 7px), radial-gradient(circle at 40% 44%, #fff5da 0 1px, transparent 5px),
+    radial-gradient(circle at 60% 20%, #fff1c2 0 1px, transparent 5px), radial-gradient(circle at 86% 48%, #ffe9b0 0 1px, transparent 6px), radial-gradient(circle at 14% 52%, #ffe9b0 0 1px, transparent 5px); }
+.cs-hero .gift { filter: drop-shadow(0 12px 6px rgba(58, 4, 12, .55)); }
+.cs-hero .gift.a { width: 31%; left: 3%; bottom: 15%; z-index: 3; rotate: -7deg; }
+.cs-hero .gift.c { width: 32%; right: 0; bottom: 12%; z-index: 3; rotate: 5deg; }
+.cs-hero .gift.b { width: 47%; left: 26%; bottom: 6%; z-index: 4; rotate: 2deg; }
+.cs-hero .gift.d { width: 22%; left: 12%; bottom: 4%; z-index: 5; rotate: 4deg; }
+.cs-hero .snow, .cs-scene .snow { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; pointer-events: none;
+  background: linear-gradient(transparent, rgba(255, 246, 236, .5) 62%, rgba(255, 252, 247, .82)), var(--snow, none) center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 70%); mask-image: linear-gradient(transparent, #000 70%); }
+.cs-hero .snow { height: 20%; }
+
+.cs-card { background: linear-gradient(150deg, #fffefb, var(--ivory) 55%, color-mix(in srgb, var(--gold) 16%, var(--ivory))); border: 1px solid color-mix(in srgb, var(--gold) 70%, #fff); border-radius: 18px;
+  color: var(--on-light); padding: 16px; text-align: left; box-shadow: 0 8px 22px rgba(58, 4, 12, .36), inset 0 1px 1px #fff; }
+.cs-info { display: grid; gap: 10px; position: relative; z-index: 7; padding: 14px 14px 8px; }
+.cs-info-row { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; }
+.cs-info-row + .cs-info-row { border-top: 1px solid color-mix(in srgb, var(--primary) 17%, transparent); padding-top: 9px; }
+.cs-info-row svg { width: 28px; height: 28px; color: var(--primary); }
+.cs-info-row b { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.cs-info-row span { display: block; font-size: 14.5px; line-height: 1.4; color: #5a2a30; overflow-wrap: anywhere; }
+.cs-disclosure { align-self: center; max-width: 100%; margin-top: 2px; padding: 4px 12px; border-radius: 20px; font-size: 12px; line-height: 1.35; color: #fff7ec;
+  background: color-mix(in srgb, var(--ink) 84%, transparent); border: 1px solid rgba(255, 255, 255, .14); position: relative; z-index: 7; }
+
+.cs-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; padding: 10px 18px; border-radius: 28px; cursor: pointer;
+  font: inherit; font-weight: 600; font-size: 17px; color: #fff; text-decoration: none; border: 2px solid var(--gold); text-shadow: 0 1px 3px rgba(58, 4, 12, .8);
+  /* stops chosen so white 17px text keeps at least 4.5:1 anywhere on the button (measured in tests/e2e/workflow-v3.spec.ts) */
+  background: linear-gradient(180deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 60%, var(--deep)) 46%, var(--deep) 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .6), inset 0 10px 12px -8px rgba(255, 255, 255, .28), 0 5px 13px rgba(58, 4, 12, .5); transition: transform .12s ease, filter .12s ease; }
+.cs-btn:hover:not(:disabled) { filter: brightness(1.08); }
+.cs-btn:active:not(:disabled) { transform: translateY(1px); }
+.cs-btn:disabled, .cs-btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
+.cs-btn.secondary { background: linear-gradient(180deg, #fff, var(--ivory) 60%, color-mix(in srgb, var(--gold) 22%, var(--ivory))); color: color-mix(in srgb, var(--deep) 90%, #000); border-color: var(--gold); font-weight: 600; text-shadow: none; box-shadow: inset 0 1px 1px #fff, 0 4px 10px rgba(58, 4, 12, .35); }
+.cs-btn.secondary .cs-spinner { border-color: color-mix(in srgb, var(--deep) 30%, transparent); border-top-color: var(--deep); }
+.cs-btn.green { background: linear-gradient(180deg, color-mix(in srgb, var(--green) 82%, var(--emerald)) 0%, color-mix(in srgb, var(--green) 45%, var(--emerald)) 50%, var(--emerald) 100%); text-shadow: 0 1px 3px rgba(2, 40, 22, .8); }
+.cs-btn.outline { background: transparent; color: color-mix(in srgb, var(--primary) 82%, #000); border-color: color-mix(in srgb, var(--primary) 60%, transparent); text-shadow: none; box-shadow: none; font-weight: 500; min-height: 46px; }
+.cs-link { background: none; border: 0; color: #fff6e8; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 8px 14px; font: inherit; font-size: 14.5px; cursor: pointer; align-self: center; text-shadow: 0 1px 6px rgba(58, 4, 12, .9); }
+/* Links that sit directly on the photographic background get a dark pill so they stay readable over snow. */
+.cs-screen > .cs-link { text-decoration: none; padding: 6px 20px; border-radius: 22px; text-shadow: none; background: color-mix(in srgb, var(--ink) 74%, transparent); border: 1px solid rgba(255, 255, 255, .16); }
+.cs-link.dark { color: color-mix(in srgb, var(--primary) 78%, #000); text-shadow: none; justify-self: center; margin: -4px 0 -2px; }
+.cs-link:disabled { opacity: .5; cursor: not-allowed; }
+.cs-root :focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; border-radius: 8px; }
+.cs-card :focus-visible { outline-color: color-mix(in srgb, var(--primary) 85%, #000); }
+.cs-spinner { width: 18px; height: 18px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: cs-spin .8s linear infinite; }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+
+.cs-state { border-radius: 14px; padding: 12px 14px; font-weight: 500; text-align: center; background: color-mix(in srgb, var(--ink) 84%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); color: var(--gold-hi); position: relative; z-index: 7; }
+.cs-error { border-radius: 12px; padding: 11px 14px; background: #4a0612; border: 1px solid #ffc9c9; color: #fff; text-align: left; font-size: 15px; }
+.cs-notice { background: linear-gradient(135deg, rgba(255, 252, 240, .97), color-mix(in srgb, var(--gold) 34%, var(--ivory))); color: #5a2a30; border: 1px solid rgba(255, 255, 255, .6); border-radius: 14px; padding: 10px 13px;
+  font-size: 13.5px; line-height: 1.42; font-weight: 600; display: flex; gap: 11px; align-items: center; text-align: left; box-shadow: inset 0 1px rgba(255, 255, 255, .5), 0 5px 14px rgba(58, 4, 12, .25); }
+.cs-notice svg { flex: none; width: 28px; height: 28px; color: var(--primary); }
+.cs-notice span { font-weight: 400; }
+
+/* 02 Terms — the card fills the viewport; only the legal text scrolls, consent + continue never leave the screen */
+.cs-screen[data-screen='terms'] { max-height: max(470px, calc(100dvh - 58px - env(safe-area-inset-top))); }
+.cs-stage:has(.cs-watermark) .cs-screen[data-screen='terms'] { max-height: max(470px, calc(100dvh - 58px - 52px)); }
+.cs-terms { display: flex; flex-direction: column; gap: 12px; padding: 16px; flex: 1 1 auto; min-height: 0; }
+.cs-terms-body { flex: 1 1 auto; min-height: 120px; overflow-y: auto; padding: 2px 10px 2px 2px; font-size: 14.5px; line-height: 1.6; border-radius: 8px; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--primary) 45%, transparent) transparent;
+  /* soft fade tells the reader there is more text below without hiding the controls */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), rgba(0, 0, 0, .25)); mask-image: linear-gradient(#000 calc(100% - 22px), rgba(0, 0, 0, .25)); }
+.cs-terms-body h2 { font-size: 16.5px; line-height: 1.4; font-weight: 700; margin: 0 0 10px; }
+.cs-terms-body h3 { margin: 14px 0 6px; font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--primary) 85%, #000); }
+.cs-terms-body p { margin: 0 0 9px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cs-terms-body .cs-terms-version { font-size: 12px; color: color-mix(in srgb, var(--primary) 80%, #000); margin: 12px 0 24px; }
+.cs-check { display: flex; gap: 11px; align-items: flex-start; font-weight: 600; font-size: 15px; line-height: 1.4; cursor: pointer; padding: 10px 2px 2px; min-height: 44px; flex: none; border-top: 1px solid color-mix(in srgb, var(--primary) 16%, transparent); }
+.cs-check input { width: 24px; height: 24px; flex: none; accent-color: var(--primary); margin: 0; }
+.cs-terms .cs-btn { flex: none; }
+.cs-terms .cs-error { flex: none; }
+@media (min-width: 520px) {
+  /* 56px page padding + 58px header + 2px stage border */
+  .cs-screen[data-screen='terms'] { max-height: max(470px, min(840px, calc(100dvh - 116px))); }
+  .cs-stage:has(.cs-watermark) .cs-screen[data-screen='terms'] { max-height: max(470px, min(788px, calc(100dvh - 168px))); }
+}
+
+/* 03 Verify — icon + label panels, winter foreground grounding the lower half */
+.cs-screen[data-screen='verify'] { padding-top: 28px; gap: 14px; }
+.cs-screen[data-screen='verify'] .cs-title { font-size: clamp(26px, 7.4cqw, 31px); }
+.cs-verify-form { display: grid; gap: 13px; position: relative; z-index: 2; }
+.cs-field { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 9px 10px; padding: 15px 16px 16px; align-items: center; }
+.cs-field > svg { width: 26px; height: 26px; color: var(--primary); }
+.cs-field label { font-weight: 600; font-size: 15.5px; }
+.cs-field input { grid-column: 2; width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid #d2ae7a; border-radius: 10px; background: #ffffff; box-shadow: inset 0 1px 4px rgba(58, 4, 12, .12); color: #2e1014; font: inherit; font-size: 17px; }
+.cs-field input::placeholder { color: #7a5a5e; }
+.cs-field small { grid-column: 2; color: #8a1c4c; font-size: 13.5px; }
+.cs-privacy { display: flex; align-items: flex-start; justify-content: center; gap: 7px; position: relative; z-index: 2; align-self: center; padding: 6px 14px; border-radius: 16px; text-shadow: none; background: color-mix(in srgb, var(--ink) 78%, transparent); border: 1px solid rgba(255, 255, 255, .16); }
+.cs-privacy svg { flex: none; width: 17px; height: 17px; margin-top: 2px; }
+.cs-screen[data-screen='verify'] .cs-link { position: relative; z-index: 2; margin-top: -4px; }
+.cs-foreground { position: relative; flex: 1 1 auto; min-height: 30cqw; margin: -34px -18px calc(-22px - env(safe-area-inset-bottom)); pointer-events: none; overflow: hidden; }
+.cs-foreground::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: var(--snow, none) center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 55%); mask-image: linear-gradient(transparent, #000 55%); opacity: .85; }
+.cs-foreground::after { content: ''; position: absolute; right: -8%; bottom: 0; width: 70%; height: 80%; background: radial-gradient(ellipse at 62% 70%, rgba(255, 226, 160, .5), rgba(255, 150, 120, .16) 40%, transparent 68%); mix-blend-mode: screen; }
+.cs-foreground img { position: absolute; }
+.cs-foreground .tree { height: 44cqw; left: -9%; bottom: 3%; filter: brightness(.96) drop-shadow(0 6px 8px rgba(58, 4, 12, .6)); }
+.cs-foreground .gift { filter: drop-shadow(0 9px 6px rgba(58, 4, 12, .55)); z-index: 1; }
+.cs-foreground .gift.back { width: 19cqw; right: 22%; bottom: 7%; rotate: -6deg; filter: brightness(.9) drop-shadow(0 7px 5px rgba(58, 4, 12, .55)); }
+.cs-foreground .gift.front { width: 27cqw; right: 2%; bottom: 3%; rotate: 5deg; }
+
+/* 04 Gift selection — one scene: big tree, halo, irregular cluster of independent gift buttons */
+.cs-screen[data-screen='gifts'] { gap: 10px; padding-top: 22px; }
+.cs-title.gold { color: var(--gold-hi); text-shadow: 0 1px 0 #8f5c33, 0 3px 12px rgba(58, 4, 12, .9); }
+.cs-rule { display: inline-flex; align-items: center; gap: 12px; }
+.cs-rule::before, .cs-rule::after { content: ''; width: 34px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--gold-hi)); }
+.cs-rule::after { rotate: 180deg; }
+.cs-remaining { align-self: center; display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--gold); border-radius: 30px; padding: 6px 22px; font-weight: 600; font-size: 15px;
+  background: linear-gradient(100deg, var(--emerald), color-mix(in srgb, var(--green) 62%, var(--emerald)), var(--emerald)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .3), 0 0 15px color-mix(in srgb, var(--gold) 45%, transparent); position: relative; z-index: 2; }
+.cs-scene { position: relative; flex: 1 1 auto; min-height: 112cqw; max-height: 140cqw; margin: -4px -18px 0; isolation: isolate; }
+.cs-scene .halo { position: absolute; left: 50%; bottom: 6%; width: 110%; height: 92%; translate: -50% 0; z-index: -1; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 58%, rgba(255, 243, 185, .8) 0%, rgba(245, 185, 103, .36) 16%, rgba(255, 150, 120, .15) 38%, transparent 68%); }
+.cs-scene .tree { position: absolute; width: 92%; height: 80%; object-fit: contain; object-position: bottom; left: 5%; bottom: 17%; z-index: 0; filter: drop-shadow(0 8px 10px rgba(58, 4, 12, .55)); pointer-events: none; }
+.cs-scene .snow { height: 16%; bottom: -5%; z-index: 9; opacity: .7; -webkit-mask-image: linear-gradient(transparent, #000 55%, transparent); mask-image: linear-gradient(transparent, #000 55%, transparent); }
+.cs-gifts { position: absolute; inset: 0; z-index: 3; }
+.cs-gift { position: absolute; display: block; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; z-index: 3;
+  filter: drop-shadow(0 9px 5px rgba(58, 4, 12, .55)); transition: scale .16s ease, translate .16s ease, filter .16s ease; -webkit-tap-highlight-color: transparent; }
+.cs-gift img { display: block; width: 100%; height: auto; pointer-events: none; }
+/* six boxes (default): back row sits higher and slightly smaller; front row overlaps it */
+.cs-gifts[data-count='6'] > :nth-child(1) { width: 28%; left: 1%; bottom: 25%; rotate: -3deg; }
+.cs-gifts[data-count='6'] > :nth-child(2) { width: 27%; left: 36.5%; bottom: 28%; }
+.cs-gifts[data-count='6'] > :nth-child(3) { width: 29%; right: 0; bottom: 24%; rotate: 3deg; }
+.cs-gifts[data-count='6'] > :nth-child(4) { width: 30%; left: 4%; bottom: 5%; z-index: 5; rotate: -4deg; }
+.cs-gifts[data-count='6'] > :nth-child(5) { width: 37%; left: 31.5%; bottom: 1.5%; z-index: 6; }
+.cs-gifts[data-count='6'] > :nth-child(6) { width: 30%; right: 1%; bottom: 6%; z-index: 5; rotate: 4deg; }
+.cs-gifts[data-count='5'] > :nth-child(1) { width: 30%; left: 9%; bottom: 25%; rotate: -4deg; }
+.cs-gifts[data-count='5'] > :nth-child(2) { width: 30%; right: 9%; bottom: 25%; rotate: 4deg; }
+.cs-gifts[data-count='5'] > :nth-child(3) { width: 30%; left: 2%; bottom: 5%; z-index: 5; rotate: -4deg; }
+.cs-gifts[data-count='5'] > :nth-child(4) { width: 37%; left: 31.5%; bottom: 1.5%; z-index: 6; }
+.cs-gifts[data-count='5'] > :nth-child(5) { width: 30%; right: 2%; bottom: 6%; z-index: 5; rotate: 4deg; }
+.cs-gifts[data-count='7'] > :nth-child(1) { width: 25%; left: 0; bottom: 27%; rotate: -3deg; }
+.cs-gifts[data-count='7'] > :nth-child(2) { width: 24%; left: 25%; bottom: 30%; }
+.cs-gifts[data-count='7'] > :nth-child(3) { width: 24%; left: 51%; bottom: 30%; }
+.cs-gifts[data-count='7'] > :nth-child(4) { width: 25%; right: 0; bottom: 26%; rotate: 3deg; }
+.cs-gifts[data-count='7'] > :nth-child(5) { width: 30%; left: 3%; bottom: 5%; z-index: 5; rotate: -4deg; }
+.cs-gifts[data-count='7'] > :nth-child(6) { width: 36%; left: 32%; bottom: 1.5%; z-index: 6; }
+.cs-gifts[data-count='7'] > :nth-child(7) { width: 30%; right: 1%; bottom: 6%; z-index: 5; rotate: 4deg; }
+.cs-gifts .cs-gift:hover:not(:disabled), .cs-gifts .cs-gift:focus-visible, .cs-gifts .cs-gift[data-chosen='true'] { z-index: 8; translate: 0 -5px; scale: 1.05;
+  filter: drop-shadow(0 0 3px #fff8bf) drop-shadow(0 0 8px #ffc152) drop-shadow(0 0 18px rgba(255, 185, 64, .9)); }
+.cs-root .cs-gift:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 0; border-radius: 14px; }
+.cs-gift:disabled { cursor: not-allowed; }
+.cs-gift:disabled:not([data-chosen='true']) { filter: brightness(.8) saturate(.9) drop-shadow(0 9px 5px rgba(58, 4, 12, .55)); }
+.cs-gift[data-chosen='true'] { animation: cs-pulse .9s ease-in-out infinite; }
+@keyframes cs-pulse { 50% { scale: 1.09; translate: 0 -8px; } }
+.cs-hint { align-self: center; padding: 4px 16px; border-radius: 20px; font-size: 14px; background: color-mix(in srgb, var(--ink) 78%, transparent); border: 1px solid rgba(255, 255, 255, .14); text-shadow: none; position: relative; z-index: 2; margin-top: -4px; }
+
+/* 05 Opening — mandatory 4 s sequence, no controls: 0–12.5% glow + anticipation on the closed box, 12.5–37.5% zoom and
+   lid lift, 37.5–75% light, particles and the sealed coupon rising out of the box, 75–100% coupon settles above it. */
+.cs-opening { justify-content: center; gap: 10px; }
+.cs-opening::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--deep) 78%, transparent) 74%, color-mix(in srgb, var(--ink) 80%, transparent) 100%), radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--gold) 26%, transparent), transparent 46%), radial-gradient(ellipse at 50% 42%, transparent 34%, color-mix(in srgb, var(--ink) 50%, transparent) 84%); }
+.cs-box { position: relative; flex: none; width: min(92%, 380px); aspect-ratio: 1 / 1.2; margin: 0 auto 2px; isolation: isolate; animation: cs-zoom var(--open-ms, 4000ms) cubic-bezier(.3, .6, .2, 1) both; }
+.cs-box img { position: absolute; }
+.cs-box .body { width: 80%; left: 10%; bottom: 3%; z-index: 3; filter: drop-shadow(0 0 18px rgba(255, 214, 130, .5)); }
+/* same image again, clipped to the outer walls below the rim, so the coupon visibly comes out from inside the box */
+.cs-box .body.front { z-index: 6; filter: none; clip-path: polygon(0 21.5%, 67.5% 30.5%, 100% 9.5%, 100% 100%, 0 100%); }
+.cs-box .lid { width: 85%; left: 7.5%; bottom: 34.5%; z-index: 7; transform-origin: 50% 70%; animation: cs-lid var(--open-ms, 4000ms) cubic-bezier(.3, .6, .2, 1) both; filter: drop-shadow(0 14px 12px rgba(58, 4, 12, .4)); }
+.cs-box .closed { width: 85%; left: 7.5%; bottom: 3%; z-index: 8; transform-origin: 50% 100%; animation: cs-closed var(--open-ms, 4000ms) ease-in-out both; }
+.cs-box::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 9%; z-index: 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(58, 4, 12, .6), transparent 68%); filter: blur(5px); }
+.cs-box .glow { position: absolute; inset: -6% -26% -4%; z-index: 2; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, #fff 0%, #fff4bc 6%, rgba(255, 211, 106, .7) 18%, rgba(255, 170, 70, .3) 36%, transparent 62%); animation: cs-glow var(--open-ms, 4000ms) ease-out both; }
+.cs-box .rays { position: absolute; inset: -14% -34% -6%; z-index: 1; pointer-events: none; background: repeating-conic-gradient(from 4deg at 50% 54%, rgba(255, 226, 140, .5) 0deg, transparent 6deg, transparent 20deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 54%, #000 8%, transparent 66%); mask-image: radial-gradient(ellipse at 50% 54%, #000 8%, transparent 66%); animation: cs-rays var(--open-ms, 4000ms) ease-out both; }
+.cs-box .inner { position: absolute; left: 14%; right: 14%; bottom: 40%; height: 34%; z-index: 4; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 70%, #fffbe6 0%, rgba(255, 233, 160, .95) 30%, rgba(255, 205, 110, .45) 55%, transparent 74%); filter: blur(5px); animation: cs-inner var(--open-ms, 4000ms) ease-out both; }
+.cs-box .cs-mystery.rise { position: absolute; left: 14%; width: 72%; bottom: 21%; z-index: 5; rotate: -4deg; animation: cs-rise var(--open-ms, 4000ms) cubic-bezier(.25, .7, .2, 1) both; }
+.cs-box .spark { z-index: 9; width: 13%; height: auto; top: 14%; right: 4%; animation: cs-spark var(--open-ms, 4000ms) ease-out both; filter: drop-shadow(0 0 8px rgba(255, 202, 94, .9)); }
+.cs-box .spark.s2 { top: 36%; right: auto; left: 2%; width: 11%; animation-delay: calc(var(--open-ms, 4000ms) * .04); }
+.cs-box .spark.s3 { top: 3%; right: auto; left: 22%; width: 7%; animation-delay: calc(var(--open-ms, 4000ms) * .08); }
+.cs-box .spark.s4 { top: 50%; right: 1%; width: 8%; animation-delay: calc(var(--open-ms, 4000ms) * .12); }
+.cs-box .spark.s5 { top: 24%; right: auto; left: 10%; width: 6%; animation-delay: calc(var(--open-ms, 4000ms) * .16); }
+.cs-box .spark.s6 { top: 6%; right: 16%; width: 9%; animation-delay: calc(var(--open-ms, 4000ms) * .2); }
+.cs-box .mote { position: absolute; z-index: 9; left: calc(18% + var(--i) * 7%); bottom: 46%; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #fff, #ffd36a 45%, transparent 72%); box-shadow: 0 0 8px #ffd36a;
+  animation: cs-mote calc(var(--open-ms, 4000ms) * .5) ease-out calc(var(--open-ms, 4000ms) * (.36 + var(--i) * .035)) both; }
+.cs-box .mote:nth-child(odd) { width: 4px; height: 4px; }
+@keyframes cs-zoom { 0%, 12.5% { transform: scale(.84); } 37.5%, 100% { transform: scale(1); } }
+@keyframes cs-closed { 0% { opacity: 1; transform: none; filter: drop-shadow(0 0 0 rgba(255, 211, 106, 0)); } 3% { transform: scale(1.03, .97); } 6% { transform: scale(.98, 1.03) rotate(-1.6deg); } 9% { transform: scale(1.01, .99) rotate(1.6deg); }
+  12.5% { opacity: 1; transform: none; filter: drop-shadow(0 0 22px rgba(255, 211, 106, .95)); } 13.5%, 100% { opacity: 0; transform: none; } }
+@keyframes cs-lid { 0%, 12.5% { opacity: 0; transform: none; } 13.5% { opacity: 1; transform: none; } 37.5% { opacity: 1; transform: translate(-3%, -66%) rotate(-13deg); } 52%, 100% { opacity: 0; transform: translate(-9%, -120%) rotate(-24deg); } }
+@keyframes cs-glow { 0%, 6% { opacity: 0; transform: scale(.5); } 12.5% { opacity: .45; transform: scale(.7); } 30% { opacity: .5; transform: scale(.7); } 60%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes cs-rays { 0%, 34% { opacity: 0; transform: scale(.4) rotate(-10deg); } 70% { opacity: 1; transform: scale(1) rotate(0); } 100% { opacity: 1; transform: scale(1.04) rotate(6deg); } }
+@keyframes cs-inner { 0%, 20% { opacity: 0; transform: scaleY(.3); } 45%, 100% { opacity: 1; transform: none; } }
+@keyframes cs-rise { 0%, 37.5% { opacity: 0; transform: translateY(0) scale(.4); } 42% { opacity: 1; } 75% { opacity: 1; transform: translateY(-92%) scale(.82); } 88% { transform: translateY(-112%) scale(1.04); } 100% { opacity: 1; transform: translateY(-106%) scale(1); } }
+@keyframes cs-spark { 0%, 36% { opacity: 0; transform: scale(.3) rotate(-20deg); } 62% { opacity: 1; transform: scale(1.2) rotate(8deg); } 100% { opacity: .95; transform: scale(1) rotate(0); } }
+@keyframes cs-mote { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 4.5) * 9px), -190px) scale(1.2); } }
+.cs-opening .cs-title { font-size: clamp(23px, 6.4cqw, 27px); }
+.cs-progress { width: 62%; max-width: 250px; height: 5px; margin: 6px auto 0; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--ivory) 40%, transparent); flex: none; }
+.cs-progress::after { content: ''; display: block; height: 100%; background: linear-gradient(90deg, #e09a3d, #fff9d2); box-shadow: 0 0 12px #ffdc81; animation: cs-progress var(--open-ms, 4000ms) linear both; }
+@keyframes cs-progress { from { width: 0; } to { width: 100%; } }
+
+/* Sealed mystery coupon: gold ticket art + HTML caption. It never contains reward data. */
+.cs-mystery { display: block; aspect-ratio: 640 / 400; padding: 0; border: 0; background: none; color: #7a1020; font: inherit; -webkit-tap-highlight-color: transparent; }
+.cs-mystery-face, .cs-mystery-back { position: absolute; inset: 0; background: var(--mystery, linear-gradient(135deg, #f6c54e, #fff1b8, #e2a52f)) center / 100% 100% no-repeat; border-radius: 6%; }
+.cs-mystery-face { display: grid; align-content: center; justify-items: center; gap: 1cqw; padding: 0 14%; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cs-mystery-face svg { width: 16%; height: auto; color: #b3122a; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .6)); }
+.cs-mystery-face b { font-weight: 700; font-size: clamp(22px, 8.2cqw, 36px); line-height: 1.1; color: #8f0d20; text-shadow: 0 1px 0 rgba(255, 250, 220, .85); white-space: nowrap; }
+.cs-mystery-face i { font-style: normal; font-size: clamp(9px, 2.5cqw, 11.5px); letter-spacing: .16em; font-weight: 600; color: #7a4a08; white-space: nowrap; }
+.cs-mystery-face::after { content: ''; position: absolute; left: -9%; top: -26%; width: 44%; aspect-ratio: 1.45; background: var(--bow, none) center / contain no-repeat; rotate: -14deg; filter: drop-shadow(0 5px 5px rgba(58, 4, 12, .45)); }
+.cs-box .cs-mystery-face b { font-size: clamp(18px, 6.4cqw, 28px); }
+.cs-mystery-back { background-image: var(--coupon-back, linear-gradient(#fff9ed, #ffe7bd)); transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; opacity: 0; }
+
+/* 06 Mystery coupon reveal — waits for the tap; nothing here is on a timer */
+.cs-screen.cs-coupon { gap: 8px; padding-top: 20px; }
+.cs-coupon::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--deep) 70%, transparent) 84%, color-mix(in srgb, var(--ink) 74%, transparent) 100%), radial-gradient(ellipse at 50% 44%, color-mix(in srgb, var(--gold) 34%, transparent), transparent 50%), radial-gradient(ellipse at 50% 46%, transparent 36%, color-mix(in srgb, var(--ink) 46%, transparent) 88%); }
+.cs-coupon .cs-title { font-size: clamp(27px, 7.8cqw, 33px); line-height: 1.22; }
+.cs-reveal { position: relative; flex: 1 1 auto; min-height: 104cqw; max-height: 128cqw; margin: 0 -18px; isolation: isolate; }
+.cs-reveal .rays { position: absolute; inset: -6% -20% 4%; z-index: 0; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 226, 140, .46) 0deg, transparent 7deg, transparent 20deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 46%, #000 10%, transparent 64%); mask-image: radial-gradient(ellipse at 50% 46%, #000 10%, transparent 64%); animation: cs-turn 26s linear infinite; }
+@keyframes cs-turn { to { transform: rotate(360deg); } }
+.cs-reveal > .cs-mystery { position: absolute; left: 11%; width: 78%; top: 9%; z-index: 4; cursor: pointer; rotate: -4deg; border-radius: 16px; perspective: 900px;
+  filter: drop-shadow(0 0 16px rgba(255, 220, 130, .85)) drop-shadow(0 16px 12px rgba(58, 4, 12, .45)); }
+/* the button's own box never moves (stable tap target); the floating and the flip happen on the inner layer */
+.cs-reveal > .cs-mystery .flip { position: absolute; inset: 0; transform-style: preserve-3d; animation: cs-float 3.2s ease-in-out infinite; }
+.cs-root .cs-reveal > .cs-mystery:focus-visible { outline: 4px solid #fff; outline-offset: 6px; border-radius: 16px; }
+@keyframes cs-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+.cs-openbox { position: absolute; left: 24%; width: 52%; bottom: 1%; z-index: 2; pointer-events: none; }
+.cs-openbox .body { display: block; width: 100%; height: auto; position: relative; filter: drop-shadow(0 10px 8px rgba(58, 4, 12, .5)); }
+.cs-openbox .inner { position: absolute; left: -22%; right: -22%; top: -92%; height: 150%; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 88%, #fffbe6 0%, rgba(255, 233, 160, .9) 12%, rgba(255, 205, 110, .42) 32%, transparent 62%); animation: cs-breathe 2.6s ease-in-out infinite; }
+@keyframes cs-breathe { 50% { opacity: .72; } }
+.cs-reveal .spark { position: absolute; z-index: 5; width: 9%; top: 4%; right: 7%; pointer-events: none; animation: cs-twinkle 2.2s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(255, 202, 94, .9)); }
+.cs-reveal .spark.s2 { top: 52%; right: auto; left: 6%; width: 7%; animation-delay: .7s; }
+.cs-reveal .spark.s3 { top: 58%; right: 9%; width: 6%; animation-delay: 1.3s; }
+@keyframes cs-twinkle { 0%, 100% { opacity: .35; scale: .7; } 50% { opacity: 1; scale: 1.1; } }
+.cs-reveal .flash { position: absolute; inset: -30% -10%; z-index: 6; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 40%, #fff 0%, #fff6c8 22%, rgba(255, 211, 106, .85) 44%, transparent 72%); }
+.cs-confetti { position: absolute; left: 50%; top: 34%; z-index: 7; pointer-events: none; }
+.cs-confetti span { position: absolute; width: 9px; height: 14px; border-radius: 2px; opacity: 0; background: var(--gold); rotate: calc(var(--i) * 20deg); }
+.cs-confetti span:nth-child(3n) { background: #fff; width: 7px; height: 7px; border-radius: 50%; }
+.cs-confetti span:nth-child(3n + 1) { background: var(--primary); }
+.cs-confetti span:nth-child(4n + 2) { background: var(--green, #008d49); }
+/* tap → brief anticipation, flip, gold flash, confetti; the result screen follows when the server answer is in */
+.cs-reveal[data-phase='revealing'] > .cs-mystery { cursor: default; }
+.cs-reveal[data-phase='revealing'] > .cs-mystery .flip { animation: cs-flip var(--reveal-ms, 1100ms) cubic-bezier(.4, .1, .2, 1) both; }
+.cs-reveal[data-phase='revealing'] .cs-mystery-face { animation: cs-face-out var(--reveal-ms, 1100ms) linear both; }
+.cs-reveal[data-phase='revealing'] .cs-mystery-back { animation: cs-face-in var(--reveal-ms, 1100ms) linear both; }
+@keyframes cs-face-out { 0%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes cs-face-in { 0%, 48% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.cs-reveal[data-phase='revealing'] .flash { animation: cs-flash var(--reveal-ms, 1100ms) ease-in both; }
+.cs-reveal[data-phase='revealing'] .cs-confetti span { animation: cs-confetti var(--reveal-ms, 1100ms) cubic-bezier(.1, .7, .3, 1) both; }
+@keyframes cs-flip { 0% { transform: none; } 16% { transform: scale(.92) rotate(-3deg); } 26% { transform: scale(.95) rotate(2deg); } 72% { transform: rotateY(180deg) scale(1.1); } 100% { transform: rotateY(180deg) scale(1.16); } }
+@keyframes cs-flash { 0%, 48% { opacity: 0; } 74% { opacity: 1; } 100% { opacity: .92; } }
+@keyframes cs-confetti { 0%, 52% { opacity: 0; transform: translateY(0) scale(.4); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(-150px - var(--i) * 6px)) rotate(calc(var(--i) * 47deg)) scale(1.1); } }
+.cs-tap { align-self: center; padding: 11px 26px; border-radius: 30px; font-weight: 600; font-size: 17px; color: #fff; text-shadow: 0 1px 2px rgba(58, 4, 12, .7); position: relative; z-index: 2;
+  background: linear-gradient(180deg, var(--primary), var(--deep)); border: 2px solid var(--gold); box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 60%, transparent), inset 0 1px 2px rgba(255, 255, 255, .5); }
+.cs-coupon .cs-error { position: relative; z-index: 2; }
+
+/* 07 Result — laurel heading, ivory-and-gold reward coupon with a satin bow (HTML text only), identity panel, actions; history is a separate view */
+.cs-screen[data-screen='result'] { gap: 10px; padding-top: 18px; }
+.cs-screen[data-screen='result']::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 24%, color-mix(in srgb, var(--gold) 40%, transparent), transparent 38%), radial-gradient(ellipse at 9% 34%, rgba(255, 224, 150, .4), transparent 12%), radial-gradient(ellipse at 91% 13%, rgba(255, 224, 150, .34), transparent 10%); }
+.cs-screen[data-screen='result'] .cs-title { font-size: clamp(25px, 7cqw, 29px); line-height: 1.26; }
+.cs-congrats { position: relative; align-self: center; padding: 0 58px; }
+.cs-congrats::before, .cs-congrats::after { content: ''; position: absolute; top: 6px; left: 2px; width: 44px; height: 62px; background: var(--laurel, none) center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(255, 205, 120, .45)); }
+.cs-congrats::after { left: auto; right: 2px; scale: -1 1; }
+.cs-voucher-wrap { position: relative; rotate: -3deg; margin: 34px 8px 8px; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--gold) 60%, transparent)) drop-shadow(0 9px 7px rgba(58, 4, 12, .5)); }
+.cs-voucher-wrap::after { content: ''; position: absolute; left: 50%; top: -42px; width: 104px; height: 70px; translate: -50% 0; background: var(--bow, none) center / contain no-repeat; filter: drop-shadow(0 4px 4px rgba(58, 4, 12, .4)); pointer-events: none; }
+.cs-voucher { position: relative; min-height: 150px; padding: 32px 40px 20px; display: grid; align-content: center; gap: 1px; text-align: center; color: color-mix(in srgb, var(--deep) 88%, #000);
+  background: var(--coupon) center / 100% 100% no-repeat; }
+.cs-voucher b { font-weight: 600; font-size: 17px; overflow-wrap: anywhere; position: relative; }
+.cs-voucher strong { font-size: clamp(36px, 12cqw, 50px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--primary); text-shadow: 0 1px #fff; overflow-wrap: anywhere; position: relative; }
+.cs-voucher span { font-size: 13px; color: #5a2a30; overflow-wrap: anywhere; position: relative; }
+.cs-data { display: grid; gap: 2px; font-size: 14.5px; padding: 11px 8px 10px 14px; }
+.cs-data h2 { font-size: 15.5px; font-weight: 700; text-align: center; margin: 0 6px 2px 0; }
+.cs-data dl { margin: 0; display: grid; }
+.cs-data-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 44px; align-items: center; gap: 4px; min-height: 42px; }
+.cs-data-row + .cs-data-row { border-top: 1px solid color-mix(in srgb, var(--primary) 11%, transparent); }
+.cs-data-row dt { color: #5a2a30; font-size: 13.5px; } .cs-data-row dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.cs-copy { display: grid; place-items: center; width: 44px; height: 42px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--primary); cursor: pointer; }
+.cs-copy:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.cs-copy svg { width: 20px; height: 20px; }
+.cs-data-date { font-size: 12px; color: #5a2a30; text-align: center; margin: 2px 6px 0 0 !important; }
+.cs-toast { min-height: 20px; font-size: 13.5px; color: var(--gold-hi); text-shadow: 0 1px 6px rgba(58, 4, 12, .9); }
+.cs-toast:empty { display: none; }
+.cs-screen[data-screen='result'] .cs-btn { min-height: 48px; }
+.cs-screen[data-screen='result'] .cs-link { margin: -2px 0 -6px; }
+.cs-noreward { padding: 28px 18px; text-align: center; font-size: 20px; font-weight: 700; }
+.cs-screen[data-screen='history'] { padding-top: 26px; }
+.cs-history { display: grid; gap: 9px; }
+.cs-history button { display: grid; gap: 2px; width: 100%; min-height: 58px; padding: 10px 14px; border-radius: 14px; border: 1px solid #fffaf0; color: var(--on-light); font: inherit; cursor: pointer; text-align: left;
+  background: linear-gradient(150deg, #fffefb, var(--ivory)); box-shadow: 0 5px 14px rgba(58, 4, 12, .3); }
+.cs-history button b { font-weight: 600; font-size: 15.5px; overflow-wrap: anywhere; }
+.cs-history button small { font-size: 12.5px; color: #5a2a30; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.cs-history button:hover { border-color: var(--gold); }
+
+/* Simulation marking (internal demo only): cannot be hidden by the capture toggle. */
+.cs-watermark { padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); font-size: 11.5px; line-height: 1.35; text-align: center; color: var(--gold-hi); background: color-mix(in srgb, var(--ink) 92%, #000); border-top: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
+.cs-watermark-overlay { position: absolute !important; inset: 0; z-index: 12 !important; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.cs-watermark-overlay span { transform: rotate(-24deg); font-size: 30px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; color: rgba(255, 255, 255, .13); text-shadow: 0 0 2px rgba(0, 0, 0, .25); }
+.cs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 370px) {
+  .cs-screen { padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); gap: 12px; }
+  .cs-hero, .cs-scene { margin-left: -14px; margin-right: -14px; }
+  .cs-foreground { margin-left: -14px; margin-right: -14px; }
+  .cs-data-row { grid-template-columns: 70px minmax(0, 1fr) 44px; font-size: 14px; }
+  .cs-voucher { padding: 18px 30px; min-height: 134px; }
+  .cs-congrats { padding: 0 50px; }
+}
+@media (max-height: 760px) {
+  .cs-screen[data-screen='landing'] { gap: 6px; padding-top: 10px; }
+  .cs-hero { min-height: 52cqw; }
+  .cs-scene { min-height: 98cqw; }
+  .cs-box { width: min(78%, 330px); }
+  .cs-voucher { min-height: 128px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-root *, .cs-root *::before, .cs-root *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+}

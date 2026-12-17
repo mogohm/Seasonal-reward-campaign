@@ -1,0 +1,8 @@
+01-landing height 844
+02-terms height 844
+03-verify height 844
+04-select height 844
+05-opening height 844
+06-result height 844
+PASS fresh, consent, invalid credentials, returning with chances, history, exhausted, simulated state restoration, viewport overflow, no uncaught JS errors
+Scope: Chromium inline HTML render, not real URL navigation. Browser policy blocks file:// and localhost. State restoration simulated using storage adapter; real reload, multi-tab, API, database, concurrent draws, CS URL and actual Next.js implementation NOT verified. At 390x844 the six fresh-flow screenshots measured document height 844; at 375/430/768/1440 only landing/result horizontal overflow checks executed. The mock draw is fixed 20% and not a production engine.

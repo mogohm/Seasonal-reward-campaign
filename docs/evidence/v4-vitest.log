@@ -1,0 +1,113 @@
+
+ RUN  v5.1.2 D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover
+
+ ✓ tests/unit/demo.test.ts > isolated demo gateway (T34) > uses fake identities and a visible simulation label 1ms
+ ✓ tests/unit/demo.test.ts > isolated demo gateway (T34) > still enforces the flow: terms → verify → one draw per chance 2803ms
+ ✓ tests/unit/demo.test.ts > isolated demo gateway (T34) > shows exactly the outcome the presenter selected, and can change it between draws 1280ms
+ ✓ tests/unit/demo.test.ts > isolated demo gateway (T34) > does not consume a chance when the selection is unknown or the simulated campaign is not active 918ms
+ ✓ tests/unit/demo.test.ts > isolated demo gateway (T34) > random mode only ever returns mock rewards 23032ms
+ ✓ tests/unit/demo.test.ts > demo access gate > fails closed without a strong configuration 1ms
+ ✓ tests/unit/demo.test.ts > demo access gate > accepts only the exact access code 1ms
+ ✓ tests/unit/demo.test.ts > demo access gate > limits attempts per address and resets after the window 0ms
+ ✓ tests/unit/demo.test.ts > demo access gate > requires the custom header and a same-origin Origin 1ms
+ ✓ tests/integration/draw.test.ts > eligible pool > T08 locked, inactive, zero-weight and zero-stock rewards never come out (200 draws) 1055ms
+ ✓ tests/integration/draw.test.ts > eligible pool > T09 when every reward is unavailable the draw stops and no chance is consumed 40ms
+ ✓ tests/integration/draw.test.ts > eligible pool > T09b no-reward mode with no distributable coupon also stops without deduction 8ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T10 thirty customers race for the last unit: exactly one wins, stock never negative, losers keep their chance 497ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T10b 60 concurrent draws over 25 units: issued == draws == used == 25, per-reward stock exact 590ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T11 double tap (same intent, same key, 12 parallel requests): one draw, one decrement, one chance 25ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T12 two tabs get the same pending intent; different idempotency keys commit one identical outcome 26ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T13 retry after a lost response returns the same result and reference 14ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T13b an idempotency key cannot be reused for a different intent 13ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T14 an exception injected just before COMMIT rolls back stock, chance, draw and audit 16ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T15 replaying a stale (already committed) intent while another chance exists returns the old draw only 16ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T15b foreign or fabricated intents allocate nothing 15ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T16 three chances: a new intent is issued only after explicit acknowledgement; exactly one draw per chance 26ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T16b DB uniqueness backs the service: a second draw row for the same chance is impossible 18ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T17 admin edits racing with draws: every draw snapshot matches exactly one config version, stock stays consistent 467ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > T18 approved no-reward mode: explicit NO_REWARD outcome consumes the chance but never stock 26ms
+ ✓ tests/integration/draw.test.ts > concurrency and idempotency (real PostgreSQL) > distribution sanity: A60/B30/C10 with C locked renormalises to ~2:1 over 600 real draws 2664ms
+ ✓ tests/integration/admin.test.ts > rewards administration > T28 stale expected version is rejected: no lost update 49ms
+ ✓ tests/integration/admin.test.ts > rewards administration > stock edits preserve issued quantity and cannot go below it 237ms
+ ✓ tests/integration/admin.test.ts > rewards administration > effective odds: A60/B30/C10 with C locked shows 66.67 / 33.33 / 0 3ms
+ ✓ tests/integration/admin.test.ts > rewards administration > T27 permission matrix denies stock changes to CS, AUDITOR and EXPORTER (HTTP 403 path is covered in e2e) 0ms
+ ✓ tests/integration/admin.test.ts > eligibility adjustments > adjustment is audited with reason, versioned, and can never drop below used chances 23ms
+ ✓ tests/integration/admin.test.ts > claims > T29 concurrent CS updates: exactly one transition and one fulfilment record 24ms
+ ✓ tests/integration/admin.test.ts > claims > T30 cancel needs OWNER + reason, is audited, and returns neither stock nor chance 26ms
+ ✓ tests/integration/admin.test.ts > claims > T31 forged / foreign references find nothing; real ones resolve to the DB record with role-based masking 70ms
+ ✓ tests/integration/admin.test.ts > claims > T32 export: formula-injection neutralised, leading zeros kept, audited; role gate requires EXPORTER + read role 62ms
+ ✓ tests/integration/admin.test.ts > settings and activation gate > T07 activation with missing approved config is rejected server-side with a readiness report; nothing changes 9ms
+ ✓ tests/integration/admin.test.ts > settings and activation gate > T45 CS URL or terms unset keeps activation blocked; complete approved config activates and records approver 18ms
+ ✓ tests/integration/admin.test.ts > settings and activation gate > T07b in production, mock-flagged configuration blocks activation and hides the campaign from the public 9ms
+ ✓ tests/integration/admin.test.ts > settings and activation gate > OPERATION can edit a draft but cannot publish or touch a live campaign; terms versions are immutable 12ms
+ ✓ tests/integration/admin.test.ts > settings and activation gate > only a platform admin can create campaigns; new campaigns are DRAFT with no business defaults 5ms
+ ✓ tests/integration/admin.test.ts > dashboard and audit > T42 aggregates reconcile with committed rows and contain no PII 318ms
+ ✓ tests/integration/admin.test.ts > dashboard and audit > audit log: OWNER/AUDITOR see everything, others only their own actions; entries never contain full PII 35ms
+ ✓ tests/integration/admin.test.ts > dashboard and audit > admin login: wrong password, unknown user and inactive user are indistinguishable; throttled 704ms
+ ✓ tests/integration/import.test.ts > import pipeline > T21 multiple CSV + XLSX files: mapping, preview counts and commit 101ms
+ ✓ tests/integration/import.test.ts > import pipeline > T22 numeric Excel ID cell (leading zero already lost) is flagged, never reconstructed 26ms
+ ✓ tests/integration/import.test.ts > import pipeline > T23 same file re-import adds no rights; overlapping different file is idempotent row by row 22ms
+ ✓ tests/integration/import.test.ts > import pipeline > T24 same ID with a different phone is a conflict and never overwrites (also when the clash appears between preview and commit) 12ms
+ ✓ tests/integration/import.test.ts > import pipeline > T24b supplied invalid/conflict fixture is classified row by row 6ms
+ ✓ tests/integration/import.test.ts > import pipeline > T25 re-import after chances were used preserves used counter, total and reward history; differing total is a conflict 95ms
+ ✓ tests/integration/import.test.ts > import pipeline > T26 hostile uploads are rejected safely: formulas, macros, wrong type, binary, oversize, too many rows 39ms
+ ✓ tests/integration/import.test.ts > import pipeline > missing chances use the configured default only when one is set; same mobile on several IDs goes to conflict review 13ms
+stdout | tests/integration/import.test.ts > import pipeline > 10,000-row file previews and commits (upper end of the expected audience)
+[measure] 10k-row preview+commit: 504 ms (imported 10000)
+
+ ✓ tests/integration/import.test.ts > import pipeline > 10,000-row file previews and commits (upper end of the expected audience) 508ms
+ ✓ tests/integration/reveal.test.ts > mystery coupon reveal (V4) > V4-01 the draw answer and every owner read stay sealed until reveal: no outcome, no reward 105ms
+ ✓ tests/integration/reveal.test.ts > mystery coupon reveal (V4) > V4-02 reveal is idempotent and returns the reward the draw committed; it never touches chances, stock or draws 199ms
+ ✓ tests/integration/reveal.test.ts > mystery coupon reveal (V4) > V4-03 a sealed coupon cannot be acknowledged or skipped: the next chance opens only after reveal + acknowledgement 41ms
+ ✓ tests/integration/reveal.test.ts > mystery coupon reveal (V4) > V4-04 reveal is owner- and campaign-scoped: another customer, another campaign or a made-up reference reveal nothing 32ms
+ ✓ tests/integration/reveal.test.ts > mystery coupon reveal (V4) > V4-05 the reveal still works after the campaign ended: a committed draw is never lost 13ms
+ ✓ tests/integration/terms-verify.test.ts > terms gate > T01 direct verify before acceptance is rejected server-side 46ms
+ ✓ tests/integration/terms-verify.test.ts > terms gate > T02 accepting an old version after the version changed requires the new version 55ms
+ ✓ tests/integration/terms-verify.test.ts > terms gate > T02b a verified customer cannot draw after the version changes until re-accepting 22ms
+ ✓ tests/integration/terms-verify.test.ts > terms gate > acceptance time is the database clock and is bound to the customer on verify (session rotated) 7ms
+ ✓ tests/integration/terms-verify.test.ts > verification > T03 ID with a different customer’s phone gets the same generic rejection as an unknown ID 23ms
+ ✓ tests/integration/terms-verify.test.ts > verification > T03b blocked or not-in-campaign customers are rejected generically 11ms
+ ✓ tests/integration/terms-verify.test.ts > verification > T04 leading zeros are significant in Brand ID and +66 / dashed phones normalise to the same record 18ms
+ ✓ tests/integration/terms-verify.test.ts > verification > T05 repeated attempts are throttled with a generic 429 (shared store) 34ms
+ ✓ tests/integration/terms-verify.test.ts > campaign window > T06 before start: no verification, no intent, no draw 4ms
+ ✓ tests/integration/terms-verify.test.ts > campaign window > T06 after end: an intent issued while active can no longer allocate 12ms
+ ✓ tests/integration/terms-verify.test.ts > campaign window > T20 after the campaign ended, an owner with a committed result can verify and recover it; others cannot enter 25ms
+ ✓ tests/integration/terms-verify.test.ts > result history access > T19 an expired, revoked or forged session discloses nothing; a reference never works for another owner or campaign 21ms
+ ✓ tests/unit/core.test.ts > phone & Brand ID normalisation (T04) > normalises Thai mobile formats to 0XXXXXXXXX 1ms
+ ✓ tests/unit/core.test.ts > phone & Brand ID normalisation (T04) > rejects malformed numbers and non-strings 0ms
+ ✓ tests/unit/core.test.ts > phone & Brand ID normalisation (T04) > keeps Brand ID as an opaque string: leading zeros and case preserved, only outer whitespace trimmed 0ms
+ ✓ tests/unit/core.test.ts > phone & Brand ID normalisation (T04) > masks identifiers without revealing the middle 0ms
+ ✓ tests/unit/core.test.ts > CSV safety (T32) > neutralises formula-leading cells 0ms
+ ✓ tests/unit/core.test.ts > CSV safety (T32) > quotes every cell and round-trips through the parser, including quotes, commas and new lines 1ms
+ ✓ tests/unit/core.test.ts > CSV safety (T32) > rejects an unterminated quoted field 1ms
+ ✓ tests/unit/core.test.ts > messages > falls back safely and formats the period with an exclusive end 10ms
+ ✓ tests/unit/core.test.ts > weighted pool (T08, T09) > includes only active, unlocked, in-stock, positive-weight rewards 0ms
+ ✓ tests/unit/core.test.ts > weighted pool (T08, T09) > returns an empty pool when nothing is distributable, even in no-reward mode 0ms
+ ✓ tests/unit/core.test.ts > weighted pool (T08, T09) > adds the explicit no-reward entry only when configured, and validates its weight 0ms
+ ✓ tests/unit/core.test.ts > weighted pool (T08, T09) > maps every roll to exactly one entry with exact integer boundaries 0ms
+ ✓ tests/unit/core.test.ts > weighted pool (T08, T09) > renormalises odds over the remaining rewards when one is locked or out of stock 0ms
+ ✓ tests/unit/core.test.ts > weighted pool (T08, T09) > rejects absurd weights 0ms
+ ✓ tests/unit/core.test.ts > permission matrix (T27, T32) > denies by default and for unknown roles 0ms
+ ✓ tests/unit/core.test.ts > permission matrix (T27, T32) > keeps role boundaries 0ms
+ ✓ tests/unit/core.test.ts > permission matrix (T27, T32) > export needs EXPORTER plus a role that can read winners — even for the owner 0ms
+ ✓ tests/unit/core.test.ts > activation readiness gate (T07, T45) > is ready only when every approved setting is present 3ms
+ ✓ tests/unit/core.test.ts > activation readiness gate (T07, T45) > blocks mock configuration in production but tolerates it elsewhere 0ms
+ ✓ tests/unit/core.test.ts > activation readiness gate (T07, T45) > fails closed on each missing item 3ms
+ ✓ tests/unit/core.test.ts > activation readiness gate (T07, T45) > treats the placeholder logo as not approved for production 0ms
+ ✓ tests/unit/core.test.ts > configuration schema > rejects unknown keys, non-https CS URLs and non-allow-listed assets 1ms
+ ✓ tests/unit/core.test.ts > theme registry (T43) > registers at least two seasons with valid, local-only assets 0ms
+ ✓ tests/unit/core.test.ts > import parsing & validation (T21, T22, T24) > suggests a mapping from common header names 0ms
+ ✓ tests/unit/core.test.ts > import parsing & validation (T21, T22, T24) > keeps IDs as text, normalises phones, and separates invalid / duplicate / conflicting rows 1ms
+ ✓ tests/unit/core.test.ts > import parsing & validation (T21, T22, T24) > refuses unsupported or oversized files 1ms
+ ✓ tests/unit/journey.test.ts > seven-step journey state machine (V4) > allows the required successful sequence 1ms
+ ✓ tests/unit/journey.test.ts > seven-step journey state machine (V4) > the opening animation has exactly one exit: the sealed coupon 0ms
+ ✓ tests/unit/journey.test.ts > seven-step journey state machine (V4) > the sealed coupon cannot reach the result without the reveal interaction 0ms
+ ✓ tests/unit/journey.test.ts > seven-step journey state machine (V4) > a draw may only be requested from gift selection, a reveal only from a ready coupon 0ms
+ ✓ tests/unit/journey.test.ts > seven-step journey state machine (V4) > maps every state to one of the seven screens and every screen to an entry state 1ms
+ ✓ tests/unit/journey.test.ts > seven-step journey state machine (V4) > recovery follows the server: sealed coupon first, then undelivered result, then selection, then history 0ms
+
+ Test Files  8 passed (8)
+      Tests  101 passed (101)
+   Start at  13:01:38
+   Duration  44.98s (tests 94%, import 6%)
+

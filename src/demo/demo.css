@@ -1,0 +1,26 @@
+/* Internal demo studio chrome. The campaign screens themselves use the shared campaign.css. */
+.demo { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100dvh; background: #14091f; }
+.demo[data-capture='true'] { grid-template-columns: minmax(0, 1fr); }
+/* contain: paint keeps the campaign's fixed, blurred backdrop inside the stage so it can never cover the controls. */
+.demo-stage { min-width: 0; contain: paint; }
+.demo-panel { background: #fff; color: #21172d; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; position: sticky; top: 0; z-index: 20; height: 100dvh; overflow-y: auto; border-right: 3px solid #c79a2b; }
+.demo-panel h1 { font-size: 18px; margin: 0; } .demo-panel h1 span { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #8a5a00; border: 1px solid #c79a2b; border-radius: 20px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+.demo-panel label, .demo-login label { display: grid; gap: 4px; font-size: 13px; color: #4d4359; }
+.demo-panel select, .demo-panel input, .demo-login input { font: inherit; min-height: 40px; padding: 6px 10px; border: 1px solid #b9aecb; border-radius: 9px; background: #fff; color: #21172d; }
+.demo-panel button, .demo-login button, .demo-show { font: inherit; min-height: 42px; padding: 8px 14px; border-radius: 9px; border: 1px solid #5b2a86; background: #5b2a86; color: #fff; cursor: pointer; }
+.demo-panel button.ghost { background: #fff; color: #5b2a86; }
+.demo-panel :focus-visible, .demo-login :focus-visible, .demo-show:focus-visible { outline: 3px solid #c79a2b; outline-offset: 2px; }
+.demo-actions { display: grid; gap: 8px; }
+.demo-note { margin: 0; font-size: 12.5px; color: #645a70; line-height: 1.45; }
+.demo-creds { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; padding: 10px; background: #f7f5fa; border-radius: 9px; }
+.demo-creds dt { color: #645a70; } .demo-creds dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.demo-show { position: fixed; right: 10px; top: 10px; z-index: 50; opacity: .18; min-height: 32px; padding: 4px 10px; font-size: 12px; }
+.demo-show:hover, .demo-show:focus-visible { opacity: 1; }
+.demo-login { min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: #14091f; }
+.demo-login form { background: #fff; color: #21172d; border-radius: 16px; padding: 26px; width: min(400px, 100%); display: grid; gap: 12px; }
+.demo-login h1 { margin: 0; font-size: 22px; } .demo-login p { margin: 0; font-size: 14px; color: #645a70; }
+.demo-error { color: #a3203a !important; }
+@media (max-width: 860px) {
+  .demo { grid-template-columns: minmax(0, 1fr); }
+  .demo-panel { position: static; height: auto; border-right: 0; border-bottom: 3px solid #c79a2b; }
+}

@@ -1,0 +1,4329 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\playwright.config.ts",
+    "rootDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\global-setup.mjs",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "desktop-chromium",
+        "name": "desktop-chromium",
+        "testDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "mobile-chromium",
+        "name": "mobile-chromium",
+        "testDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "small-mobile-chromium",
+        "name": "small-mobile-chromium",
+        "testDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "tablet-webkit",
+        "name": "tablet-webkit",
+        "testDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "mobile-webkit",
+        "name": "mobile-webkit",
+        "testDir": "D:/github/mogohm/Seasonal Reward Campaign/seasonal-reward-handover/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "desktop-chromium",
+        "testDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "snapshotDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3100",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "desktop-chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "mobile-chromium",
+        "testDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "snapshotDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3100",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "hasTouch": true,
+          "isMobile": true,
+          "deviceScaleFactor": 2
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "mobile-chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "small-mobile-chromium",
+        "testDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "snapshotDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3100",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "hasTouch": true,
+          "isMobile": true,
+          "deviceScaleFactor": 2
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "small-mobile-chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "tablet-webkit",
+        "testDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "snapshotDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3100",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "webkit",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "hasTouch": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "tablet-webkit"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "mobile-webkit",
+        "testDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "snapshotDir": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3100",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 390,
+            "height": 844
+          },
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "mobile-webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "admin.spec.ts",
+      "file": "admin.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "admin back office",
+          "file": "admin.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "login gate, wrong password, and every section renders for the owner",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7806,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:04.725Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:09.074Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:20.848Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 8288,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:30.524Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:40.022Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d4043a9dd1ab94463227-6b107596d243f971202c",
+              "file": "admin.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "import wizard: preview separates valid / invalid / duplicate, commit adds only valid rows (T21 UI)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1718,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:12.651Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:09.101Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:20.877Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "data-changing scenario runs once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 57,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 179,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:38.913Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "data-changing scenario runs once",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 57,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:40.056Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d4043a9dd1ab94463227-df006871d46caec39e83",
+              "file": "admin.spec.ts",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "CS verifies a winner from the system record and marks the claim; operation sees masked data only (T29, T31)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4011,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:14.373Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:09.103Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:20.879Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "data-changing scenario runs once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 85,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 205,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:39.097Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "data-changing scenario runs once",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 85,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:40.059Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d4043a9dd1ab94463227-e02fb3eaf7654eec195f",
+              "file": "admin.spec.ts",
+              "line": 84,
+              "column": 3
+            },
+            {
+              "title": "activation is fail-closed in the UI and on the server (T07, T45)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1305,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:18.389Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:09.105Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:20.883Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "data-changing scenario runs once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 159,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 210,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:39.306Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "data-changing scenario runs once",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 159,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "admin is a desktop/tablet tool",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                        "line": 23,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:40.061Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "admin is a desktop/tablet tool",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\admin.spec.ts",
+                            "line": 23,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d4043a9dd1ab94463227-4250e444239183054f00",
+              "file": "admin.spec.ts",
+              "line": 158,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "customer.spec.ts",
+      "file": "customer.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "customer flow",
+          "file": "customer.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "six screens end to end: terms → verify → pick → open → result (T04, T35, T36, T37)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6283,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:04.722Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 6005,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:09.117Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5727,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:20.893Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6547,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:30.540Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 10677,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:40.073Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-fa136a3fbbd4852726a4",
+              "file": "customer.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "wrong ID/phone pair gets one generic message and no session (T03, T05)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1567,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:11.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1962,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:15.211Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1671,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:26.695Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2680,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:37.173Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 5100,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:50.797Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-b2e10673417956d4ef23",
+              "file": "customer.spec.ts",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "direct navigation cannot skip terms or verification (T01, T41)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2189,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:12.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2221,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:17.177Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1985,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:28.370Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2766,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:39.857Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3139,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:55.901Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-4ad73a1730f58992d312",
+              "file": "customer.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "two chances: second draw only after seeing the first result, then no chances left (T16)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6089,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:14.894Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 6021,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:19.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5813,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:30.358Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8318,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:42.632Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 12580,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:59.047Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-658adae48dc9a54ae5f6",
+              "file": "customer.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "double tap and lost response: exactly one result, recoverable (T11, T13, T39)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1568,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:20.986Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1819,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:25.426Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1829,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:36.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2620,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:50.954Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 4595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:37:11.631Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-f66fe941c156f7db053f",
+              "file": "customer.spec.ts",
+              "line": 143,
+              "column": 3
+            },
+            {
+              "title": "campaign states: coming soon, ended, maintenance, unknown (state screens)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2064,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:22.558Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2586,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:27.248Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2410,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:38.006Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2120,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:53.577Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3548,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:37:16.230Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-f605ec3fc3959c4675a6",
+              "file": "customer.spec.ts",
+              "line": 170,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "accessibility & theme (desktop Chromium only)",
+          "file": "customer.spec.ts",
+          "line": 184,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keyboard-only flow with reduced motion (T38)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1173,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:24.626Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:29.837Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:40.420Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:55.700Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:37:19.781Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-da3390409dc6704c83c2",
+              "file": "customer.spec.ts",
+              "line": 187,
+              "column": 3
+            },
+            {
+              "title": "a second season is only a theme + config change (T43)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chromium",
+                  "projectName": "desktop-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3687,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:25.804Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chromium",
+                  "projectName": "mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:29.839Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "small-mobile-chromium",
+                  "projectName": "small-mobile-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:40.422Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "tablet-webkit",
+                  "projectName": "tablet-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:36:55.703Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "single-project scenario",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                        "line": 185,
+                        "column": 40
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-webkit",
+                  "projectName": "mobile-webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:37:19.783Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "single-project scenario",
+                          "location": {
+                            "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\customer.spec.ts",
+                            "line": 185,
+                            "column": 40
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a47e7b5d353475863a75-6e8934820ed7b94c04e8",
+              "file": "customer.spec.ts",
+              "line": 226,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "demo.spec.ts",
+      "file": "demo.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "demo: access gate, forced outcome, persistent watermark, capture mode, reset (T34)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 9970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:04.708Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 10812,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:15.480Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 10359,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:27.082Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 13588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:38.067Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20642,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:40.929Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05384557491ebd602dd7-99bc1acd6c1d4d30efb5",
+          "file": "demo.spec.ts",
+          "line": 30,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "security.spec.ts",
+      "file": "security.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "security headers and no-store on sensitive surfaces",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 417,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:04.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.274Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:29.996Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.529Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.214Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-410b0b1be558a78eab71",
+          "file": "security.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "public payloads never expose weights, stock or other draw internals",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 185,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:05.165Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.302Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.025Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.533Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.244Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-7b33f9c8cb0579c09220",
+          "file": "security.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CSRF: mutations need the custom header and a same-origin Origin (T41)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 35,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:05.353Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.305Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.029Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.540Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.247Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-cb8a8437a80dfe4fbf7a",
+          "file": "security.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "injection payloads are treated as data: generic refusal, never a server error (T41)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 123,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:05.391Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.308Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.032Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.543Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.249Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-57536dd91b03ed360cb0",
+          "file": "security.spec.ts",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "draw API: needs a verified session, ignores client-chosen outcomes, replays instead of double-drawing (T11, T19, T33, T41)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 325,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:05.516Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.311Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.034Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.545Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.251Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-18bbc78af36471fe53ae",
+          "file": "security.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "admin API: authentication and server-side RBAC (T27, T31, T32)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:05.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.314Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.036Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.547Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.253Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-39244a53cfce11e744bb",
+          "file": "security.spec.ts",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "stored XSS: admin-entered copy is rendered as text (T41)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 728,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:07.547Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.317Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.038Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.549Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.255Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-4c568182178a09b773c3",
+          "file": "security.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "environment isolation: no demo surface on production, no production surface on demo (T33, T44)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:08.343Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.321Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.041Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.551Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.258Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-055499e8951cfeb9424e",
+          "file": "security.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "before hydration, forms cannot leak field values into the URL (T35)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 26,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:08.498Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 1,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:20.324Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "small-mobile-chromium",
+              "projectName": "small-mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 1,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:30.043Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet-webkit",
+              "projectName": "tablet-webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 3,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:39.553Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "API-level checks run once",
+                  "location": {
+                    "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                    "line": 5,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-webkit",
+              "projectName": "mobile-webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 2,
+                  "status": "skipped",
+                  "duration": 1,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:36:52.260Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "API-level checks run once",
+                      "location": {
+                        "file": "D:\\github\\mogohm\\Seasonal Reward Campaign\\seasonal-reward-handover\\tests\\e2e\\security.spec.ts",
+                        "line": 5,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-99672a4e4380b1d5372c",
+          "file": "security.spec.ts",
+          "line": 192,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T15:35:56.015Z",
+    "duration": 84804.84999999999,
+    "expected": 51,
+    "skipped": 59,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
