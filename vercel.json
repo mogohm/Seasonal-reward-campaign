@@ -1,0 +1,3 @@
+{
+  "buildCommand": "node scripts/deploy-prepare.mjs && npm run build"
+}
