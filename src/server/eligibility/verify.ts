@@ -34,6 +34,8 @@ export async function verifyCustomer(slug: string, token: string | null, brandId
   const verifyBy = parseConfig(c.config).verifyBy ?? 'BRAND_ID';
   // PHONE: the registered mobile is the only factor (approved for that campaign only, see docs/22). Anything sent as an ID is ignored.
   const byPhone = verifyBy === 'PHONE';
+  // Optional: the member also types a nickname. It never decides eligibility; it is stored with the member after the phone matched.
+  const collectNickname = byPhone && parseConfig(c.config).collectNickname === true;
   const brandId = cleanBrandId(brandIdRaw);
   const mobile = normalizeMobile(mobileRaw);
   const checks = await Promise.all([
@@ -59,7 +61,7 @@ export async function verifyCustomer(slug: string, token: string | null, brandId
     const ok = timingSafeEqualStr(cand?.normalized_mobile ?? 'x', mobile ?? 'y');
     if (ok && !phoneOk) { row = cand; phoneOk = true; } else if (!row) row = cand;
   }
-  if (!row || (!byPhone && !brandId) || !mobile || !phoneOk || row.status !== 'ELIGIBLE') throw fail(422, 'INVALID_VERIFICATION');
+  if (!row || ((!byPhone || collectNickname) && !brandId) || !mobile || !phoneOk || row.status !== 'ELIGIBLE') throw fail(422, 'INVALID_VERIFICATION');
 
   const hasHistory = row.draws > 0;
   // Outside the active window only owners with committed history may sign in, purely for result recovery (T20).
@@ -69,6 +71,8 @@ export async function verifyCustomer(slug: string, token: string | null, brandId
   const created = await withTx(async (tx) => {
     await revokeSession(tx, session.id);
     const s = await createSession(tx, c.id, row.id);
+    // The typed nickname is kept as long as this member has not drawn yet; after the draw the stored one stays (it is on the result and in the sheet).
+    if (collectNickname && !hasHistory) await tx.query(`UPDATE customers SET nickname = $2 WHERE id = $1 AND nickname IS DISTINCT FROM $2`, [row.id, brandId]);
     await tx.query(
       `INSERT INTO terms_acceptances(id, campaign_id, session_id, customer_id, terms_version, accepted_at)
        SELECT $1, campaign_id, $2, $3, terms_version, accepted_at FROM terms_acceptances

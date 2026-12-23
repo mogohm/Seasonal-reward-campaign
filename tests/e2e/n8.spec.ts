@@ -23,9 +23,10 @@ async function toVerify(page: Page) {
   await expect(go).toBeEnabled();
   await go.click();
   await page.getByLabel(/เบอร์โทรศัพท์มือถือ/).waitFor();
-  await expect(page.locator('#cs-brand')).toHaveCount(0); // phone-only campaign: no ID / nickname field
+  await page.getByLabel(brief.copy.identifierLabel).waitFor(); // nickname is asked and kept; the phone alone decides
 }
-async function verify(page: Page, mobile: string) {
+async function verify(page: Page, mobile: string, nickname = 'typedNick') {
+  await page.getByLabel(brief.copy.identifierLabel).fill(nickname);
   await page.getByLabel(/เบอร์โทรศัพท์มือถือ/).fill(mobile);
   await page.getByRole('button', { name: 'ตรวจสอบสิทธิ์' }).click();
 }
@@ -86,10 +87,13 @@ test('phone only: an unknown number gets the briefed message with a way to get h
   await expect(page.getByTestId('verify-terms')).toBeVisible();
   await shot(page, info, 'n8', '03-verify-error', false);
 
-  await verify(page, m.mobile);
+  // a missing nickname is asked for; any nickname is accepted with the member's phone and is the one shown and stored
+  await verify(page, m.mobile, '');
+  await expect(page.locator('#cs-brand-hint')).toBeVisible();
+  await verify(page, m.mobile, `Typed${m.mobile.slice(-3)}`);
   await page.locator('[data-screen="gifts"]').waitFor();
   await expect(page.getByTestId('remaining')).toHaveText(brief.copy.chancesText);
-  await expect(page.locator('.cs-header[data-logo="corner"] img')).toHaveAttribute('src', brief.brandLogoCompact);
+  await expect(page.locator('.cs-header[data-logo="center"] img')).toHaveAttribute('src', brief.brandLogo); // feedback #3: the wide logo, centred, on every screen
   await shot(page, info, 'n8', '04-gifts', false);
   await page.locator('.cs-gifts button').first().click();
   await page.locator('[data-screen="opening"]').waitFor();
@@ -101,10 +105,14 @@ test('phone only: an unknown number gets the briefed message with a way to get h
   const won = (await page.getByTestId('voucher').count()) > 0;
   if (won) {
     expect(brief.copy.winHeadlines).toContain((await page.getByTestId('win-headline').innerText()).trim());
-    await expect(page.getByTestId('reward-line')).toHaveText(/^คุณได้รับ P\$ มูลค่า [\d,]+ บาท$/);
-    await expect(page.getByTestId('credit-note')).toHaveText(brief.copy.creditNote);
+    // feedback #3: title, "P$ <value> บาท" on one line and the credit note are inside the coupon; no separate line under it
+    await expect(page.getByTestId('coupon-title')).toHaveText(brief.copy.couponTitle);
+    await expect(page.getByTestId('coupon-line')).toHaveText(/^P\$ [\d,]+ บาท$/);
+    await expect(page.getByTestId('voucher').getByTestId('credit-note')).toHaveText(brief.copy.creditNote);
+    await expect(page.getByTestId('reward-line')).toHaveCount(0);
   } else {
     expect(brief.copy.noRewardMessages).toContain((await page.getByTestId('no-reward').innerText()).trim());
+    await expect(page.getByTestId('no-reward-sub')).toHaveText(brief.copy.noRewardSub);
   }
   // a winner gets the "tell the admin" link to the official LINE; a no-prize result has no such button
   if (won) { await expect(page.getByTestId('cs-link')).toHaveAttribute('href', brief.csUrl); await expect(page.getByTestId('cs-link')).toHaveText(brief.copy.contactLabel); }
@@ -112,7 +120,7 @@ test('phone only: an unknown number gets the briefed message with a way to get h
   await expect(page.getByTestId('result-brand-id')).toHaveCount(0); // members do not know the internal ID
   await expect(result).not.toContainText(m.brandId);
   // feedback #2: a winner sees the member box (without "draw no. 1"); a no-prize result is the message alone
-  if (won) { await expect(page.getByTestId('result-nickname')).toHaveText(m.nickname); await expect(result.locator('.cs-data-date')).not.toContainText('ครั้งที่'); }
+  if (won) { await expect(page.getByTestId('result-nickname')).toHaveText(`Typed${m.mobile.slice(-3)}`); await expect(result.locator('.cs-data-date')).not.toContainText('ครั้งที่'); }
   else await expect(result.locator('.cs-data')).toHaveCount(0);
   await expect(result.getByRole('button', { name: /เปิดกล่องถัดไป/ })).toHaveCount(0);
   const shown = (await page.getByTestId(won ? 'win-headline' : 'no-reward').innerText()).trim();

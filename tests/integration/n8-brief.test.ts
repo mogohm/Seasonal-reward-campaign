@@ -400,4 +400,20 @@ describe('verification by phone alone + phone-only member upload', () => {
     const n = await pool().query(`SELECT 1 FROM customers WHERE normalized_mobile = ANY($1::text[])`, [[p1, p2, p3]]);
     expect(n.rowCount).toBe(3); // one record per phone
   });
+
+  it('collectNickname: the nickname must be typed and is stored, but only the phone decides; after the draw the stored nickname stays', async () => {
+    const c = await makeCampaign({ config: { mock: true, defaultChances: 1, verifyBy: 'PHONE', collectNickname: true } });
+    const cust = await rawCustomer(c);
+    const nickOf = async () => (await pool().query<{ nickname: string | null }>(`SELECT nickname FROM customers WHERE id = $1`, [cust.id])).rows[0]!.nickname;
+    expect(await errCode(verify(c, '', cust.mobile))).toBe('INVALID_VERIFICATION'); // nickname missing
+    expect(await errCode(verify(c, 'Somebody', '0899999999'))).toBe('INVALID_VERIFICATION'); // nickname alone is never enough
+    expect(await nickOf()).toBeNull();
+    expect((await verify(c, 'FirstTry', cust.mobile)).remaining).toBe(1);
+    expect(await nickOf()).toBe('FirstTry');
+    await verify(c, 'Corrected', cust.mobile); // not drawn yet: a correction is kept
+    expect(await nickOf()).toBe('Corrected');
+    await drawOnce(c, cust);
+    expect(await verify(c, 'SomethingElse', cust.mobile)).toMatchObject({ remaining: 0, hasHistory: true });
+    expect(await nickOf()).toBe('Corrected');
+  });
 });

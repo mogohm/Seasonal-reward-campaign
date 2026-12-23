@@ -31,8 +31,20 @@ async function main() {
   if (!a.rowCount) throw new Error('SETUP_ADMIN_EMAIL must be an existing platform administrator (run setup:first-run first).');
   const owner = { id: a.rows[0]!.id, subject: email, displayName: a.rows[0]!.display_name, platformAdmin: true };
 
-  if (await campaignBySlug(db, TEST_SLUG)) { console.log(`[test-campaign] ${TEST_SLUG} already exists — left untouched`); await closePool(); return; }
   const n8 = JSON.parse(fs.readFileSync(path.resolve('config/campaign.n8-secret-santa.mock.json'), 'utf8'));
+  const existing = await campaignBySlug(db, TEST_SLUG);
+  if (existing) {
+    if (process.env.SETUP_SYNC_CONFIG === '1') {
+      const cur = (existing.config ?? {}) as Record<string, unknown>;
+      await updateSettings({ admin: owner, campaignId: existing.id, roles: ['OWNER', 'EXPORTER'] }, existing.config_version, {
+        config: { ...cur, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, logoCentered: n8.logoCentered, hideTermsVersion: n8.hideTermsVersion, hideNoRewardDetails: n8.hideNoRewardDetails,
+          verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, copy: { ...n8.copy, disclosure: 'รอบทดสอบ — ไม่ใช่กิจกรรมจริง' } },
+      }, 'test campaign sync: wording and display settings from the config file', 'test-campaign');
+      console.log(`[test-campaign] ${TEST_SLUG} wording and display settings re-applied`);
+    } else console.log(`[test-campaign] ${TEST_SLUG} already exists — left untouched`);
+    await closePool();
+    return;
+  }
   const { id } = await createCampaign(owner, { slug: TEST_SLUG, title: `${n8.title} (ทดสอบ)`, themeKey: n8.themeKey }, 'test-campaign');
   const ctx = { admin: owner, campaignId: id, roles: ['OWNER', 'EXPORTER'] };
   await db.query(`INSERT INTO admin_grants(admin_id, campaign_id, role) VALUES ($1,$2,'EXPORTER') ON CONFLICT DO NOTHING`, [owner.id, id]);
@@ -50,7 +62,7 @@ async function main() {
     startAt: new Date(Date.now() - 3_600_000).toISOString(), endAtExclusive: n8.startAt, // closes when the real campaign starts
     rewardMode: n8.rewardMode, redistribution: n8.redistribution, noRewardWeight: tiers.reduce((s, r) => s + r.weight, 0), currentTermsVersion: n8.termsVersion,
     config: { mock: true, timezone: 'Asia/Bangkok', defaultChances: n8.defaultChances, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, hideTermsVersion: n8.hideTermsVersion,
-      hideNoRewardDetails: n8.hideNoRewardDetails, referencePrefix: 'TEST', verifyBy: n8.verifyBy, claimViaCs: n8.claimViaCs, csUrl: n8.csUrl, csUrlConfirmed: n8.csUrlConfirmed,
+      hideNoRewardDetails: n8.hideNoRewardDetails, referencePrefix: 'TEST', verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, logoCentered: n8.logoCentered, claimViaCs: n8.claimViaCs, csUrl: n8.csUrl, csUrlConfirmed: n8.csUrlConfirmed,
       sheetSync: false, // test draws never go to the marketing sheet
       copy: { ...n8.copy, disclosure: 'รอบทดสอบ — ไม่ใช่กิจกรรมจริง' },
       claimPolicy: NOTE, importPolicy: { sameMobileMultipleIds: 'CONFLICT', allowZeroChances: false, note: NOTE }, securityPolicy: NOTE, peakConcurrency: 1, retentionPolicy: NOTE,

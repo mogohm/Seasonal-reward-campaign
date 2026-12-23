@@ -27,6 +27,10 @@ export const configSchema = z.object({
     openingSub: text(80).nullable().optional(),
     /** Replaces the campaign title on the first screen only. */
     landingTitle: text(80).nullable().optional(),
+    /** Title printed inside the coupon; with it the coupon reads "<name> <value> <unit>" on one line and carries the credit note. */
+    couponTitle: text(60).nullable().optional(),
+    /** One fixed sentence under the thank-you title of a no-prize result. */
+    noRewardSub: text(160).nullable().optional(),
     chancesText: text(80).nullable().optional(), contactLabel: text(60).nullable().optional(), contactHelpLabel: text(60).nullable().optional(),
   }).nullable().optional(),
   /** Which second factor is matched with the registered phone. Default BRAND_ID. */
@@ -44,6 +48,10 @@ export const configSchema = z.object({
   hideTermsVersion: z.boolean().optional(),
   /** true = a no-prize result shows only the message, without the member / reference box. */
   hideNoRewardDetails: z.boolean().optional(),
+  /** The wide logo, centred, on every screen (instead of a corner logo after the first screen). */
+  logoCentered: z.boolean().optional(),
+  /** PHONE campaigns only: the member also types a nickname. It is stored with the member, but only the phone decides eligibility. */
+  collectNickname: z.boolean().optional(),
   timezone: z.literal('Asia/Bangkok').optional(),
   defaultChances: z.number().int().min(0).max(1000).nullable().optional(),
   giftCount: z.number().int().min(5).max(7).nullable().optional(),

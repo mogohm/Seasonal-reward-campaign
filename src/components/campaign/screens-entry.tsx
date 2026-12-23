@@ -153,8 +153,9 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
   const [notFound, setNotFound] = useState(false);
   const [hint, setHint] = useState<{ brandId?: string; mobile?: string }>({});
   const byNickname = campaign.verifyBy === 'NICKNAME';
-  const byPhone = campaign.verifyBy === 'PHONE'; // the registered mobile is the only field
-  const idLabel = campaign.copy.identifierLabel ?? (byNickname ? 'Nickname' : 'Brand ID');
+  const byPhone = campaign.verifyBy === 'PHONE' && !campaign.collectNickname; // the registered mobile is the only field
+  const collects = campaign.verifyBy === 'PHONE' && campaign.collectNickname; // nickname is asked and kept, the phone alone decides
+  const idLabel = campaign.copy.identifierLabel ?? (byNickname || collects ? 'Nickname' : 'Brand ID');
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -197,8 +198,8 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
         <p className="cs-sub">กรอกข้อมูลให้ถูกต้องตามที่ลงทะเบียนไว้<br />เพื่อรับสิทธิ์เปิดกล่องของขวัญ</p>
         <form className="cs-verify-form" onSubmit={submit} method="post" noValidate aria-busy={busy}>
           {byPhone ? null : <div className="cs-card cs-field">
-            <IconUser /><label htmlFor="cs-brand">{campaign.copy.identifierLabel ?? (byNickname ? 'Nickname' : 'Brand ID / Customer ID')}</label>
-            <input id="cs-brand" name="brandId" type="text" defaultValue={initial?.brandId ?? ''} placeholder={campaign.copy.identifierPlaceholder ?? (byNickname ? 'พิมพ์ให้ตรงตัวพิมพ์เล็ก–ใหญ่' : 'กรอกรหัสลูกค้า')} maxLength={64}
+            <IconUser /><label htmlFor="cs-brand">{campaign.copy.identifierLabel ?? (byNickname || collects ? 'Nickname' : 'Brand ID / Customer ID')}</label>
+            <input id="cs-brand" name="brandId" type="text" defaultValue={initial?.brandId ?? ''} placeholder={campaign.copy.identifierPlaceholder ?? (byNickname ? 'พิมพ์ให้ตรงตัวพิมพ์เล็ก–ใหญ่' : collects ? 'กรอก Nickname ของคุณ' : 'กรอกรหัสลูกค้า')} maxLength={64}
               autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-invalid={Boolean(hint.brandId)} aria-describedby={hint.brandId ? 'cs-brand-hint' : undefined} />
             {hint.brandId ? <small id="cs-brand-hint">{hint.brandId}</small> : null}
           </div>}

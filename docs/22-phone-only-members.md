@@ -77,3 +77,23 @@ Decision of the project owner: when a phone comes with an account ID, store the 
   `TEL-…` ID. Verification is still by phone alone, and the ID is not shown to the customer.
 - A phone that is already a member of the campaign under another ID (for example first loaded without an ID) is
   counted as unchanged (`PHONE_ALREADY_MEMBER`): one record per phone, the stored ID is not replaced.
+
+## Update 23 Dec 2026 (evening): the nickname is asked and stored, the phone decides
+
+Decision of the project owner: the customer types Nickname N8 **and** phone. `collectNickname: true` (only meaningful
+with `verifyBy: PHONE`):
+
+- The verify screen shows both fields; the nickname may not be empty.
+- Eligibility is decided by the phone alone. The nickname is not compared with anything (the member data has none).
+- After a successful check the typed nickname is stored on the member record. A member who has not drawn yet may come
+  back and correct it; once the draw exists the stored nickname stays, so the result screen, the back office and the
+  marketing sheet all carry the same value.
+- The nickname is self-declared, not verified: staff must credit the prize to the account bound to the phone, not to
+  whatever nickname was typed.
+
+`SETUP_SYNC_CONFIG=1` makes `setup:first-run` / `setup:test-campaign` re-apply wording and display settings from the
+config file to a campaign that already exists (versioned, audited; dates, prizes, members, approvals, status untouched).
+
+A click-through TEST campaign (`n8th-secret-santa-test`, 30 fabricated numbers 0600000001–30, about half of the draws
+win, no sheet sync, closes at the real start time) is created by `npm run setup:test-campaign`; it refuses to run with
+`APP_ENV=production`.

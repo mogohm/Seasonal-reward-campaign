@@ -68,7 +68,7 @@ export async function publicCampaignView(slug: string): Promise<PublicCampaign |
     copy: cfg.copy ?? {}, brandLogo: cfg.brandLogo ?? null, brandLogoCompact: cfg.brandLogoCompact ?? null,
     hideTermsVersion: cfg.hideTermsVersion === true, hideNoRewardDetails: cfg.hideNoRewardDetails === true, giftCount: cfg.giftCount ?? theme.giftCount,
     rewardsOverview: rewards.rows.map((r) => ({ name: r.name, displayValue: r.display_value })),
-    mock: cfg.mock === true, verifyBy: cfg.verifyBy ?? 'BRAND_ID', claimViaCs: cfg.claimViaCs !== false,
+    mock: cfg.mock === true, verifyBy: cfg.verifyBy ?? 'BRAND_ID', logoCentered: cfg.logoCentered === true, collectNickname: cfg.verifyBy === 'PHONE' && cfg.collectNickname === true, claimViaCs: cfg.claimViaCs !== false,
     // A mock campaign's placeholder link is never offered as a real link; a confirmed one is.
     contactUrl: cfg.csUrl && (cfg.mock !== true || cfg.csUrlConfirmed === true) ? cfg.csUrl : null,
   };

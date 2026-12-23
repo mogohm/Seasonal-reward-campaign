@@ -94,9 +94,9 @@ export function Stage({ children, subdued = false, scene = 'plain' }: { children
         {/* Photographic scene, sized exactly like the art (9:16, anchored bottom-centre) so gifts placed on its floor line up. */}
         <div className="cs-scenery" aria-hidden="true" />
         {/* The brand logo sits in the corner, except on the first screen where it is centred above the title. */}
-        <header className="cs-header" data-logo={scene === 'landing' ? 'center' : 'corner'}>
+        <header className="cs-header" data-logo={scene === 'landing' || campaign.logoCentered ? 'center' : 'corner'}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={(scene === 'landing' ? null : campaign.brandLogoCompact) ?? campaign.brandLogo ?? theme.assets.logo} data-compact={scene !== 'landing' && campaign.brandLogoCompact ? 'true' : undefined} alt={`${campaign.title} — โลโก้แบรนด์`} width={130} height={32} />
+          <img src={(scene === 'landing' || campaign.logoCentered ? null : campaign.brandLogoCompact) ?? campaign.brandLogo ?? theme.assets.logo} data-compact={scene !== 'landing' && !campaign.logoCentered && campaign.brandLogoCompact ? 'true' : undefined} alt={`${campaign.title} — โลโก้แบรนด์`} width={130} height={32} />
           <div className="cs-header-tools">
             {simulationLabel ? <span className="cs-badge">DEMO ONLY</span> : campaign.mock ? <span className="cs-badge">ข้อมูลตัวอย่าง</span> : null}
             <SoundToggle />

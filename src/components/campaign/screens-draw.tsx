@@ -406,18 +406,27 @@ export function ResultScreen() {
                   ? <h1 className="cs-title cs-congrats" data-testid="win-headline">{winHeadline}</h1>
                   : <h1 className="cs-title cs-congrats">ยินดีด้วย!<span className="gold">คุณได้รับคูปอง</span></h1>}
                 <div className="cs-voucher-wrap">
-                  <section className="cs-voucher" aria-label="รางวัลที่ได้รับ" data-testid="voucher">
-                    <b>{result.reward.name}</b>
-                    <strong>{result.reward.displayValue}</strong>
-                    <span>{result.reward.conditions}</span>
-                  </section>
+                  {copyOf.couponTitle ? (
+                    <section className="cs-voucher" data-layout="titled" aria-label="รางวัลที่ได้รับ" data-testid="voucher">
+                      <b data-testid="coupon-title">{copyOf.couponTitle}</b>
+                      <p className="cs-voucher-line" data-testid="coupon-line"><i>{result.reward.name}</i> <strong>{result.reward.displayValue}</strong> <i>{result.reward.conditions}</i></p>
+                      {copyOf.creditNote ? <span data-testid="credit-note">{copyOf.creditNote}</span> : null}
+                    </section>
+                  ) : (
+                    <section className="cs-voucher" aria-label="รางวัลที่ได้รับ" data-testid="voucher">
+                      <b>{result.reward.name}</b>
+                      <strong>{result.reward.displayValue}</strong>
+                      <span>{result.reward.conditions}</span>
+                    </section>
+                  )}
                 </div>
                 {rewardLine ? <p className="cs-reward-line" data-testid="reward-line">{rewardLine}</p> : null}
-                {copyOf.creditNote ? <p className="cs-credit-note" data-testid="credit-note">{copyOf.creditNote}</p> : null}
+                {copyOf.creditNote && !copyOf.couponTitle ? <p className="cs-credit-note" data-testid="credit-note">{copyOf.creditNote}</p> : null}
               </>
             ) : (
               <>
                 <h1 className="cs-title">ขอบคุณที่ร่วมสนุก</h1>
+                {copyOf.noRewardSub ? <p className="cs-sub cs-noreward-sub" data-testid="no-reward-sub">{copyOf.noRewardSub}</p> : null}
                 <section className="cs-card cs-noreward" data-testid="no-reward">{noRewardLine ?? msg('NO_REWARD')}</section>
               </>
             )}

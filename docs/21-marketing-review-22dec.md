@@ -126,3 +126,18 @@ bankAccountNumber, bankCode, verifyMethod, systemBankAccountNum, targetBank, che
 November file has an ID.** The campaign verifies by phone + N8 Nickname, so this data cannot be imported as it is.
 The import screen takes a member list (ID, phone, nickname), not transaction logs; it also must not receive bank
 account numbers. Decision needed: see docs/05.
+
+## Feedback #3 (deck pages 15–17, implemented 23 Dec 2026)
+
+| Comment | Implementation |
+|---|---|
+| "Secret Santa" on one line; move all text up so it does not cover the tree | Landing title is one line (`.cs-headline[data-words='1']`), tighter text block; checked at 390×844: the amount ends above the tree star |
+| Long black logo, centred, on every screen | `logoCentered: true` — the wide `brandLogo` is centred on all screens; the stacked corner logo is no longer used by this campaign |
+| Coupon: "N8TH SANTA GIFT", "P$ 200 บาท" on one line, credit note inside the coupon | `copy.couponTitle`; with it the coupon shows title, `name value unit` on one line and `copy.creditNote` ("เครดิตจะเข้าบัญชีในวันที่ 6 ม.ค. 2027") |
+| Remove the line "คุณได้รับ P$ มูลค่า … บาท" | `copy.rewardLine: null` |
+| No-prize: one sentence under the thank-you title | `copy.noRewardSub` = "กล่องของขวัญนี้บรรจุคำอวยพรจากซานต้า" |
+| No-prize messages: only these seven | `copy.noRewardMessages` replaced by the seven lines of the slide |
+| Red cross on the "ข้อมูลตัวอย่าง" badge and on the bottom disclosure line | Not removed in code: both appear only while a campaign is flagged MOCK (the badge) or has a disclosure text. The real campaign has no disclosure text, and the badge disappears when the approver clears the MOCK flag. The test campaign keeps both on purpose |
+
+Same day, from the project owner: the verify screen asks for **Nickname N8 and phone**; both are stored, but only the
+phone decides eligibility (`collectNickname: true`, see docs/22).

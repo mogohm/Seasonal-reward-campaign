@@ -109,7 +109,7 @@ async function main() {
       const cfg = (existing.config ?? {}) as Record<string, unknown>;
       await updateSettings(ctx, (await campaignBySlug(db, n8.slug))!.config_version, {
         startAt: previewNow ? new Date(Date.now() - 86_400_000).toISOString() : n8.startAt, endAtExclusive: n8.endAtExclusive, currentTermsVersion: n8.termsVersion,
-        config: { ...cfg, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, hideTermsVersion: n8.hideTermsVersion, hideNoRewardDetails: n8.hideNoRewardDetails, verifyBy: n8.verifyBy, claimViaCs: n8.claimViaCs, csUrl: n8.csUrl, csUrlConfirmed: n8.csUrlConfirmed, sheetSync: n8.sheetSync,
+        config: { ...cfg, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, hideTermsVersion: n8.hideTermsVersion, hideNoRewardDetails: n8.hideNoRewardDetails, verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, logoCentered: n8.logoCentered, claimViaCs: n8.claimViaCs, csUrl: n8.csUrl, csUrlConfirmed: n8.csUrlConfirmed, sheetSync: n8.sheetSync,
           copy: { couponOverview: null, ...n8.copy, disclosure: previewNow ? 'ข้อมูลตัวอย่างจากบรีฟ — เปิดให้ทดลองก่อนวันจริง ยังไม่อนุมัติ' : 'ข้อมูลตัวอย่างจากบรีฟ — ยังไม่อนุมัติ' } },
       }, 'seed sync: MOCK configuration from the marketing review', 'seed');
       console.log(`[seed] campaign ${n8.slug} re-synced from the config file`);
@@ -134,7 +134,7 @@ async function main() {
       rewardMode: n8.rewardMode, redistribution: n8.redistribution, noRewardWeight: n8.noRewardWeight, currentTermsVersion: n8.termsVersion,
       config: {
         mock: true, timezone: 'Asia/Bangkok', defaultChances: n8.defaultChances, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, hideTermsVersion: n8.hideTermsVersion, hideNoRewardDetails: n8.hideNoRewardDetails, referencePrefix: n8.referencePrefix,
-        verifyBy: n8.verifyBy, claimViaCs: n8.claimViaCs, csUrlConfirmed: n8.csUrlConfirmed, sheetSync: n8.sheetSync, copy: { ...n8.copy, disclosure: previewNow ? 'ข้อมูลตัวอย่างจากบรีฟ — เปิดให้ทดลองก่อนวันจริง ยังไม่อนุมัติ' : 'ข้อมูลตัวอย่างจากบรีฟ — ยังไม่อนุมัติ' },
+        verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, logoCentered: n8.logoCentered, claimViaCs: n8.claimViaCs, csUrlConfirmed: n8.csUrlConfirmed, sheetSync: n8.sheetSync, copy: { ...n8.copy, disclosure: previewNow ? 'ข้อมูลตัวอย่างจากบรีฟ — เปิดให้ทดลองก่อนวันจริง ยังไม่อนุมัติ' : 'ข้อมูลตัวอย่างจากบรีฟ — ยังไม่อนุมัติ' },
         csUrl: n8.csUrl, claimPolicy: MOCK_NOTE, importPolicy: { sameMobileMultipleIds: 'CONFLICT', allowZeroChances: false, note: MOCK_NOTE },
         securityPolicy: MOCK_NOTE, peakConcurrency: 1, retentionPolicy: MOCK_NOTE, rewardConfigApproval: approval, uatApproval: approval, approvalEvidence: MOCK_NOTE,
         decisions: Object.fromEntries(['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10'].map((d) => [d, approval])),

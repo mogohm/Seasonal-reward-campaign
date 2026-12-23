@@ -32,6 +32,8 @@ export interface CampaignCopy {
   openingSub?: string | null;
   /** Replaces the campaign title on the first screen only. */
   landingTitle?: string | null;
+  couponTitle?: string | null;
+  noRewardSub?: string | null;
   /** Replaces "chances left: N" on the gift selection screen (e.g. "one chance per ID"). */
   chancesText?: string | null;
   /** Label of the contact-admin button on a winning result. */
@@ -59,6 +61,8 @@ export interface PublicCampaign {
   rewardsOverview: { name: string; displayValue: string }[];
   /** Which identifier the verify form asks for next to the phone number. */
   verifyBy: 'BRAND_ID' | 'NICKNAME' | 'PHONE';
+  logoCentered: boolean;
+  collectNickname: boolean;
   /** false when rewards are credited automatically (no screenshot / contact-CS step). */
   claimViaCs: boolean;
   /** Official contact link (LINE etc.). Null while the campaign only has a placeholder link. */
