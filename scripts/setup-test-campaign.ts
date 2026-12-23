@@ -38,7 +38,7 @@ async function main() {
       const cur = (existing.config ?? {}) as Record<string, unknown>;
       await updateSettings({ admin: owner, campaignId: existing.id, roles: ['OWNER', 'EXPORTER'] }, existing.config_version, {
         config: { ...cur, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, logoCentered: n8.logoCentered, hideTermsVersion: n8.hideTermsVersion, hideNoRewardDetails: n8.hideNoRewardDetails,
-          verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, copy: { ...n8.copy, disclosure: 'รอบทดสอบ — ไม่ใช่กิจกรรมจริง' } },
+          verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, copy: { ...n8.copy, disclosure: null } },
       }, 'test campaign sync: wording and display settings from the config file', 'test-campaign');
       console.log(`[test-campaign] ${TEST_SLUG} wording and display settings re-applied`);
     } else console.log(`[test-campaign] ${TEST_SLUG} already exists — left untouched`);
@@ -64,7 +64,7 @@ async function main() {
     config: { mock: true, timezone: 'Asia/Bangkok', defaultChances: n8.defaultChances, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, hideTermsVersion: n8.hideTermsVersion,
       hideNoRewardDetails: n8.hideNoRewardDetails, referencePrefix: 'TEST', verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, logoCentered: n8.logoCentered, claimViaCs: n8.claimViaCs, csUrl: n8.csUrl, csUrlConfirmed: n8.csUrlConfirmed,
       sheetSync: false, // test draws never go to the marketing sheet
-      copy: { ...n8.copy, disclosure: 'รอบทดสอบ — ไม่ใช่กิจกรรมจริง' },
+      copy: { ...n8.copy, disclosure: null }, // the "ข้อมูลตัวอย่าง" badge at the top is the test label
       claimPolicy: NOTE, importPolicy: { sameMobileMultipleIds: 'CONFLICT', allowZeroChances: false, note: NOTE }, securityPolicy: NOTE, peakConcurrency: 1, retentionPolicy: NOTE,
       rewardConfigApproval: approval, uatApproval: approval, approvalEvidence: NOTE,
       decisions: Object.fromEntries(['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10'].map((d) => [d, approval])) },

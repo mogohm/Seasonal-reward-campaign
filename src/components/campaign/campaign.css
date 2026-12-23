@@ -393,3 +393,10 @@
 .cs-noreward-sub { margin: 0 0 4px; text-align: center; text-wrap: balance; }
 /* A note may carry its own line break (set in the campaign copy). */
 .cs-notes li span { display: block; text-wrap: balance; }
+
+/* Phones: the art sits lower on the first screen, so the star of the tree stays under the text block even when
+   the browser's own bars make the stage short. The button and notes lie over the snow at the foot of the gifts. */
+@media (max-width: 519px) {
+  .cs-stage[data-scene='landing'] > .cs-scenery { height: 95%; bottom: 3%; }
+  .cs-stage[data-scene='landing'] { min-height: max(100dvh, min(208vw, 840px)); }
+}
