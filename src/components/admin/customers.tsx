@@ -121,7 +121,7 @@ const REASONS: Record<string, string> = {
   ID_SCIENTIFIC_NOTATION: 'Brand ID อยู่ในรูปเลขยกกำลัง — ค่าเดิมสูญหาย', ID_INVALID: 'Brand ID ไม่ถูกต้อง', MOBILE_NUMERIC_CELL: 'เบอร์มือถือถูกเก็บเป็นตัวเลข — เลข 0 นำหน้าหาย กรุณาแก้ไฟล์ต้นทางให้เป็นข้อความ', MOBILE_INVALID: 'ไม่ใช่เบอร์มือถือไทยที่ถูกต้อง',
   CHANCES_MISSING_NO_DEFAULT: 'ไม่มีจำนวนสิทธิ์ และยังไม่ได้ตั้งค่าเริ่มต้นที่อนุมัติ', CHANCES_INVALID: 'จำนวนสิทธิ์ต้องเป็นจำนวนเต็ม', CHANCES_OUT_OF_RANGE: 'จำนวนสิทธิ์อยู่นอกช่วงที่อนุญาต',
   DUPLICATE_IN_BATCH: 'ซ้ำกันทุกค่าในการนำเข้าครั้งนี้ (นับครั้งเดียว)', DUPLICATE_ID_DIVERGENT: 'Brand ID เดียวกันแต่ข้อมูลไม่ตรงกัน', SAME_MOBILE_MULTIPLE_IDS: 'เบอร์มือถือเดียวกันอยู่ในหลาย Brand ID (นโยบาย: ส่งตรวจสอบ)',
-  PHONE_MISMATCH_EXISTING: 'มี Brand ID นี้อยู่แล้วด้วยเบอร์มือถืออื่น — ไม่เขียนทับ', CHANCES_DIFFER_EXISTING: 'ลูกค้ามีจำนวนสิทธิ์ต่างจากในไฟล์ — ให้ใช้การปรับสิทธิ์ที่มีการบันทึก', ALREADY_IMPORTED: 'นำเข้าแล้วด้วยข้อมูลเดียวกัน', COLUMN_NOT_MAPPED: 'ยังไม่ได้จับคู่คอลัมน์', ID_COLUMN_REQUIRED: 'แคมเปญนี้ต้องมีคอลัมน์ Brand ID',
+  PHONE_MISMATCH_EXISTING: 'มี Brand ID นี้อยู่แล้วด้วยเบอร์มือถืออื่น — ไม่เขียนทับ', CHANCES_DIFFER_EXISTING: 'ลูกค้ามีจำนวนสิทธิ์ต่างจากในไฟล์ — ให้ใช้การปรับสิทธิ์ที่มีการบันทึก', ALREADY_IMPORTED: 'นำเข้าแล้วด้วยข้อมูลเดียวกัน', COLUMN_NOT_MAPPED: 'ยังไม่ได้จับคู่คอลัมน์', ID_COLUMN_REQUIRED: 'แคมเปญนี้ต้องมีคอลัมน์ Brand ID', PHONE_ALREADY_MEMBER: 'เบอร์นี้เป็นสมาชิกของแคมเปญอยู่แล้ว',
 };
 
 function ImportWizard({ onDone }: { onDone: () => void }) {

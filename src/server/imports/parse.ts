@@ -79,7 +79,7 @@ export async function parseFile(filenameRaw: string, buf: Buffer, maxRows: numbe
 }
 
 const SYNONYMS: Record<'brandId' | 'mobile' | 'chances' | 'nickname', RegExp> = {
-  brandId: /^(brand\s*id|customer\s*id|brand_id|customer_id|member\s*id|รหัสลูกค้า)$/i,
+  brandId: /^(brand\s*id|customer\s*id|brand_id|customer_id|member\s*id|player\s*id|id|รหัสลูกค้า)$/i,
   mobile: /^(registered\s*mobile|mobile|phone|phone\s*no\.?|tel|username|player\s*username|เบอร์โทร|เบอร์โทรศัพท์|เบอร์มือถือ|registered_mobile)$/i,
   chances: /^(total\s*chances|chances|สิทธิ์|จำนวนสิทธิ์|total_chances)$/i,
   nickname: /^(nick\s*name(\s*n8)?|n8\s*nick\s*name|nickname_n8|ชื่อเล่น|ชื่อเล่น\s*n8)$/i,
@@ -127,7 +127,9 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
       else if (nick.kind !== 'formula') reasons.push('NICKNAME_NOT_TEXT'); // a numeric cell may have lost leading zeros — never guessed
 
       let brandId: string | null = null;
-      if (derivedId) { /* filled from the phone below */ }
+      // Phone-only campaigns: the ID is kept when the file has one for that row; a row without it still counts (ID derived from the phone).
+      const noId = derivedId || (rules.phoneOnly === true && id.kind === 'empty');
+      if (noId) { /* filled from the phone below */ }
       else if (id.kind === 'empty') reasons.push('MISSING_BRAND_ID');
       else if (id.kind === 'number') reasons.push('ID_NUMERIC_CELL'); // Excel may already have dropped leading zeros — cannot be reconstructed
       else if (/^[0-9]+([.,][0-9]+)?E\+?[0-9]+$/i.test(id.text.trim())) reasons.push('ID_SCIENTIFIC_NOTATION');
@@ -142,7 +144,7 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
       }
       else if (mob.kind === 'string') { normalizedMobile = normalizeMobile(mob.text); if (!normalizedMobile) reasons.push('MOBILE_INVALID'); }
       else if (mob.kind !== 'formula') reasons.push('MOBILE_INVALID');
-      if (derivedId && normalizedMobile) brandId = phoneMemberId(normalizedMobile);
+      if (noId && normalizedMobile) brandId = phoneMemberId(normalizedMobile);
 
       let chances: number | null = null;
       const min = rules.allowZeroChances ? 0 : 1;
@@ -153,7 +155,7 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
       } else if (ch.kind !== 'formula') reasons.push('CHANCES_INVALID');
       if (chances !== null && (chances < min || chances > rules.maxChances)) { reasons.push('CHANCES_OUT_OF_RANGE'); chances = null; }
 
-      out.push({ fileIndex, rowNo: r.rowNo, brandId: brandId ?? (derivedId || id.kind === 'empty' ? null : id.text.slice(0, 80)), mobileRaw: mob.kind === 'empty' ? null : mob.text.slice(0, 40),
+      out.push({ fileIndex, rowNo: r.rowNo, brandId: brandId ?? (noId || id.kind === 'empty' ? null : id.text.slice(0, 80)), mobileRaw: mob.kind === 'empty' ? null : mob.text.slice(0, 40),
         normalizedMobile, chances, chancesRaw: ch.kind === 'empty' ? null : ch.text.slice(0, 20), status: reasons.length ? 'INVALID' : 'NEW', reasons, nickname });
     }
   });
@@ -178,7 +180,7 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
 
 export interface ExistingCustomer { mobile: string; total: number | null }
 /** Compares staged rows with current data. Existing data always wins: nothing is overwritten by import. */
-export function classifyAgainstExisting(rows: StagedRow[], existing: Map<string, ExistingCustomer>, mobileOwners: Map<string, Set<string>>, rules: ImportRules): void {
+export function classifyAgainstExisting(rows: StagedRow[], existing: Map<string, ExistingCustomer>, mobileOwners: Map<string, Set<string>>, rules: ImportRules, memberPhones: Set<string> = new Set()): void {
   for (const r of rows) {
     if (r.status !== 'NEW') continue;
     const ex = existing.get(r.brandId!);
@@ -190,6 +192,8 @@ export function classifyAgainstExisting(rows: StagedRow[], existing: Map<string,
         continue;
       }
     }
+    // Phone-only campaigns: the phone is the member. If it is already in this campaign under another ID (with or without a real ID), nothing changes.
+    if (rules.phoneOnly && !ex && memberPhones.has(r.normalizedMobile!)) { r.status = 'UNCHANGED'; r.reasons.push('PHONE_ALREADY_MEMBER'); continue; }
     if (rules.sameMobileMultipleIds === 'CONFLICT') {
       const owners = mobileOwners.get(r.normalizedMobile!);
       if (owners && [...owners].some((o) => o !== r.brandId)) { r.status = 'CONFLICT'; r.reasons.push('SAME_MOBILE_MULTIPLE_IDS'); }

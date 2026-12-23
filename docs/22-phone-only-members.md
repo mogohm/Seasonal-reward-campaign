@@ -63,3 +63,17 @@ uploaded directly when its first sheet is the data sheet; only the mapped phone 
 - Two people sharing one phone number count as one member.
 - If a nickname / ID list arrives later, it cannot be merged automatically with the phone-only records (the internal
   ID differs); that needs a decision first.
+
+## Update 23 Dec 2026 (later): keep the ID where the data has one
+
+Decision of the project owner: when a phone comes with an account ID, store the pair.
+
+- Only the November export has ID columns (`Player ID`, `Player User ID`); the other eleven files have none.
+  `Player ID` (letter + digits) is taken as the account ID — an assumption to confirm; `ID_HEADER` selects another column.
+- `scripts/phones-from-deposits.mjs` now writes `phone,id`. An ID is written only when unambiguous (one ID per phone
+  and one phone per ID). Result on the supplied set: 18,835 phones, **2,996 with an ID**, 3 phones with several IDs
+  and 2 phones sharing one ID left without (never guessed), 15,834 with no ID in the data.
+- Import in a `PHONE` campaign: a row with an ID is stored under that ID; a row without one gets the internal
+  `TEL-…` ID. Verification is still by phone alone, and the ID is not shown to the customer.
+- A phone that is already a member of the campaign under another ID (for example first loaded without an ID) is
+  counted as unchanged (`PHONE_ALREADY_MEMBER`): one record per phone, the stored ID is not replaced.

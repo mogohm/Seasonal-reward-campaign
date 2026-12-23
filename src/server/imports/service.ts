@@ -67,10 +67,13 @@ export async function previewImport(ctx: AdminCtx, uploads: Upload[], mappingIn:
       `SELECT c.brand_id, c.normalized_mobile, e.total_chances FROM customers c
        LEFT JOIN eligibilities e ON e.customer_id = c.id AND e.campaign_id = $1 WHERE c.brand_id = ANY($2::text[])`, [c.id, fresh.map((r) => r.brandId)]);
     const existing = new Map<string, ExistingCustomer>(ex.rows.map((r) => [r.brand_id, { mobile: r.normalized_mobile, total: r.total_chances }]));
-    const mo = await tx.query<{ normalized_mobile: string; brand_id: string }>(`SELECT normalized_mobile, brand_id FROM customers WHERE normalized_mobile = ANY($1::text[])`, [fresh.map((r) => r.normalizedMobile)]);
+    const mo = await tx.query<{ normalized_mobile: string; brand_id: string; member: boolean }>(
+      `SELECT cu.normalized_mobile, cu.brand_id, (e.customer_id IS NOT NULL) AS member FROM customers cu
+       LEFT JOIN eligibilities e ON e.customer_id = cu.id AND e.campaign_id = $2 WHERE cu.normalized_mobile = ANY($1::text[])`, [fresh.map((r) => r.normalizedMobile), c.id]);
+    const memberPhones = new Set(mo.rows.filter((r) => r.member).map((r) => r.normalized_mobile));
     const owners = new Map<string, Set<string>>();
     for (const r of mo.rows) owners.set(r.normalized_mobile, (owners.get(r.normalized_mobile) ?? new Set()).add(r.brand_id));
-    classifyAgainstExisting(rows, existing, owners, rules);
+    classifyAgainstExisting(rows, existing, owners, rules, memberPhones);
 
     const checksum = batchChecksum(c.id, files);
     const prior = (await tx.query<{ id: string; status: string; stats: Record<string, number>; committed_at: Date | null }>(
@@ -122,6 +125,7 @@ export async function commitImport(ctx: AdminCtx, batchId: string, previewVersio
     if (b.status !== 'PREVIEW' || b.expired) throw new ApiError(409, 'PREVIEW_EXPIRED', 'This preview has expired. Upload the files again.');
     if (b.preview_version !== previewVersion) throw new ApiError(409, 'VERSION_CONFLICT', 'The preview changed. Review it again before confirming.');
     const policy = parseConfig(c.config).importPolicy?.sameMobileMultipleIds ?? 'CONFLICT';
+    const phoneOnly = parseConfig(c.config).verifyBy === 'PHONE';
 
     await tx.query(
       `UPDATE import_rows r SET status = 'CONFLICT', reasons = r.reasons || '["PHONE_MISMATCH_EXISTING"]'::jsonb FROM customers cu
@@ -131,6 +135,13 @@ export async function commitImport(ctx: AdminCtx, batchId: string, previewVersio
               reasons = r.reasons || CASE WHEN e.total_chances = r.chances THEN '["ALREADY_IMPORTED"]'::jsonb ELSE '["CHANCES_DIFFER_EXISTING"]'::jsonb END
        FROM customers cu JOIN eligibilities e ON e.customer_id = cu.id AND e.campaign_id = $2
        WHERE r.batch_id = $1 AND r.status = 'NEW' AND cu.brand_id = r.brand_id`, [batchId, c.id]);
+    if (phoneOnly) {
+      // The phone is the member: already in this campaign under another ID → nothing to add.
+      await tx.query(
+        `UPDATE import_rows r SET status = 'UNCHANGED', reasons = r.reasons || '["PHONE_ALREADY_MEMBER"]'::jsonb
+         WHERE r.batch_id = $1 AND r.status = 'NEW' AND EXISTS (SELECT 1 FROM customers cu JOIN eligibilities e ON e.customer_id = cu.id AND e.campaign_id = $2
+                                                              WHERE cu.normalized_mobile = r.normalized_mobile AND cu.brand_id <> r.brand_id)`, [batchId, c.id]);
+    }
     if (policy === 'CONFLICT') {
       await tx.query(
         `UPDATE import_rows r SET status = 'CONFLICT', reasons = r.reasons || '["SAME_MOBILE_MULTIPLE_IDS"]'::jsonb

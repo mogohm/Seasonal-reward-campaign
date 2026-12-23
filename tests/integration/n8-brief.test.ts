@@ -373,4 +373,31 @@ describe('verification by phone alone + phone-only member upload', () => {
       `SELECT e.total_chances, e.used_chances FROM eligibilities e JOIN customers cu ON cu.id = e.customer_id WHERE e.campaign_id = $1 AND cu.normalized_mobile = ANY($2::text[])`, [c.id, [p1, p2, p3]]);
     expect(elig.rows).toEqual([{ total_chances: 1, used_chances: 0 }, { total_chances: 1, used_chances: 0 }, { total_chances: 1, used_chances: 0 }]);
   });
+
+  it('keeps the account ID where the file has one for the phone; a phone already in the campaign is never added twice or sent to conflict', async () => {
+    const c = await phoneCampaign();
+    const op = await makeAdmin(c, ['OWNER']);
+    const tag = Math.random().toString(36).slice(2, 8).toUpperCase();
+    const p1 = ph(4), p2 = ph(5), p3 = ph(6);
+    const day1 = Buffer.from(`phone,id\n${p1},T${tag}1\n${p2},\n`);
+    const pre = await previewImport(op, [{ filename: 'phones-01.csv', data: day1 }], null, 'req');
+    if (pre.needsMapping) throw new Error('header suggestion failed');
+    expect(pre.mapping).toMatchObject({ brandId: 'id', mobile: 'phone' });
+    expect(pre.stats).toMatchObject({ NEW: 2, INVALID: 0 });
+    await commitImport(op, pre.batchId, pre.previewVersion, 'req');
+    const got = await pool().query<{ brand_id: string; normalized_mobile: string }>(`SELECT brand_id, normalized_mobile FROM customers WHERE normalized_mobile = ANY($1::text[]) ORDER BY normalized_mobile`, [[p1, p2]]);
+    expect(got.rows.find((r) => r.normalized_mobile === p1)!.brand_id).toBe(`T${tag}1`);
+    expect(got.rows.find((r) => r.normalized_mobile === p2)!.brand_id).toMatch(/^TEL-/);
+    expect((await verify(c, '', p1)).remaining).toBe(1); // still verified by phone alone
+
+    // later file: p1 comes without its ID, p2 now comes with one, p3 is new
+    const day2 = Buffer.from(`phone,id\n${p1},\n${p2},T${tag}2\n${p3},T${tag}3\n`);
+    const pre2 = await previewImport(op, [{ filename: 'phones-02.csv', data: day2 }], null, 'req');
+    if (pre2.needsMapping) throw new Error('header suggestion failed');
+    expect(pre2.stats).toMatchObject({ NEW: 1, UNCHANGED: 2, CONFLICT: 0 });
+    const done = await commitImport(op, pre2.batchId, pre2.previewVersion, 'req');
+    expect(done.stats).toMatchObject({ IMPORTED: 1, UNCHANGED: 2, CONFLICT: 0 });
+    const n = await pool().query(`SELECT 1 FROM customers WHERE normalized_mobile = ANY($1::text[])`, [[p1, p2, p3]]);
+    expect(n.rowCount).toBe(3); // one record per phone
+  });
 });
