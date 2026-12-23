@@ -22,7 +22,8 @@
     "test:integration": "node scripts/vitest.mjs run tests/integration",
     "test:e2e": "npm run build && npm run demo:build && playwright test",
     "test:load": "node scripts/load-test.mjs",
-    "verify:artifact": "node scripts/verify-artifact.mjs"
+    "verify:artifact": "node scripts/verify-artifact.mjs",
+    "setup:first-run": "node --conditions=react-server --import tsx scripts/setup-first-run.ts"
   },
   "dependencies": {
     "@fontsource/kanit": "^5.3.1",

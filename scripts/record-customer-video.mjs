@@ -2,6 +2,9 @@
 // Uses one draw of the given SYNTHETIC customer, so run it against a local/test stack only.
 // Usage: node scripts/record-customer-video.mjs <baseUrl> <outFile.webm> <width> <height> <brandId> <mobile> [slug] [fresh|returning]
 //   returning = a customer with 2 chances: first draw, leave, come back (lands on gift selection), history, second draw.
+//   Flags, joined with "+": notfound (a wrong phone number first, then the right one), mute (sound off and on again
+//   at gift selection), rejoin (after the result: leave, come back, see the earlier result), closed (landing only:
+//   the campaign is not open). Example: fresh+notfound+rejoin
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 
 const [base = 'http://localhost:3000', out = 'docs/video/customer-flow.webm', w = '390', h = '844', brandId = '', mobile = '', slug = 'christmas-mock', mode = 'fresh'] = process.argv.slice(2);
 if (!brandId || !mobile) throw new Error('brandId and mobile of a synthetic customer are required');
+const flags = new Set(mode.split('+'));
 const size = { width: Number(w), height: Number(h) };
 const mobileLayout = size.width < 700;
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
@@ -48,6 +52,18 @@ if (ffmpeg) await ctx.addInitScript(() => {
 const videoStartedAt = Date.now();
 const page = await ctx.newPage();
 const pause = (ms) => page.waitForTimeout(ms);
+/** Sound recorded by the page so far (one piece per page load), with the moment each piece started. */
+const soundPieces = [];
+async function collectSound() {
+  if (!ffmpeg) return;
+  const piece = await page.evaluate(async () => {
+    const r = window.__rec;
+    if (!r?.stop) return null;
+    const stop = r.stop; r.stop = null;
+    return { at: r.startedAt, data: await stop() };
+  }).catch(() => null);
+  if (piece?.data) soundPieces.push(piece);
+}
 /** Scroll like a person would, so the viewer can read along. */
 async function glide(target, { step = 6, to = 'bottom' } = {}) {
   await target.evaluate(async (el, { step, to }) => {
@@ -58,8 +74,10 @@ async function glide(target, { step = 6, to = 'bottom' } = {}) {
   }, { step, to });
 }
 
+let triedWrong = false;
 /** Landing → terms (read, accept) → verify. Returns once the server has routed the customer onward. */
 async function enter() {
+  await collectSound(); // a full page load starts a new sound recording
   await page.goto(`${base}/c/${slug}`);
   await page.locator('.cs-root[data-hydrated="true"]').waitFor();
   await pause(2600);
@@ -73,12 +91,23 @@ async function enter() {
   await page.getByRole('checkbox').check();
   await pause(900);
   await page.getByRole('button', { name: /ดำเนินการต่อ|ไปหน้าสุ่มของขวัญ/ }).click();
-  const id = page.getByLabel(/Brand ID \/ Customer ID|Nickname N8/);
-  await id.waitFor();
+  const phone = page.getByLabel(/เบอร์โทรศัพท์มือถือ/);
+  await phone.waitFor();
   await pause(1200);
-  await id.pressSequentially(brandId, { delay: 110 });
-  await pause(400);
-  await page.getByLabel(/เบอร์โทรศัพท์มือถือ/).pressSequentially(mobile, { delay: 110 });
+  // Phone-only campaigns have no ID field.
+  const id = page.getByLabel(/Brand ID \/ Customer ID|Nickname N8/);
+  if (await id.count()) { await id.pressSequentially(brandId, { delay: 110 }); await pause(400); }
+  if (flags.has('notfound') && !triedWrong) {
+    triedWrong = true;
+    await phone.pressSequentially('0899999999', { delay: 110 }); // belongs to no member
+    await pause(800);
+    await page.getByRole('button', { name: 'ตรวจสอบสิทธิ์' }).click();
+    await page.getByTestId('verify-help').waitFor();
+    await pause(4500);
+    await phone.fill('');
+    await pause(600);
+  }
+  await phone.pressSequentially(mobile, { delay: 110 });
   await pause(1000);
   await page.getByRole('button', { name: 'ตรวจสอบสิทธิ์' }).click();
   await page.waitForURL(/\/(gifts|coupon|result)$/, { timeout: 15000 });
@@ -99,12 +128,17 @@ async function drawOnce(giftNo) {
   const gift = page.getByRole('button', { name: `เลือกกล่องของขวัญ ${giftNo}`, exact: true });
   await gift.waitFor();
   await pause(2800);
+  if (flags.has('mute')) {
+    const toggle = page.getByTestId('sound-toggle');
+    await toggle.click(); await pause(3000); // silence
+    await toggle.click(); await pause(2500); // music again
+  }
   await gift.hover().catch(() => {});
   await pause(700);
   await gift.click();
   await page.waitForURL(/\/opening$/, { timeout: 30000 });
   await tapCoupon();
-  await page.getByTestId('result-reference').waitFor();
+  await page.locator('[data-testid="result-reference"], [data-testid="no-reward"]').first().waitFor();
   await pause(3500);
   await glide(page.locator('body'), { step: 3 });
   await pause(1500);
@@ -113,12 +147,22 @@ async function drawOnce(giftNo) {
 }
 
 let ok = false;
+const closedDone = new Error('done');
 try {
+  if (flags.has('closed')) {
+    await page.goto(`${base}/c/${slug}`);
+    await page.getByTestId('campaign-state').waitFor();
+    await pause(4000);
+    await glide(page.locator('body'), { step: 3 });
+    await pause(2500);
+    ok = true;
+    throw closedDone;
+  }
   await enter();
   if (/\/coupon$/.test(page.url())) await tapCoupon(); // a draw from an earlier visit whose coupon was never opened
   if (/\/result$/.test(page.url())) {
     // Either a committed result that was never shown (recovered first) or no chance left: show it, continue only if allowed.
-    await page.getByTestId('result-reference').waitFor();
+    await page.locator('[data-testid="result-reference"], [data-testid="no-reward"]').first().waitFor();
     await pause(3000);
     const more = page.getByRole('button', { name: /เปิดกล่องถัดไป/ });
     if (await more.isVisible().catch(() => false)) { await more.click(); await page.waitForURL(/\/gifts$/, { timeout: 15000 }); await drawOnce(3); }
@@ -143,20 +187,40 @@ try {
     await page.getByTestId('history').waitFor();
     await pause(3500);
   }
+  if (flags.has('rejoin')) {
+    // Leave and come back later: the member is shown the earlier result, not a new box.
+    await page.getByRole('button', { name: 'กลับหน้าหลัก' }).click();
+    await pause(2000);
+    await ctx.clearCookies();
+    await enter();
+    await page.waitForURL(/\/result$/, { timeout: 15000 });
+    await page.locator('[data-testid="result-reference"], [data-testid="no-reward"]').first().waitFor();
+    await pause(4000);
+    await glide(page.locator('body'), { step: 3 });
+    await pause(2500);
+  }
   ok = true;
+} catch (e) {
+  if (e !== closedDone) throw e;
 } finally {
   const video = page.video();
-  const audio = ffmpeg ? await page.evaluate(async () => (window.__rec?.stop ? { at: window.__rec.startedAt, data: await window.__rec.stop() } : null)).catch(() => null) : null;
+  await collectSound();
   await ctx.close(); // finalises the recording
   await browser.close();
   if (video) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-    if (audio?.data) {
-      const a = path.join(tmp, 'audio.webm');
-      fs.writeFileSync(a, Buffer.from(audio.data, 'base64'));
-      const delay = Math.max(0, audio.at - videoStartedAt);
-      execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', await video.path(), '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `adelay=${delay}:all=1`, '-c:a', 'libopus', '-b:a', '96k', path.resolve(out)]);
-      console.log(`sound added (starts ${delay} ms into the video)`);
+    if (soundPieces.length) {
+      const args = ['-y', '-loglevel', 'error', '-i', await video.path()];
+      const filters = [];
+      soundPieces.forEach((p, i) => {
+        const a = path.join(tmp, `audio-${i}.webm`);
+        fs.writeFileSync(a, Buffer.from(p.data, 'base64'));
+        args.push('-i', a);
+        filters.push(`[${i + 1}:a]adelay=${Math.max(0, p.at - videoStartedAt)}:all=1[a${i}]`);
+      });
+      filters.push(`${soundPieces.map((_, i) => `[a${i}]`).join('')}amix=inputs=${soundPieces.length}:normalize=0[out]`);
+      execFileSync(ffmpeg, [...args, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'libopus', '-b:a', '96k', path.resolve(out)]);
+      console.log(`sound added (${soundPieces.length} piece(s))`);
     } else {
       if (ffmpeg) console.log('no sound was captured: video is silent');
       fs.copyFileSync(await video.path(), out);

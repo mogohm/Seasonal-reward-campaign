@@ -25,10 +25,12 @@ export const configSchema = z.object({
     /** "{value}" is replaced by the reward's display value. */
     rewardLine: text(160).nullable().optional(), creditNote: text(200).nullable().optional(),
     openingSub: text(80).nullable().optional(),
+    /** Replaces the campaign title on the first screen only. */
+    landingTitle: text(80).nullable().optional(),
     chancesText: text(80).nullable().optional(), contactLabel: text(60).nullable().optional(), contactHelpLabel: text(60).nullable().optional(),
   }).nullable().optional(),
   /** Which second factor is matched with the registered phone. Default BRAND_ID. */
-  verifyBy: z.enum(['BRAND_ID', 'NICKNAME']).optional(),
+  verifyBy: z.enum(['BRAND_ID', 'NICKNAME', 'PHONE']).optional(),
   /** false = the result is credited automatically: no "send a screenshot to CS" step is shown. Default true. */
   claimViaCs: z.boolean().optional(),
   /** true = csUrl is the real, confirmed contact link, so it is shown as a working link even while other values are still mock. */
@@ -36,6 +38,12 @@ export const configSchema = z.object({
   /** true = every committed draw is queued for the marketing collection sheet (sent only when the server has a webhook configured). */
   sheetSync: z.boolean().optional(),
   brandLogo: z.string().refine(isAllowedAsset, 'asset path not in allowlist').nullable().optional(),
+  /** Smaller (stacked) logo for the corner of every screen after the first. Falls back to brandLogo. */
+  brandLogoCompact: z.string().refine(isAllowedAsset, 'asset path not in allowlist').nullable().optional(),
+  /** true = the version line under the terms text is not shown to customers (the version is still stored with each acceptance). */
+  hideTermsVersion: z.boolean().optional(),
+  /** true = a no-prize result shows only the message, without the member / reference box. */
+  hideNoRewardDetails: z.boolean().optional(),
   timezone: z.literal('Asia/Bangkok').optional(),
   defaultChances: z.number().int().min(0).max(1000).nullable().optional(),
   giftCount: z.number().int().min(5).max(7).nullable().optional(),

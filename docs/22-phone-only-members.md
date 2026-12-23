@@ -1,0 +1,65 @@
+# 22 — Phone-only members (decision of 23 Dec 2026)
+
+Applies to the MOCK campaign `n8th-secret-santa` only.
+
+## What was decided
+
+The member data supplied for the campaign ("Data for Christmas", 23 Dec 2026) is a set of deposit exports. It holds a
+phone number per deposit and no N8 Nickname; an ID exists only in the November file. The project owner decided to load
+**phone numbers only** as the starting member list. The campaign therefore verifies by the registered mobile alone:
+`verifyBy: "PHONE"`.
+
+This replaces "phone + N8 Nickname" (docs/20) for this campaign and is a further exception to the handover rule
+"Brand ID + phone on the same customer record". Other campaigns are unchanged (`BRAND_ID` stays the default,
+`NICKNAME` still works).
+
+## Risk accepted with this decision
+
+Anyone who knows a member's phone number can open that member's one gift and see the result. Mitigations that remain:
+terms acceptance before verify, rate limits per IP / session / phone, one generic error for every failed check, one
+chance per phone, and the prize is credited by staff to the member's own account (a screenshot is not proof of claim).
+OTP is still not in scope (D09). Production activation stays blocked until the pending decisions are approved.
+
+## How it works
+
+| Part | Behaviour |
+|---|---|
+| Verify screen | One field: the registered mobile. No ID / nickname field. |
+| Verify API | Looks the member up by normalised phone within the campaign. Anything sent as an ID is ignored. Same generic `INVALID_VERIFICATION` for every failure. |
+| Member record | `customers.brand_id` is still required and unique, so a phone-only member gets an internal ID `TEL-` + 20 hex characters derived from the phone (SHA-256). Uploading the same phone again gives the same member. The ID is never shown to the customer. |
+| Result screen | Phone and reference only (plus the nickname if the record happens to have one). |
+| Marketing sheet | The ID column carries the internal `TEL-…` value and the nickname column is empty. |
+| Admin import | In the column-mapping step, the ID column can be set to "not in the file (phone only)". Accepted only when the campaign is `PHONE`; any other campaign answers `ID_COLUMN_REQUIRED`. |
+| Numeric phone cells | In a `PHONE` campaign a numeric cell of exactly 9 digits starting 6, 8 or 9 is read as a Thai mobile that lost its leading 0. Every other numeric value is still refused (`MOBILE_NUMERIC_CELL`). Other campaigns keep refusing all numeric phone cells. |
+| Header suggestion | `username` and `Player Username` are suggested as the phone column. |
+
+## Preparing the files
+
+`scripts/phones-from-deposits.mjs <input folder> <output folder> [rows per file]` reads deposit exports (.xlsx / .csv),
+keeps only the phone column of sheets that have one, and writes `phones-NN.csv` files with a single `phone` column
+(20,000 rows per file by default — the import limit per upload). Amounts, bank account numbers and all other columns
+are dropped and never written. It prints counts only. The output folder must be outside the repository.
+
+Run on the supplied set (23 Dec 2026): 12 files, 1,326,896 deposit rows, 1,326,534 valid phones (87,709 with the
+leading 0 restored), 349 rows that are not a Thai mobile, 13 empty → **18,835 unique phones**, one output file.
+Nothing from the real files was loaded into the development database or committed.
+
+A synthetic file of the same size (18,835 fabricated numbers) was imported on the disposable test database:
+preview 0.3 s, commit 0.8 s.
+
+## Daily upload (21:00)
+
+Admin → ลูกค้าและการนำเข้า → นำเข้าข้อมูล → choose the file → map the phone column, leave the ID column as
+"ไม่มีในไฟล์ (ใช้เบอร์โทรอย่างเดียว)" → check the preview → confirm. Phones already in the campaign are counted as
+unchanged; only new phones are added, each with the default one chance. Recommended: upload a phone-only file made by
+the script, so that bank details never leave the data team's computer. A small daily deposit export can also be
+uploaded directly when its first sheet is the data sheet; only the mapped phone column is stored.
+
+## Open points
+
+- Eligibility in the brief is "deposited through Line official at least once since 1 Jan 2026". Every phone in the
+  supplied deposit files was taken; the files do not say which channel a deposit came through.
+- 349 deposit rows have a username that is not a Thai mobile number; those members are not in the list.
+- Two people sharing one phone number count as one member.
+- If a nickname / ID list arrives later, it cannot be merged automatically with the phone-only records (the internal
+  ID differs); that needs a decision first.

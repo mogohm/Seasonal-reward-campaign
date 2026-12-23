@@ -118,3 +118,20 @@ and conditions buttons; earlier result shown again with "already took part".
 - **250,000฿ on the first screen** versus "the total is not told to customers" in the brief table. Confirm.
 - **Condition 01 dates**, **privacy sentence**, **music track**, **darker logo**, **guaranteed big prize**: see
   docs/21 "Still open".
+
+## Added 23 Dec 2026
+
+- **Member list for N8TH Secret Santa.** The data supplied is deposit logs with phone numbers but no N8 Nickname
+  (and an ID only for November). Needed: either a member list with ID + phone + N8 Nickname, or a decision to verify
+  by phone alone (weaker: anyone who knows a member's number could use that member's chance). Owner: marketing / data.
+- **"รวมมูลค่า 1,000,000฿" on the first screen** while the prize table totals 250,000฿. Owner: campaign approver.
+- **Landing title "SECRET SANTA"** (N8TH removed) is an interpretation of a red cross on the review slide.
+
+## Added 23 Dec 2026 (member data, phone only)
+
+- **Conflict with the handover and with the 20 Dec brief:** the project owner decided to load phone numbers only from
+  the supplied deposit exports, so `n8th-secret-santa` verifies by the registered mobile alone (`verifyBy: PHONE`).
+  This overrides "Brand ID + phone on the same record" and "phone + N8 Nickname" for this campaign only. Risk and
+  mitigations: docs/22-phone-only-members.md. Needs sign-off by the campaign approver before production activation.
+- Open: which deposits count as "through Line official"; what to do with the 349 non-mobile usernames; how a later
+  nickname / ID list would be merged.

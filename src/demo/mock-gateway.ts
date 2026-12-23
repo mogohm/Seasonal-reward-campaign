@@ -29,7 +29,7 @@ export function demoCampaign(state: PublicState, giftCount: number): PublicCampa
     slug: mockCampaign.slug, title: mockCampaign.title, state, startAt: new Date(mockCampaign.startAt).toISOString(), endAtExclusive: new Date(mockCampaign.endAtExclusive).toISOString(),
     timezone: mockCampaign.timezone, themeKey: mockCampaign.themeKey, termsVersion: mockCampaign.termsVersion,
     copy: { eyebrow: 'Christmas Rewards', tagline: 'เปิดกล่องของขวัญ รับคูปองพิเศษ!', couponOverview: 'คูปองส่วนลดพิเศษ (รายการจำลอง)', dateNote: 'วันที่จำลอง', disclosure: SIMULATION_LABEL },
-    brandLogo: null, giftCount, rewardsOverview: DEMO_REWARDS.map((r) => ({ name: r.name, displayValue: r.displayValue })), mock: true, verifyBy: 'BRAND_ID', claimViaCs: true, contactUrl: null,
+    brandLogo: null, brandLogoCompact: null, hideTermsVersion: false, hideNoRewardDetails: false, giftCount, rewardsOverview: DEMO_REWARDS.map((r) => ({ name: r.name, displayValue: r.displayValue })), mock: true, verifyBy: 'BRAND_ID', claimViaCs: true, contactUrl: null,
   };
 }
 

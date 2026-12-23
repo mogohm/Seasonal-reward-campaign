@@ -100,3 +100,29 @@ The script above has not been run against the real sheet (no access to it): only
   Admin → Rewards, or ask for a "must be given by" rule.
 - **Internal demo (port 3200)** still shows the generic mock campaign (it does get the new backgrounds, the sound
   and the centred first screen).
+
+## Feedback #2 (23 Dec 2026, deck page 14; picture in `reference/update-23122026/`)
+
+| Comment | Done as |
+|---|---|
+| Black logo; two-line version on every page | `brandLogo` = black one-line logo (first screen, centred); new setting `brandLogoCompact` = black stacked logo in the corner of every other screen. Files from the linked "Black Logo.zip". |
+| Number 1,000,000, large and bold | `copy.headline` = "รวมมูลค่า 1,000,000฿"; the amount inside a headline is now drawn large on its own line. |
+| (red cross on "N8TH" in the title) | Read as "remove N8TH": new `copy.landingTitle` = "SECRET SANTA". **Interpretation, not stated in words** — delete `landingTitle` to get "N8TH SECRET SANTA" back. |
+| Remove the line "ฉบับที่ … ข้อความตัวอย่าง" under the terms | New setting `hideTermsVersion`. The version is still stored with every acceptance; the "ข้อมูลตัวอย่าง" badge in the header stays while the campaign is mock. |
+| No-prize result: no member box | New setting `hideNoRewardDetails`: the no-prize screen is the message and the home button only (no nickname / phone / reference). |
+| Winner: remove "ครั้งที่ 1" | "ครั้งที่ N" is shown only to a member who has more than one chance. |
+
+Still open from this round:
+- **"1,000,000฿" is not the prize budget** (the brief's own table totals 250,000฿ and says the total is not told to
+  customers). Shown as instructed; whoever approves the campaign should confirm the claim before it goes live.
+- A no-prize member no longer sees a reference number, so support must look them up by phone number.
+
+## Member data received 23 Dec 2026 ("Data for Christmas")
+
+Only the structure was read (headers, row counts, value shapes); nothing was imported, copied or committed.
+12 files, about 1.35 million deposit transactions (Jan–Nov 2026). Columns: `createdAt, username (phone), amount,
+bankAccountNumber, bankCode, verifyMethod, systemBankAccountNum, targetBank, checkStr`; the November CSV has
+`Player Username (phone), Player ID, Player User ID` instead. **No file has an N8 Nickname column, and only the
+November file has an ID.** The campaign verifies by phone + N8 Nickname, so this data cannot be imported as it is.
+The import screen takes a member list (ID, phone, nickname), not transaction logs; it also must not receive bank
+account numbers. Decision needed: see docs/05.

@@ -42,22 +42,24 @@ export async function previewImport(ctx: AdminCtx, uploads: Upload[], mappingIn:
   const fileInfo = files.map((f) => ({ filename: f.filename, headers: f.headers, rowCount: f.rows.length }));
   const common = files[0]!.headers.filter((h) => h && files.every((f) => f.headers.includes(h)));
   const suggested = suggestMapping(common);
-  const mapping = { brandId: mappingIn?.brandId ?? suggested.brandId, mobile: mappingIn?.mobile ?? suggested.mobile, chances: mappingIn?.chances === undefined ? (suggested.chances ?? null) : mappingIn.chances,
+  const noIdColumn = mappingIn?.brandId === null; // explicit choice: only phone-only campaigns accept it (checked below)
+  const mapping = { brandId: noIdColumn ? null : (mappingIn?.brandId ?? suggested.brandId), mobile: mappingIn?.mobile ?? suggested.mobile, chances: mappingIn?.chances === undefined ? (suggested.chances ?? null) : mappingIn.chances,
     nickname: mappingIn?.nickname === undefined ? (suggested.nickname ?? null) : mappingIn.nickname };
   const mapped = (h: string | null | undefined) => h === null || (typeof h === 'string' && common.includes(h));
-  if (!mapping.brandId || !mapping.mobile || !mapped(mapping.brandId) || !mapped(mapping.mobile) || !mapped(mapping.chances) || !mapped(mapping.nickname)) {
+  if ((!mapping.brandId && !noIdColumn) || !mapping.mobile || !mapped(mapping.brandId) || !mapped(mapping.mobile) || !mapped(mapping.chances) || !mapped(mapping.nickname)) {
     return { needsMapping: true as const, files: fileInfo, commonHeaders: common, suggested };
   }
-  const finalMapping: Mapping = { brandId: mapping.brandId, mobile: mapping.mobile, chances: mapping.chances ?? null, nickname: mapping.nickname ?? null };
+  const finalMapping: Mapping = { brandId: mapping.brandId ?? null, mobile: mapping.mobile, chances: mapping.chances ?? null, nickname: mapping.nickname ?? null };
 
   return withTx(async (tx) => {
     const c = await campaignById(tx, ctx.campaignId);
     if (!c) throw fail(404, 'NOT_FOUND');
     await purgeExpired(tx);
     const cfg = parseConfig(c.config);
+    if (finalMapping.brandId === null && cfg.verifyBy !== 'PHONE') throw new ApiError(422, 'ID_COLUMN_REQUIRED', 'This campaign needs an ID column.');
     const rules: ImportRules = {
       defaultChances: cfg.defaultChances ?? null, allowZeroChances: cfg.importPolicy?.allowZeroChances ?? false,
-      sameMobileMultipleIds: cfg.importPolicy?.sameMobileMultipleIds ?? 'CONFLICT', maxChances: 1000, requireNickname: cfg.verifyBy === 'NICKNAME',
+      sameMobileMultipleIds: cfg.importPolicy?.sameMobileMultipleIds ?? 'CONFLICT', maxChances: 1000, requireNickname: cfg.verifyBy === 'NICKNAME', phoneOnly: cfg.verifyBy === 'PHONE',
     };
     const rows = validateRows(files, finalMapping, rules);
     const fresh = rows.filter((r) => r.status === 'NEW');

@@ -22,10 +22,10 @@ async function toVerify(page: Page) {
   await page.getByRole('checkbox').check();
   await expect(go).toBeEnabled();
   await go.click();
-  await page.getByLabel(brief.copy.identifierLabel).waitFor();
+  await page.getByLabel(/เบอร์โทรศัพท์มือถือ/).waitFor();
+  await expect(page.locator('#cs-brand')).toHaveCount(0); // phone-only campaign: no ID / nickname field
 }
-async function verify(page: Page, nickname: string, mobile: string) {
-  await page.getByLabel(brief.copy.identifierLabel).fill(nickname);
+async function verify(page: Page, mobile: string) {
   await page.getByLabel(/เบอร์โทรศัพท์มือถือ/).fill(mobile);
   await page.getByRole('button', { name: 'ตรวจสอบสิทธิ์' }).click();
 }
@@ -34,7 +34,7 @@ test('landing and terms carry the brief wording; the prize table is never sent t
   const errors = watchErrors(page);
   await open(page, `/c/${SLUG}`);
   const landing = page.locator('[data-screen="landing"]');
-  await expect(landing.getByRole('heading', { level: 1 })).toHaveText(/N8TH\s*SECRET SANTA/);
+  await expect(landing.getByRole('heading', { level: 1 })).toHaveText(brief.copy.landingTitle);
   await expect(landing).toContainText(brief.copy.tagline);
   await expect(page.getByTestId('landing-headline')).toHaveText(brief.copy.headline);
   await expect(landing).toContainText(brief.copy.periodText);
@@ -73,29 +73,23 @@ test('landing and terms carry the brief wording; the prize table is never sent t
   expect(errors).toEqual([]);
 });
 
-test('phone + N8 Nickname: wrong case and unknown member get the same briefed message; the right pair opens exactly one gift', async ({ page }, info) => {
+test('phone only: an unknown number gets the briefed message with a way to get help; a member\'s number opens exactly one gift', async ({ page }, info) => {
   const m = member(info, 1);
   await toVerify(page);
   const [l1, l2] = (brief.copy.verifyErrorText as string).split('\n');
-  await verify(page, m.nickname.toUpperCase(), m.mobile);
+  await verify(page, '0899999999');
   await expect(page.getByTestId('verify-error')).toContainText(l1!);
   await expect(page.getByTestId('verify-error')).toContainText(l2!);
-  const wrongCase = await page.getByTestId('verify-error').innerText();
-  await verify(page, 'nobodyAtAll', '0899999999');
-  await expect(page.getByTestId('verify-error')).toBeVisible();
-  expect(await page.getByTestId('verify-error').innerText()).toBe(wrongCase); // no way to tell "not found" from "mismatch"
-  await verify(page, m.brandId, m.mobile); // the Brand ID is not the second factor in this campaign
-  await expect(page.getByTestId('verify-error')).toBeVisible();
   // the "not found" answer comes with a contact-admin link and a way back to the conditions
   await expect(page.getByTestId('verify-contact')).toHaveAttribute('href', brief.csUrl);
   await expect(page.getByTestId('verify-contact')).toHaveText(brief.copy.contactHelpLabel);
   await expect(page.getByTestId('verify-terms')).toBeVisible();
   await shot(page, info, 'n8', '03-verify-error', false);
 
-  await verify(page, m.nickname, m.mobile);
+  await verify(page, m.mobile);
   await page.locator('[data-screen="gifts"]').waitFor();
   await expect(page.getByTestId('remaining')).toHaveText(brief.copy.chancesText);
-  await expect(page.locator('.cs-header[data-logo="corner"] img')).toHaveAttribute('src', brief.brandLogo);
+  await expect(page.locator('.cs-header[data-logo="corner"] img')).toHaveAttribute('src', brief.brandLogoCompact);
   await shot(page, info, 'n8', '04-gifts', false);
   await page.locator('.cs-gifts button').first().click();
   await page.locator('[data-screen="opening"]').waitFor();
@@ -117,18 +111,20 @@ test('phone + N8 Nickname: wrong case and unknown member get the same briefed me
   else await expect(page.getByTestId('cs-link')).toHaveCount(0);
   await expect(page.getByTestId('result-brand-id')).toHaveCount(0); // members do not know the internal ID
   await expect(result).not.toContainText(m.brandId);
-  await expect(page.getByTestId('result-nickname')).toHaveText(m.nickname);
+  // feedback #2: a winner sees the member box (without "draw no. 1"); a no-prize result is the message alone
+  if (won) { await expect(page.getByTestId('result-nickname')).toHaveText(m.nickname); await expect(result.locator('.cs-data-date')).not.toContainText('ครั้งที่'); }
+  else await expect(result.locator('.cs-data')).toHaveCount(0);
   await expect(result.getByRole('button', { name: /เปิดกล่องถัดไป/ })).toHaveCount(0);
   const shown = (await page.getByTestId(won ? 'win-headline' : 'no-reward').innerText()).trim();
-  const reference = (await page.getByTestId('result-reference').innerText()).trim();
+  const reference = won ? (await page.getByTestId('result-reference').innerText()).trim() : null;
   await shot(page, info, 'n8', won ? '07-result-win' : '07-result-no-prize', false);
 
   // Coming back: told they already took part, and shown the very same result and wording — no second draw.
   await page.context().clearCookies();
   await toVerify(page);
-  await verify(page, m.nickname, m.mobile);
+  await verify(page, m.mobile);
   await expect(page.getByTestId('already-joined')).toHaveText(brief.copy.alreadyJoinedText);
-  await expect(page.getByTestId('result-reference')).toHaveText(reference);
+  if (reference) await expect(page.getByTestId('result-reference')).toHaveText(reference); else await expect(page.getByTestId('result-reference')).toHaveCount(0);
   expect((await page.getByTestId(won ? 'win-headline' : 'no-reward').innerText()).trim()).toBe(shown);
   await expect(page.locator('[data-screen="gifts"]')).toHaveCount(0);
   await shot(page, info, 'n8', '08-already-joined', false);

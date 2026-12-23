@@ -307,3 +307,70 @@ describe('collection sheet queue (22 Dec review)', () => {
     expect(await sheetSyncStatus(c.id, true)).toMatchObject({ configured: true, pending: 0, sent: 2, failedAttempts: 0, lastError: null });
   });
 });
+
+// 23 Dec 2026: the member data supplied for the campaign holds phone numbers only (docs/22).
+describe('verification by phone alone + phone-only member upload', () => {
+  const phoneCampaign = () => makeCampaign({ config: { mock: true, defaultChances: 1, verifyBy: 'PHONE', importPolicy: { sameMobileMultipleIds: 'CONFLICT', allowZeroChances: false } } });
+  const verify = async (c: TestCampaign, id: string, mobile: string) => verifyCustomer(c.slug, (await acceptTerms(c.slug, null, 'V1')).newToken, id, mobile, `ip-${Math.random()}`);
+  const ph = (n: number) => `0855${String(Math.floor(Math.random() * 90000) + 10000)}${n}`;
+
+  it('the registered phone is enough; whatever is sent as an ID is ignored; unknown phones and non-members of this campaign look the same', async () => {
+    const c = await phoneCampaign();
+    const other = await phoneCampaign();
+    const cust = await rawCustomer(c);
+    const outsider = await rawCustomer(other);
+    expect((await verify(c, '', cust.mobile)).remaining).toBe(1);
+    expect((await verify(c, 'anything at all', cust.mobile)).remaining).toBe(1);
+    expect(await errCode(verify(c, '', '0899999999'))).toBe('INVALID_VERIFICATION');
+    expect(await errCode(verify(c, cust.brandId, 'not a phone'))).toBe('INVALID_VERIFICATION');
+    expect(await errCode(verify(c, '', outsider.mobile))).toBe('INVALID_VERIFICATION');
+  });
+
+  it('one chance per phone: a second sign-in sees the first result and cannot draw again', async () => {
+    const c = await phoneCampaign();
+    const cust = await rawCustomer(c);
+    await verify(c, '', cust.mobile);
+    const d = await drawOnce(c, cust);
+    expect(await verify(c, '', cust.mobile)).toMatchObject({ remaining: 0, hasHistory: true });
+    expect((await ownResults(pool(), c.id, cust.id)).results.map((r) => r.reference)).toEqual([d.result.reference]);
+    expect((await snapshot(c)).draws).toBe(1);
+  });
+
+  it('other campaigns still need the ID: an empty ID never verifies, and a file without an ID column is refused', async () => {
+    const c = await makeCampaign();
+    const cust = await rawCustomer(c);
+    expect(await errCode(verify(c, '', cust.mobile))).toBe('INVALID_VERIFICATION');
+    const op = await makeAdmin(c, ['OWNER']);
+    expect(await errCode(previewImport(op, [{ filename: 'p.csv', data: Buffer.from(`phone\n${ph(1)}\n`) }], { brandId: null, mobile: 'phone' }, 'req'))).toBe('ID_COLUMN_REQUIRED');
+  });
+
+  it('imports a phone-only list, counts each phone once, and the daily file adds only the new phones', async () => {
+    const c = await phoneCampaign();
+    const op = await makeAdmin(c, ['OWNER']);
+    const p1 = ph(1), p2 = ph(2), p3 = ph(3);
+    // p2 appears twice (once written with +66); one row is not a phone
+    const day1 = Buffer.from(`phone\n${p1}\n${p2}\n+66${p2.slice(1)}\n12345\n`);
+    const first = await previewImport(op, [{ filename: 'phones-01.csv', data: day1 }], null, 'req');
+    expect(first.needsMapping).toBe(true); // no ID column in the file: the admin confirms "phone only"
+    const pre = await previewImport(op, [{ filename: 'phones-01.csv', data: day1 }], { brandId: null, mobile: 'phone' }, 'req');
+    if (pre.needsMapping) throw new Error('mapping refused');
+    expect(pre.stats).toMatchObject({ NEW: 2, DUPLICATE: 1, INVALID: 1 });
+    await commitImport(op, pre.batchId, pre.previewVersion, 'req');
+    expect((await verify(c, '', p1)).remaining).toBe(1);
+    expect((await verify(c, '', p2)).remaining).toBe(1);
+
+    const members = await pool().query<{ brand_id: string; normalized_mobile: string }>(`SELECT brand_id, normalized_mobile FROM customers WHERE normalized_mobile = ANY($1::text[])`, [[p1, p2]]);
+    expect(members.rowCount).toBe(2);
+    for (const m of members.rows) { expect(m.brand_id).toMatch(/^TEL-[0-9a-f]{20}$/); expect(m.brand_id).not.toContain(m.normalized_mobile.slice(1)); }
+
+    // next day: the same phones again + one new
+    const day2 = Buffer.from(`phone\n${p1}\n${p2}\n${p3}\n`);
+    const pre2 = await previewImport(op, [{ filename: 'phones-02.csv', data: day2 }], { brandId: null, mobile: 'phone' }, 'req');
+    if (pre2.needsMapping) throw new Error('mapping refused');
+    expect(pre2.stats).toMatchObject({ NEW: 1, UNCHANGED: 2 });
+    await commitImport(op, pre2.batchId, pre2.previewVersion, 'req');
+    const elig = await pool().query<{ total_chances: number; used_chances: number }>(
+      `SELECT e.total_chances, e.used_chances FROM eligibilities e JOIN customers cu ON cu.id = e.customer_id WHERE e.campaign_id = $1 AND cu.normalized_mobile = ANY($2::text[])`, [c.id, [p1, p2, p3]]);
+    expect(elig.rows).toEqual([{ total_chances: 1, used_chances: 0 }, { total_chances: 1, used_chances: 0 }, { total_chances: 1, used_chances: 0 }]);
+  });
+});

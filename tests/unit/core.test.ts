@@ -217,6 +217,25 @@ describe('import parsing & validation (T21, T22, T24)', () => {
     const m = suggestMapping(['Brand ID', 'Registered Mobile', 'Total Chances']);
     expect(m).toEqual({ brandId: 'Brand ID', mobile: 'Registered Mobile', chances: 'Total Chances' });
   });
+  it('phone-only campaigns: no ID column needed, the internal ID comes from the phone, and a numeric phone cell gets its leading 0 back', () => {
+    const cell = (text: string, kind: 'string' | 'number') => ({ text, kind });
+    const file = { filename: 'd.xlsx', hash: 'h', headers: ['username', 'amount'], rows: [
+      { rowNo: 2, cells: [cell('0812345678', 'string'), cell('100', 'number')] },
+      { rowNo: 3, cells: [cell('812345678', 'number'), cell('50', 'number')] },   // same member, leading 0 dropped by the spreadsheet
+      { rowNo: 4, cells: [cell('912345678', 'number'), cell('50', 'number')] },
+      { rowNo: 5, cells: [cell('212345678', 'number'), cell('50', 'number')] },   // 9 digits but not a mobile: refused
+      { rowNo: 6, cells: [cell('8123456789', 'number'), cell('50', 'number')] },  // 10 digits without 0: refused
+    ] };
+    const rows = validateRows([file], { brandId: null, mobile: 'username', chances: null }, { ...rules, phoneOnly: true });
+    expect(rows.map((r) => r.status)).toEqual(['NEW', 'DUPLICATE', 'NEW', 'INVALID', 'INVALID']);
+    expect(rows[2]!.normalizedMobile).toBe('0912345678');
+    expect(rows[0]!.brandId).toBe(rows[1]!.brandId);
+    expect(rows[0]!.brandId).toMatch(/^TEL-[0-9a-f]{20}$/);
+    expect(rows[3]!.reasons).toContain('MOBILE_NUMERIC_CELL');
+    // without the campaign setting nothing is restored and the ID column stays mandatory
+    const strict = validateRows([file], { brandId: null, mobile: 'username', chances: null }, rules);
+    expect(strict.every((r) => r.status === 'INVALID')).toBe(true);
+  });
   it('keeps IDs as text, normalises phones, and separates invalid / duplicate / conflicting rows', async () => {
     const csv = ['Brand ID,Registered Mobile,Total Chances', '00001234,081-234-5678,2', '00001234,0812345678,2', 'A2,12345,1', 'A3,0899999999,-1', 'A4,0899999998,abc', ',0899999997,1', 'A5,0811111111,1', 'A6,0811111111,1', 'A7,0822222222,0'].join('\n');
     const file = await parseFile('customers.csv', Buffer.from(csv), 1000);

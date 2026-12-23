@@ -421,17 +421,19 @@ export function ResultScreen() {
                 <section className="cs-card cs-noreward" data-testid="no-reward">{noRewardLine ?? msg('NO_REWARD')}</section>
               </>
             )}
-            <section className="cs-card cs-data" aria-label="ข้อมูลสำหรับรับสิทธิ์">
+            {/* A no-prize result has nothing to claim: campaigns may show the message alone. */}
+            {result.outcome !== 'COUPON' && campaign.hideNoRewardDetails ? null : <section className="cs-card cs-data" aria-label="ข้อมูลสำหรับรับสิทธิ์">
               <h2>ข้อมูลสำหรับรับสิทธิ์</h2>
               <dl>
                 {bundle.owner.nickname ? <div className="cs-data-row"><dt>{byNickname ? (copyOf.identifierLabel ?? 'Nickname') : 'Nickname'}</dt><dd data-testid="result-nickname">{bundle.owner.nickname}</dd><span /></div> : null}
                 {/* A member who signs in with a nickname does not know the internal ID, so it is not shown to them. */}
-                {byNickname && bundle.owner.nickname ? null : <div className="cs-data-row"><dt>Brand ID</dt><dd data-testid="result-brand-id">{bundle.owner.brandId}</dd><button type="button" className="cs-copy" onClick={() => void copy(' Brand ID', bundle.owner.brandId)} aria-label="คัดลอก Brand ID"><IconCopy /></button></div>}
+                {(byNickname && bundle.owner.nickname) || campaign.verifyBy === 'PHONE' ? null : <div className="cs-data-row"><dt>Brand ID</dt><dd data-testid="result-brand-id">{bundle.owner.brandId}</dd><button type="button" className="cs-copy" onClick={() => void copy(' Brand ID', bundle.owner.brandId)} aria-label="คัดลอก Brand ID"><IconCopy /></button></div>}
                 <div className="cs-data-row"><dt>เบอร์โทร</dt><dd data-testid="result-mobile">{bundle.owner.mobile}</dd><button type="button" className="cs-copy" onClick={() => void copy('เบอร์โทร', bundle.owner.mobile)} aria-label="คัดลอกเบอร์โทร"><IconCopy /></button></div>
                 <div className="cs-data-row"><dt>Reference</dt><dd data-testid="result-reference">{result.reference}</dd><button type="button" className="cs-copy" onClick={() => void copy(' Reference', result.reference)} aria-label="คัดลอก Reference ID"><IconCopy /></button></div>
               </dl>
-              <p className="cs-data-date">ครั้งที่ {result.chanceNo} • วันที่ได้รับ {formatDateTime(result.createdAt, campaign.timezone)}</p>
-            </section>
+              {/* "Draw no. N" only helps a member who has more than one chance. */}
+              <p className="cs-data-date">{result.chanceNo === 1 && bundle.remaining === 0 ? '' : `ครั้งที่ ${result.chanceNo} • `}วันที่ได้รับ {formatDateTime(result.createdAt, campaign.timezone)}</p>
+            </section>}
             <p className="cs-toast" role="status" aria-live="polite" data-testid="result-toast">{toast}</p>
             {result.outcome === 'COUPON' && viaCs ? (
               <>

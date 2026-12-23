@@ -26,6 +26,12 @@ const IconLock = () => (
 );
 
 /* ───────────────────────── 01 Landing ───────────────────────── */
+/** The amount inside the headline (e.g. "1,000,000฿") is shown large on its own line. */
+function leadParts(text: string) {
+  const m = /^(.*?)(\d[\d,.]*\s*(?:฿|บาท)?)(.*)$/.exec(text);
+  if (!m) return text;
+  return <>{m[1]}<strong className="cs-lead-num">{m[2]}</strong>{m[3]}</>;
+}
 export function LandingScreen() {
   const { campaign, go } = useFlow();
   const period = campaign.copy.periodText ?? formatPeriod(campaign.startAt, campaign.endAtExclusive, campaign.timezone);
@@ -43,10 +49,10 @@ export function LandingScreen() {
         {/* The scene behind this screen already holds the tree and the gifts; everything readable is live HTML. */}
         <div className="cs-hero-copy">
           {campaign.copy.eyebrow ? <p className="cs-eyebrow">{campaign.copy.eyebrow}</p> : null}
-          <h1 className="cs-headline" data-words={words.length}>{words.length === 2 ? <>{words[0]}<br />{words[1]}</> : words.length === 3 ? <>{words[0]}<br />{words[1]} {words[2]}</> : campaign.title}</h1>
+          <h1 className="cs-headline" data-words={campaign.copy.landingTitle ? 1 : words.length}>{campaign.copy.landingTitle ? campaign.copy.landingTitle : words.length === 2 ? <>{words[0]}<br />{words[1]}</> : words.length === 3 ? <>{words[0]}<br />{words[1]} {words[2]}</> : campaign.title}</h1>
           <span className="cs-divider" aria-hidden="true" />
           {campaign.copy.tagline ? <p className="cs-ribbon">{tagline.length === 2 ? <>{tagline[0]}<br /><b>{tagline[1]}</b></> : campaign.copy.tagline}</p> : null}
-          {campaign.copy.headline ? <p className="cs-ribbon cs-lead" data-testid="landing-headline">{campaign.copy.headline}</p> : null}
+          {campaign.copy.headline ? <p className="cs-ribbon cs-lead" data-testid="landing-headline">{leadParts(campaign.copy.headline)}</p> : null}
           {campaign.copy.subhead ? <p className="cs-sub">{campaign.copy.subhead}</p> : null}
         </div>
         <div className="cs-spacer" />
@@ -120,7 +126,7 @@ export function TermsScreen() {
                 })}
                 <h3>ประกาศความเป็นส่วนตัว</h3>
                 {doc.privacyText.split(/\n+/).map((line, i) => <p key={`p${i}`}>{line}</p>)}
-                <p className="cs-terms-version">ฉบับที่ {doc.version}{campaign.mock ? ' • ข้อความตัวอย่าง ยังไม่ใช่เงื่อนไขจริง' : ''}</p>
+                {campaign.hideTermsVersion ? null : <p className="cs-terms-version">ฉบับที่ {doc.version}{campaign.mock ? ' • ข้อความตัวอย่าง ยังไม่ใช่เงื่อนไขจริง' : ''}</p>}
               </div>
               <label className="cs-check">
                 <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
@@ -147,6 +153,7 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
   const [notFound, setNotFound] = useState(false);
   const [hint, setHint] = useState<{ brandId?: string; mobile?: string }>({});
   const byNickname = campaign.verifyBy === 'NICKNAME';
+  const byPhone = campaign.verifyBy === 'PHONE'; // the registered mobile is the only field
   const idLabel = campaign.copy.identifierLabel ?? (byNickname ? 'Nickname' : 'Brand ID');
 
   async function submit(e: FormEvent) {
@@ -154,11 +161,11 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
     if (busy) return; // double-submit guard
     // Uncontrolled inputs: whatever the customer typed is read at submit time, even if typed before hydration.
     const fd = new FormData(e.currentTarget as HTMLFormElement);
-    const brandId = String(fd.get('brandId') ?? '');
+    const brandId = byPhone ? '' : String(fd.get('brandId') ?? '');
     const mobile = String(fd.get('mobile') ?? '');
     // Format checks only. Whether the pair matches is decided by the server and reported generically.
     const h: typeof hint = {};
-    if (!brandId.trim()) h.brandId = `กรุณากรอก ${idLabel}`;
+    if (!byPhone && !brandId.trim()) h.brandId = `กรุณากรอก ${idLabel}`;
     if (!normalizeMobile(mobile)) h.mobile = 'กรุณากรอกเบอร์มือถือ 10 หลัก เช่น 08X-XXX-XXXX หรือ +668XXXXXXXX';
     setHint(h); setError(null); setNotFound(false);
     if (h.brandId || h.mobile) return;
@@ -189,12 +196,12 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
         <h1 className="cs-title">ตรวจสอบสิทธิ์<br />เข้าร่วมกิจกรรม</h1>
         <p className="cs-sub">กรอกข้อมูลให้ถูกต้องตามที่ลงทะเบียนไว้<br />เพื่อรับสิทธิ์เปิดกล่องของขวัญ</p>
         <form className="cs-verify-form" onSubmit={submit} method="post" noValidate aria-busy={busy}>
-          <div className="cs-card cs-field">
+          {byPhone ? null : <div className="cs-card cs-field">
             <IconUser /><label htmlFor="cs-brand">{campaign.copy.identifierLabel ?? (byNickname ? 'Nickname' : 'Brand ID / Customer ID')}</label>
             <input id="cs-brand" name="brandId" type="text" defaultValue={initial?.brandId ?? ''} placeholder={campaign.copy.identifierPlaceholder ?? (byNickname ? 'พิมพ์ให้ตรงตัวพิมพ์เล็ก–ใหญ่' : 'กรอกรหัสลูกค้า')} maxLength={64}
               autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-invalid={Boolean(hint.brandId)} aria-describedby={hint.brandId ? 'cs-brand-hint' : undefined} />
             {hint.brandId ? <small id="cs-brand-hint">{hint.brandId}</small> : null}
-          </div>
+          </div>}
           <div className="cs-card cs-field">
             <IconPhone /><label htmlFor="cs-mobile">เบอร์โทรศัพท์มือถือ (ที่ลงทะเบียนไว้)</label>
             <input id="cs-mobile" name="mobile" type="tel" inputMode="tel" defaultValue={initial?.mobile ?? ''} placeholder="08X-XXX-XXXX" maxLength={20}

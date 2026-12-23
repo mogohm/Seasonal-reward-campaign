@@ -7,7 +7,7 @@ import { cleanBrandId, normalizeMobile } from '@/lib/phone';
 export type CellKind = 'string' | 'number' | 'formula' | 'empty' | 'other';
 export interface Cell { text: string; kind: CellKind }
 export interface ParsedFile { filename: string; hash: string; headers: string[]; rows: { rowNo: number; cells: Cell[] }[] }
-export interface Mapping { brandId: string; mobile: string; chances: string | null; nickname?: string | null }
+export interface Mapping { /** null = the file has no ID column (phone-only campaigns): an internal ID is derived from the phone. */ brandId: string | null; mobile: string; chances: string | null; nickname?: string | null }
 
 export class ImportFileError extends Error {
   constructor(public code: string, message: string) { super(message); }
@@ -80,7 +80,7 @@ export async function parseFile(filenameRaw: string, buf: Buffer, maxRows: numbe
 
 const SYNONYMS: Record<'brandId' | 'mobile' | 'chances' | 'nickname', RegExp> = {
   brandId: /^(brand\s*id|customer\s*id|brand_id|customer_id|member\s*id|รหัสลูกค้า)$/i,
-  mobile: /^(registered\s*mobile|mobile|phone|phone\s*no\.?|tel|เบอร์โทร|เบอร์โทรศัพท์|เบอร์มือถือ|registered_mobile)$/i,
+  mobile: /^(registered\s*mobile|mobile|phone|phone\s*no\.?|tel|username|player\s*username|เบอร์โทร|เบอร์โทรศัพท์|เบอร์มือถือ|registered_mobile)$/i,
   chances: /^(total\s*chances|chances|สิทธิ์|จำนวนสิทธิ์|total_chances)$/i,
   nickname: /^(nick\s*name(\s*n8)?|n8\s*nick\s*name|nickname_n8|ชื่อเล่น|ชื่อเล่น\s*n8)$/i,
 };
@@ -101,7 +101,12 @@ export interface StagedRow {
   /** Second identifier (N8 Nickname). Case is preserved; only outer whitespace is trimmed. */
   nickname?: string | null;
 }
-export interface ImportRules { defaultChances: number | null; allowZeroChances: boolean; sameMobileMultipleIds: 'CONFLICT' | 'ALLOW'; maxChances: number; /** true when the campaign verifies by nickname: a row without one cannot be used. */ requireNickname?: boolean }
+export interface ImportRules { defaultChances: number | null; allowZeroChances: boolean; sameMobileMultipleIds: 'CONFLICT' | 'ALLOW'; maxChances: number; /** true when the campaign verifies by nickname: a row without one cannot be used. */ requireNickname?: boolean; /** true when the campaign verifies by phone alone: the ID column is optional and a 9-digit numeric phone cell gets its leading 0 back. */ phoneOnly?: boolean }
+
+/** Internal ID of a member known by phone alone. Deterministic, so the same phone uploaded again is the same member; the phone itself is not readable from it. */
+export function phoneMemberId(normalizedMobile: string): string {
+  return `TEL-${crypto.createHash('sha256').update(`member-by-phone:${normalizedMobile}`).digest('hex').slice(0, 20)}`;
+}
 
 /** Pure per-row validation + in-batch duplicate/conflict detection. No values are ever "repaired" by guessing. */
 export function validateRows(files: ParsedFile[], mapping: Mapping, rules: ImportRules): StagedRow[] {
@@ -112,7 +117,8 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
     for (const r of f.rows) {
       const id = r.cells[iId] ?? EMPTY, mob = r.cells[iMobile] ?? EMPTY, ch = iCh >= 0 ? (r.cells[iCh] ?? EMPTY) : EMPTY;
       const reasons: string[] = [];
-      if (iId < 0 || iMobile < 0) reasons.push('COLUMN_NOT_MAPPED');
+      const derivedId = mapping.brandId === null && rules.phoneOnly === true;
+      if ((iId < 0 && !derivedId) || iMobile < 0) reasons.push('COLUMN_NOT_MAPPED');
       const nick = iNick >= 0 ? (r.cells[iNick] ?? EMPTY) : EMPTY;
       if ([id, mob, ch, nick].some((c) => c.kind === 'formula')) reasons.push('FORMULA_CELL');
       let nickname: string | null = null;
@@ -121,7 +127,8 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
       else if (nick.kind !== 'formula') reasons.push('NICKNAME_NOT_TEXT'); // a numeric cell may have lost leading zeros — never guessed
 
       let brandId: string | null = null;
-      if (id.kind === 'empty') reasons.push('MISSING_BRAND_ID');
+      if (derivedId) { /* filled from the phone below */ }
+      else if (id.kind === 'empty') reasons.push('MISSING_BRAND_ID');
       else if (id.kind === 'number') reasons.push('ID_NUMERIC_CELL'); // Excel may already have dropped leading zeros — cannot be reconstructed
       else if (/^[0-9]+([.,][0-9]+)?E\+?[0-9]+$/i.test(id.text.trim())) reasons.push('ID_SCIENTIFIC_NOTATION');
       else if (id.kind === 'string') { brandId = cleanBrandId(id.text); if (!brandId) reasons.push('ID_INVALID'); }
@@ -129,9 +136,13 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
 
       let normalizedMobile: string | null = null;
       if (mob.kind === 'empty') reasons.push('MISSING_MOBILE');
-      else if (mob.kind === 'number') reasons.push('MOBILE_NUMERIC_CELL');
+      else if (mob.kind === 'number') {
+        // Phone-only campaigns: 9 digits starting 6/8/9 can only be a Thai mobile whose leading 0 the spreadsheet dropped. Anything else is still refused.
+        if (rules.phoneOnly && /^[689][0-9]{8}$/.test(mob.text)) normalizedMobile = `0${mob.text}`; else reasons.push('MOBILE_NUMERIC_CELL');
+      }
       else if (mob.kind === 'string') { normalizedMobile = normalizeMobile(mob.text); if (!normalizedMobile) reasons.push('MOBILE_INVALID'); }
       else if (mob.kind !== 'formula') reasons.push('MOBILE_INVALID');
+      if (derivedId && normalizedMobile) brandId = phoneMemberId(normalizedMobile);
 
       let chances: number | null = null;
       const min = rules.allowZeroChances ? 0 : 1;
@@ -142,7 +153,7 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
       } else if (ch.kind !== 'formula') reasons.push('CHANCES_INVALID');
       if (chances !== null && (chances < min || chances > rules.maxChances)) { reasons.push('CHANCES_OUT_OF_RANGE'); chances = null; }
 
-      out.push({ fileIndex, rowNo: r.rowNo, brandId: brandId ?? (id.kind === 'empty' ? null : id.text.slice(0, 80)), mobileRaw: mob.kind === 'empty' ? null : mob.text.slice(0, 40),
+      out.push({ fileIndex, rowNo: r.rowNo, brandId: brandId ?? (derivedId || id.kind === 'empty' ? null : id.text.slice(0, 80)), mobileRaw: mob.kind === 'empty' ? null : mob.text.slice(0, 40),
         normalizedMobile, chances, chancesRaw: ch.kind === 'empty' ? null : ch.text.slice(0, 20), status: reasons.length ? 'INVALID' : 'NEW', reasons, nickname });
     }
   });

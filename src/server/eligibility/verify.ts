@@ -31,24 +31,27 @@ export async function verifyCustomer(slug: string, token: string | null, brandId
   }
 
   const rl = env.verifyRate;
+  const verifyBy = parseConfig(c.config).verifyBy ?? 'BRAND_ID';
+  // PHONE: the registered mobile is the only factor (approved for that campaign only, see docs/22). Anything sent as an ID is ignored.
+  const byPhone = verifyBy === 'PHONE';
   const brandId = cleanBrandId(brandIdRaw);
   const mobile = normalizeMobile(mobileRaw);
   const checks = await Promise.all([
     hit('verify-ip', `${c.id}:${ip}`, rl.ipMax, rl.windowSec),
     hit('verify-session', session.id, rl.sessionMax, rl.windowSec),
-    hit('verify-id', `${c.id}:${brandId ?? 'invalid'}`, rl.identifierMax, rl.windowSec),
+    hit('verify-id', `${c.id}:${(byPhone ? mobile : brandId) ?? 'invalid'}`, rl.identifierMax, rl.windowSec),
   ]);
   if (checks.some((r) => !r.allowed)) throw fail(429, 'RATE_LIMITED');
 
   // Always run the lookup, even for malformed input, to keep timing uniform.
   // The second factor is the Brand ID by default, or the member nickname (exact, case-sensitive) when the campaign says so.
   // Either way the value arrives in the same request field and must sit on the SAME customer record as the phone.
-  const byNickname = parseConfig(c.config).verifyBy === 'NICKNAME';
+  const byNickname = verifyBy === 'NICKNAME';
   const r = await db.query<{ id: string; normalized_mobile: string; total_chances: number; used_chances: number; status: string; draws: number }>(
     `SELECT cu.id, cu.normalized_mobile, e.total_chances, e.used_chances, e.status,
             (SELECT count(*) FROM draws d WHERE d.campaign_id = e.campaign_id AND d.customer_id = cu.id)::int AS draws
      FROM customers cu JOIN eligibilities e ON e.customer_id = cu.id AND e.campaign_id = $1
-     WHERE ${byNickname ? 'cu.nickname = $2' : 'cu.brand_id = $2'} ORDER BY cu.id LIMIT 50`, [c.id, brandId ?? '']);
+     WHERE ${byPhone ? 'cu.normalized_mobile = $2' : byNickname ? 'cu.nickname = $2' : 'cu.brand_id = $2'} ORDER BY cu.id LIMIT 50`, [c.id, (byPhone ? mobile : brandId) ?? '']);
   // A nickname is not unique by itself: every record carrying it is compared, without stopping early.
   let row: (typeof r.rows)[number] | undefined;
   let phoneOk = false;
@@ -56,7 +59,7 @@ export async function verifyCustomer(slug: string, token: string | null, brandId
     const ok = timingSafeEqualStr(cand?.normalized_mobile ?? 'x', mobile ?? 'y');
     if (ok && !phoneOk) { row = cand; phoneOk = true; } else if (!row) row = cand;
   }
-  if (!row || !brandId || !mobile || !phoneOk || row.status !== 'ELIGIBLE') throw fail(422, 'INVALID_VERIFICATION');
+  if (!row || (!byPhone && !brandId) || !mobile || !phoneOk || row.status !== 'ELIGIBLE') throw fail(422, 'INVALID_VERIFICATION');
 
   const hasHistory = row.draws > 0;
   // Outside the active window only owners with committed history may sign in, purely for result recovery (T20).

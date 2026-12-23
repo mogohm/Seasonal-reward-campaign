@@ -61,6 +61,8 @@ export async function startStack({ log = console.log } = {}) {
       // Browser tests share one IP: lift the abuse limits here. Rate limiting itself is covered by integration test T05.
       VERIFY_RATE_IP_MAX: '100000', VERIFY_RATE_SESSION_MAX: '100000', VERIFY_RATE_IDENTIFIER_MAX: '100000', LOGIN_RATE_IP_MAX: '100000', LOGIN_RATE_SUBJECT_MAX: '100000', DRAW_RATE_SESSION_MAX: '100000',
       ...(process.env.E2E_DB_POOL_MAX ? { DB_POOL_MAX: process.env.E2E_DB_POOL_MAX } : {}),
+      // Tests must never write to the real marketing sheet: blank values stop .env.local from supplying them.
+      SHEET_WEBHOOK_URL: '', SHEET_WEBHOOK_SECRET: '',
     };
     delete prodEnv.DEMO_ACCESS_CODE; delete prodEnv.DEMO_AUTH_SECRET;
     const demoEnv = { ...base, APP_TARGET: 'demo', DEMO_AUTH_SECRET: crypto.randomBytes(32).toString('hex'), DEMO_ACCESS_CODE: demoCode, DEMO_INSECURE_COOKIE: '1', DEMO_LOGIN_MAX_PER_MIN: '1000' };

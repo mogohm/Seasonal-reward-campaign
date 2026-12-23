@@ -65,6 +65,12 @@ Steps:
    hostname or behind the corporate network/VPN. The reverse proxy must set `x-forwarded-for` itself and terminate TLS.
 4. **First admin**: create the first OWNER through the approved identity process (the local seed is not available in
    production). Further admins are granted in Admin → Users & Audit.
+   While password login is the approved choice, `npm run setup:first-run` does this and step 5's first half in one go:
+   `ALLOW_REMOTE_SETUP=I_HAVE_APPROVAL DATABASE_URL=... AUTH_SECRET=... SETUP_ADMIN_EMAIL=... SETUP_ADMIN_PASSWORD=<12+ chars> npm run setup:first-run`.
+   It creates one platform administrator and the `n8th-secret-santa` campaign as a DRAFT from
+   `config/campaign.n8-secret-santa.mock.json` (terms, eight prize tiers, dates, copy; flagged MOCK). It creates no
+   members, records no approval and activates nothing; a second run changes nothing. The password is not printed.
+   Members: see docs/22-phone-only-members.md (phone-only upload).
 5. **Campaign**: create the campaign as DRAFT, enter the approved settings, publish the approved terms version, import
    the approved customer file (preview → review conflicts → confirm), configure rewards. The readiness page must show
    every item OK; only then can an OWNER set the status to ACTIVE. The server refuses activation otherwise.
