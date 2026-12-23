@@ -2,6 +2,7 @@
 // build AND a human operator has set the approval flags in the platform's settings:
 //   ALLOW_REMOTE_MIGRATE=I_HAVE_APPROVAL  -> apply db/migrations (additive, recorded in schema_migrations)
 //   ALLOW_REMOTE_SETUP=I_HAVE_APPROVAL + SETUP_ADMIN_EMAIL + SETUP_ADMIN_PASSWORD -> scripts/setup-first-run.ts
+//   ... + SETUP_TEST_CAMPAIGN=1 (and APP_ENV not production) -> scripts/setup-test-campaign.ts
 // The database address never leaves the platform. Nothing is printed except step names.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,3 +35,9 @@ if (process.env.ALLOW_REMOTE_SETUP === 'I_HAVE_APPROVAL' && process.env.SETUP_AD
   const r = spawnSync(process.execPath, ['--conditions=react-server', '--import', 'tsx', 'scripts/setup-first-run.ts'], { stdio: 'inherit', env: { ...process.env, DATABASE_URL: url } });
   if (r.status !== 0) process.exit(r.status ?? 1);
 } else console.log('[deploy-prepare] first-run set-up not requested — skipped');
+
+// Optional click-through test campaign with fabricated numbers (the script itself refuses when APP_ENV=production).
+if (process.env.ALLOW_REMOTE_SETUP === 'I_HAVE_APPROVAL' && process.env.SETUP_TEST_CAMPAIGN === '1' && process.env.APP_ENV !== 'production' && process.env.SETUP_ADMIN_EMAIL) {
+  const r = spawnSync(process.execPath, ['--conditions=react-server', '--import', 'tsx', 'scripts/setup-test-campaign.ts'], { stdio: 'inherit', env: { ...process.env, DATABASE_URL: url } });
+  if (r.status !== 0) process.exit(r.status ?? 1);
+}
