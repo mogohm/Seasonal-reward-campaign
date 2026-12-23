@@ -27,6 +27,9 @@ Status on 2026-12-11. "Done" means implemented and exercised by the tests in `do
 | 11 Premium V2 visual upgrade (14 Dec 2026) | Six customer screens moved to the realistic WebP art, layered opening animation, CSS ticket; full regression re-run green (`docs/11-premium-v2-visual-upgrade.md`) | Done — design-owner sign-off pending |
 | 12 V3 design + workflow correction (14 Dec 2026) | Returning-customer routing corrected (result is acknowledged when displayed), six screens re-composed to the V3 board, history moved to its own view, contrast measured and fixed; full regression re-run green (`docs/14-final-design-workflow-report.md`) | Done — visual approval pending |
 | 13 V4 festive red/green/gold theme, seven-step journey, mandatory opening, mystery coupon (17 Dec 2026) | Done — visual approval pending | docs/15–18, IMAGE_GENERATION_REQUESTS_V4.md |
+| 14 Secret Santa "A4 Champagne Terrace" asset pack: cream/cognac/gold theme, scene-based landing, selection and opening (20 Dec 2026) | Done — visual approval pending | docs/19-secret-santa-a4.md, reference/secret-santa-a4/ |
+| 15 Marketing brief "N8TH Secret Santa": mock campaign, release window + daily cap + TO_NO_REWARD, phone + N8 Nickname verification, nickname import, sheet-format export (20 Dec 2026) | Done as MOCK — business approval pending | docs/20-n8th-secret-santa-brief.md, docs/05 |
+| 16 Marketing review of 22 Dec 2026: dates, logo, backgrounds, music + sound effects, verify/result changes, "no prize" when nothing can go out, collection-sheet queue | Done as MOCK — sheet script not run against the real sheet; business sign-off pending | docs/21-marketing-review-22dec.md, docs/evidence/n8r2-*.log |
 | | Deployment to any shared environment | **Not done** — requires explicit approval |
 
 ## Blocked on business decisions (production activation is refused until these are recorded)

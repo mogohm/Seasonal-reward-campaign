@@ -57,6 +57,9 @@ npm run demo:dev     # http://localhost:3200 (internal demo, access code in .env
 | `docs/11-premium-v2-visual-upgrade.md` | Premium V2 customer UI upgrade (14 Dec 2026): changes, screen comparison, verification |
 | `docs/14-final-design-workflow-report.md` | V3 design + workflow correction (14 Dec 2026): root cause of the result-first routing, audit items, before/after, tests run |
 | `docs/15-festive-v4-design.md` … `docs/18-v4-final-qa-report.md` | V4 (17 Dec 2026): red/green/gold theme, seven-step workflow, animation and reveal spec, final QA report |
+| `docs/19-secret-santa-a4.md`, `reference/secret-santa-a4/` | Secret Santa A4 Champagne Terrace (20 Dec 2026): supplied asset pack, how each screen uses it, what was verified |
+| `docs/21-marketing-review-22dec.md`, `db/migrations/0005_sheet_outbox.sql`, `src/lib/sound.ts`, `src/server/sheets/sync.ts` | Marketing review of 22 Dec 2026: new dates, logo, backgrounds, music and sound effects, result/verify screen changes, "no prize" when nothing can go out, collection-sheet queue and its Apps Script |
+| `docs/20-n8th-secret-santa-brief.md`, `config/campaign.n8-secret-santa.mock.json` | Marketing brief "N8TH Secret Santa" (20 Dec 2026): mock campaign, prize release days and daily caps, phone + N8 Nickname verification, sheet export, open decisions |
 | `IMAGE_GENERATION_REQUESTS_V4.md` | prompts, sizes and file names for purpose-made V4 art (no generator was available) |
 | `artifacts/v4/` | V4 screenshots (mobile, desktop) and visual comparison boards |
 | `docs/screenshots/v3/` | V3 before / after screenshots at five viewports and comparison sheets |

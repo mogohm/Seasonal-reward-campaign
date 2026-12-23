@@ -38,7 +38,7 @@ export async function getSettings(campaignId: string) {
 
 export interface SettingsChanges {
   title?: string; themeKey?: string; startAt?: string | null; endAtExclusive?: string | null;
-  rewardMode?: 'GUARANTEED' | 'ALLOW_NO_REWARD' | null; redistribution?: 'RENORMALIZE' | null; noRewardWeight?: number | null;
+  rewardMode?: 'GUARANTEED' | 'ALLOW_NO_REWARD' | null; redistribution?: 'RENORMALIZE' | 'TO_NO_REWARD' | null; noRewardWeight?: number | null;
   currentTermsVersion?: string | null; status?: CampaignRow['status']; config?: Record<string, unknown>;
 }
 
@@ -80,6 +80,7 @@ export async function updateSettings(ctx: AdminCtx, expectedVersion: number, cha
       current_terms_version: pick('currentTermsVersion', c.current_terms_version), status: nextStatus, config: cfg,
     };
     if (next.start_at && next.end_at_exclusive && next.end_at_exclusive <= next.start_at) throw new ApiError(422, 'VALIDATION', 'End must be after start.');
+    if (next.redistribution === 'TO_NO_REWARD' && next.reward_mode !== 'ALLOW_NO_REWARD') throw new ApiError(422, 'VALIDATION', 'Moving unavailable prizes to "no reward" needs the no-reward mode.');
     if (next.reward_mode === 'ALLOW_NO_REWARD' && !((next.no_reward_weight ?? 0) > 0)) throw new ApiError(422, 'VALIDATION', 'No-reward mode needs an explicit positive no-reward weight.');
 
     const activating = nextStatus === 'ACTIVE' && c.status !== 'ACTIVE';

@@ -5,7 +5,7 @@ import { env } from '@/server/env';
 import { requirePermission } from '@/server/auth/admin';
 import { previewImport, type Upload } from '@/server/imports/service';
 
-const MappingSchema = z.object({ brandId: z.string().max(200).optional(), mobile: z.string().max(200).optional(), chances: z.string().max(200).nullable().optional() }).strict();
+const MappingSchema = z.object({ brandId: z.string().max(200).optional(), mobile: z.string().max(200).optional(), chances: z.string().max(200).nullable().optional(), nickname: z.string().max(200).nullable().optional() }).strict();
 
 export const POST = handler(async (req, { params, requestId }) => {
   // Authorise BEFORE reading the body so unauthorised callers cannot make the server parse uploads.

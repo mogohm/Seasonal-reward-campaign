@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { GatewayError, type MeState, type ResultsBundle, type ResultView, type SealedDraw } from '@/lib/types';
 import { mayRequestDraw, mayRequestReveal, resumeState } from './journey';
-import { formatDateTime, msg } from '@/lib/messages';
+import { formatDateTime, msg, pickStable } from '@/lib/messages';
 import { giftArtFor } from '@/themes/registry';
 import { Art, Spinner, Stage, useFlow } from './flow';
+import { sound } from '@/lib/sound';
 
 /** One idempotency key per intent, kept for the tab session so a retry after a lost response reuses it. */
 function keyForIntent(intentId: string): string {
@@ -65,6 +66,7 @@ export function GiftsScreen() {
     if (inFlight.current || !me?.intentId || !mayRequestDraw(journey())) return;
     if (!advance('DRAW_PENDING')) return;
     inFlight.current = true;
+    sound.play('select');
     setChosen(giftNo); setError(null);
     try {
       const out = await gateway.draw(me.intentId, giftNo, keyForIntent(me.intentId));
@@ -102,16 +104,14 @@ export function GiftsScreen() {
   const canDraw = me?.status === 'CAN_DRAW' && chosen === null;
 
   return (
-    <Stage>
+    <Stage scene="select">
       <main className="cs-screen" data-screen="gifts" data-journey={chosen === null ? 'GIFT_SELECTION' : 'DRAW_PENDING'}>
         <h1 className="cs-title gold">เลือกกล่องของขวัญ<br /><span className="cs-rule">1 กล่อง</span></h1>
-        <p className="cs-remaining" role="status" aria-live="polite" data-testid="remaining">สิทธิ์คงเหลือ {me ? me.remaining : '–'} ครั้ง</p>
-        {me && me.status === 'NO_CHANCES' ? <p className="cs-state" role="status">{msg('NO_CHANCES')}</p> : null}
+        <p className="cs-remaining" role="status" aria-live="polite" data-testid="remaining">{campaign.copy.chancesText ?? <>สิทธิ์คงเหลือ {me ? me.remaining : '–'} ครั้ง</>}</p>
+        {me && me.status === 'NO_CHANCES' ? <p className="cs-state" role="status">{campaign.copy.alreadyJoinedText ?? msg('NO_CHANCES')}</p> : null}
         {me && me.status === 'CAMPAIGN_NOT_ACTIVE' ? <p className="cs-state" role="status">{msg('CAMPAIGN_NOT_ACTIVE')}</p> : null}
-        {/* One scene: big tree, warm halo, and an irregular cluster of independently clickable gifts in front of it. */}
-        <div className="cs-scene">
-          <div className="halo" aria-hidden="true" />
-          <Art src={theme.assets.tree} className="tree" />
+        {/* The tree is part of the scene. Each gift is its own button standing on the scene's floor (no floating). */}
+        <div className="cs-floor">
           <div className="cs-gifts" data-count={count} role="group" aria-label="กล่องของขวัญ ทุกกล่องมีโอกาสเท่ากัน">
             {gifts.map((g, i) => (
               <button key={i} type="button" className="cs-gift" disabled={!canDraw && chosen !== i + 1} aria-disabled={!canDraw} data-chosen={chosen === i + 1}
@@ -120,8 +120,8 @@ export function GiftsScreen() {
               </button>
             ))}
           </div>
-          <div className="snow" aria-hidden="true" />
         </div>
+        <div className="cs-spacer" />
         {chosen !== null && !error ? <p className="cs-muted" role="status"><Spinner /> กำลังเปิดกล่อง…</p> : null}
         {error ? (
           <div className="cs-error" role="alert" data-testid="draw-error">
@@ -129,7 +129,7 @@ export function GiftsScreen() {
             {error.code === 'NETWORK' ? <button type="button" className="cs-btn secondary" style={{ marginTop: 10 }} onClick={() => void recover()}>ตรวจสอบผลอีกครั้ง</button> : null}
           </div>
         ) : null}
-        {chosen === null && !error && canDraw ? <p className="cs-sub cs-hint">แตะกล่องของขวัญที่ต้องการ</p> : null}
+        {chosen === null && !error && canDraw ? <p className="cs-sub cs-hint">แตะเพื่อเลือกกล่องที่คุณต้องการ</p> : null}
         {me?.hasHistory ? <button type="button" className="cs-btn secondary" onClick={() => { setResultView('history'); go('result'); }}>ดูประวัติรางวัลเดิม</button> : null}
       </main>
     </Stage>
@@ -171,16 +171,14 @@ const prefersReducedMotion = (): boolean => typeof matchMedia !== 'undefined' &&
 function MysteryCouponFace() {
   return (
     <span className="cs-mystery-face">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 13.500c-1.300-3.900-4.300-6.500-7.300-6.500a4.700 4.700 0 0 0-4.700 4.700c0 1 .3 2 .8 2.800H8a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1v15a2.500 2.500 0 0 0 2.500 2.500h25a2.500 2.500 0 0 0 2.500-2.500v-15h1a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-4.800c.5-.8.8-1.800.8-2.800A4.700 4.700 0 0 0 31.300 7c-3 0-6 2.600-7.300 6.500Zm-7.300-3.500c1.700 0 3.600 2 4.500 4.500h-4.500a2.250 2.250 0 0 1 0-4.500Zm14.600 0a2.250 2.250 0 0 1 0 4.500h-4.500c.9-2.500 2.800-4.500 4.500-4.500ZM22 17.500v21.500h-9.500v-15.500H22v-6Zm4 0v6h9.500V39H26V17.500Z" /></svg>
-      <b>คูปองรางวัล</b>
-      <i>✦ MYSTERY COUPON ✦</i>
+      <b aria-hidden="true">?</b>
     </span>
   );
 }
 
 /* ───────────────────────── 05 Opening animation (mandatory, not skippable) ───────────────────────── */
 export function OpeningScreen() {
-  const { theme, advance, enter } = useFlow();
+  const { theme, advance, enter, campaign } = useFlow();
   const draw = useSealedDraw();
   useEffect(() => { enter('GIFT_OPENING'); }, [enter]);
 
@@ -190,20 +188,24 @@ export function OpeningScreen() {
   const reference = draw?.reference ?? null;
   useEffect(() => {
     if (!reference) return;
+    sound.play('open');
     const t = setTimeout(() => { advance('COUPON_READY', { replace: true }); }, prefersReducedMotion() ? 900 : theme.animationMs);
     return () => clearTimeout(t);
   }, [reference, advance, theme.animationMs]);
 
   const art = giftArtFor(theme, draw?.giftNo ?? 1);
   return (
-    <Stage>
+    <Stage scene="opening">
       <main className="cs-screen cs-opening" data-screen="opening" data-journey="GIFT_OPENING">
+        <h1 className="cs-title" role="status" aria-live="polite">กำลังเปิด<br />กล่องของขวัญ</h1>
+        <p className="cs-sub">{campaign.copy.openingSub ?? 'เพื่อรับคูปองพิเศษ...'}</p>
+        <div className="cs-spacer" />
         {draw ? (
           <div className="cs-box" aria-hidden="true" data-testid="opening-box">
-            {/* Layers, back to front: light, rays, box body, light from inside, rising coupon, front wall of the box
-                (so the coupon comes out from inside it), lid, closed box (shown first, then swapped out), particles. */}
+            {/* Layers, back to front: light burst rising from the mouth of the box, box body, light from inside, rising
+                coupon, front wall of the box (so the coupon comes out from inside it), lid, closed box (shown first,
+                then swapped out), particles. */}
             <div className="glow" />
-            <div className="rays" />
             <Art src={art.body} className="body" />
             <div className="inner" />
             <div className="cs-mystery rise"><MysteryCouponFace /></div>
@@ -214,14 +216,11 @@ export function OpeningScreen() {
             <Art src={theme.assets.sparkle} className="spark s2" />
             <Art src={theme.assets.sparkle} className="spark s3" />
             <Art src={theme.assets.sparkle} className="spark s4" />
-            <Art src={theme.assets.sparkle} className="spark s5" />
-            <Art src={theme.assets.sparkle} className="spark s6" />
             {Array.from({ length: 10 }, (_, i) => <span key={i} className="mote" style={{ '--i': i } as CSSProperties} />)}
           </div>
         ) : <div className="cs-box" aria-hidden="true" />}
-        <h1 className="cs-title" role="status" aria-live="polite">กำลังเปิดกล่องของขวัญ</h1>
-        <p className="cs-sub">เพื่อรับคูปองรางวัล...</p>
         <div className="cs-progress" aria-hidden="true" />
+        <div className="cs-spacer" />
       </main>
     </Stage>
   );
@@ -245,6 +244,7 @@ export function CouponScreen() {
     if (busy.current || !draw || !mayRequestReveal(journey())) return;
     if (!advance('COUPON_REVEALING')) return;
     busy.current = true;
+    sound.play('reveal');
     setPhase('revealing'); setError(null);
     const played = new Promise<void>((r) => setTimeout(r, prefersReducedMotion() ? 300 : theme.revealMs ?? 1000));
     try {
@@ -262,11 +262,11 @@ export function CouponScreen() {
     } finally { busy.current = false; }
   }
 
-  const art = giftArtFor(theme, draw?.giftNo ?? 1);
   return (
-    <Stage>
+    <Stage scene="opening">
       <main className="cs-screen cs-coupon" data-screen="coupon" data-journey={phase === 'ready' ? 'COUPON_READY' : 'COUPON_REVEALING'}>
-        <h1 className="cs-title cs-congrats"><span className="gold">คูปองรางวัล</span><span className="gold">พร้อมแล้ว!</span></h1>
+        <h1 className="cs-title">คูปองปริศนา</h1>
+        <p className="cs-sub" role="status" aria-live="polite">{phase === 'ready' ? 'แตะคูปองเพื่อเปิดดูรางวัลของคุณ' : 'กำลังเปิดคูปอง…'}</p>
         <div className="cs-reveal" data-phase={phase}>
           <div className="rays" aria-hidden="true" />
           {draw ? (
@@ -280,16 +280,11 @@ export function CouponScreen() {
           ) : <p className="cs-sub" role="status"><Spinner /> กำลังเตรียมคูปอง…</p>}
           <div className="flash" aria-hidden="true" />
           <div className="cs-confetti" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <span key={i} style={{ '--i': i } as CSSProperties} />)}</div>
-          <div className="cs-openbox" aria-hidden="true">
-            <div className="inner" />
-            <Art src={art.body} className="body" />
-          </div>
-          <Art src={theme.assets.sparkle} className="spark" />
-          <Art src={theme.assets.sparkle} className="spark s2" />
-          <Art src={theme.assets.sparkle} className="spark s3" />
         </div>
         {error ? <p className="cs-error" role="alert" data-testid="reveal-error">{error}</p> : null}
-        <p className="cs-tap" role="status" aria-live="polite">{phase === 'ready' ? 'แตะคูปองเพื่อเปิดดูรางวัล' : 'กำลังเปิดคูปอง…'}</p>
+        {/* Same idempotent reveal as tapping the coupon itself: a second way to do the one thing this screen allows. */}
+        <button type="button" className="cs-btn cs-tap" data-testid="reveal-button" disabled={!draw || phase !== 'ready'} onClick={() => void reveal()}>{phase === 'ready' ? 'เปิดดูรางวัล' : <><Spinner />กำลังเปิดคูปอง…</>}</button>
+        <div className="cs-spacer" />
       </main>
     </Stage>
   );
@@ -360,6 +355,16 @@ export function ResultScreen() {
     finally { setBusy(false); }
   }
 
+  const copyOf = campaign.copy;
+  // Brief wording: one of several lines, chosen by the reference so the same result always reads the same.
+  const winHeadline = result ? pickStable(copyOf.winHeadlines, result.reference) : null;
+  const noRewardLine = result ? pickStable(copyOf.noRewardMessages, result.reference) : null;
+  const rewardLine = result?.reward && copyOf.rewardLine ? copyOf.rewardLine.replace('{value}', result.reward.displayValue) : null;
+  const viaCs = campaign.claimViaCs;
+  const byNickname = campaign.verifyBy === 'NICKNAME';
+  const contactLabel = copyOf.contactLabel ?? 'ติดต่อแอดมินรับคูปอง';
+  // A confirmed contact link opens for real; a mock campaign's placeholder link and the demo never do.
+  const contactHref = simulationLabel ? null : campaign.contactUrl ?? (!campaign.mock ? bundle?.csUrl ?? null : null);
   const rewardLabel = (r: ResultView) => (r.reward ? `${r.reward.name} ${r.reward.displayValue}` : msg('NO_REWARD'));
 
   return (
@@ -387,46 +392,54 @@ export function ResultScreen() {
         {bundle && !history && !result ? (
           <>
             <h1 className="cs-title">ยังไม่มีผลรางวัล</h1>
-            {canContinue ? <button type="button" className="cs-btn" onClick={() => go('gifts')}>ไปเลือกกล่องของขวัญ</button> : <p className="cs-state" role="status">{msg(campaign.state === 'ACTIVE' ? 'NO_CHANCES' : campaign.state)}</p>}
+            {canContinue ? <button type="button" className="cs-btn" onClick={() => go('gifts')}>ไปเลือกกล่องของขวัญ</button> : <p className="cs-state" role="status">{campaign.state === 'ACTIVE' ? (copyOf.alreadyJoinedText ?? msg('NO_CHANCES')) : campaign.state === 'ENDED' && copyOf.endedText ? copyOf.endedText : msg(campaign.state)}</p>}
             <button type="button" className="cs-btn secondary" onClick={() => go('landing')}>กลับหน้าหลัก</button>
           </>
         ) : null}
         {bundle && !history && result ? (
           <>
+            {/* Coming back after the only chance was used: say so, and still show the result that was committed then. */}
+            {result.acknowledged && bundle.remaining === 0 && copyOf.alreadyJoinedText ? <p className="cs-state" role="status" data-testid="already-joined">{copyOf.alreadyJoinedText}</p> : null}
             {result.outcome === 'COUPON' && result.reward ? (
               <>
-                <h1 className="cs-title cs-congrats">ยินดีด้วย!<span className="gold">คุณได้รับคูปอง</span></h1>
+                {winHeadline
+                  ? <h1 className="cs-title cs-congrats" data-testid="win-headline">{winHeadline}</h1>
+                  : <h1 className="cs-title cs-congrats">ยินดีด้วย!<span className="gold">คุณได้รับคูปอง</span></h1>}
                 <div className="cs-voucher-wrap">
-                  <section className="cs-voucher" aria-label="คูปองที่ได้รับ" data-testid="voucher">
+                  <section className="cs-voucher" aria-label="รางวัลที่ได้รับ" data-testid="voucher">
                     <b>{result.reward.name}</b>
                     <strong>{result.reward.displayValue}</strong>
                     <span>{result.reward.conditions}</span>
                   </section>
                 </div>
+                {rewardLine ? <p className="cs-reward-line" data-testid="reward-line">{rewardLine}</p> : null}
+                {copyOf.creditNote ? <p className="cs-credit-note" data-testid="credit-note">{copyOf.creditNote}</p> : null}
               </>
             ) : (
               <>
                 <h1 className="cs-title">ขอบคุณที่ร่วมสนุก</h1>
-                <section className="cs-card cs-noreward" data-testid="no-reward">{msg('NO_REWARD')}</section>
+                <section className="cs-card cs-noreward" data-testid="no-reward">{noRewardLine ?? msg('NO_REWARD')}</section>
               </>
             )}
             <section className="cs-card cs-data" aria-label="ข้อมูลสำหรับรับสิทธิ์">
               <h2>ข้อมูลสำหรับรับสิทธิ์</h2>
               <dl>
-                <div className="cs-data-row"><dt>Brand ID</dt><dd data-testid="result-brand-id">{bundle.owner.brandId}</dd><button type="button" className="cs-copy" onClick={() => void copy(' Brand ID', bundle.owner.brandId)} aria-label="คัดลอก Brand ID"><IconCopy /></button></div>
+                {bundle.owner.nickname ? <div className="cs-data-row"><dt>{byNickname ? (copyOf.identifierLabel ?? 'Nickname') : 'Nickname'}</dt><dd data-testid="result-nickname">{bundle.owner.nickname}</dd><span /></div> : null}
+                {/* A member who signs in with a nickname does not know the internal ID, so it is not shown to them. */}
+                {byNickname && bundle.owner.nickname ? null : <div className="cs-data-row"><dt>Brand ID</dt><dd data-testid="result-brand-id">{bundle.owner.brandId}</dd><button type="button" className="cs-copy" onClick={() => void copy(' Brand ID', bundle.owner.brandId)} aria-label="คัดลอก Brand ID"><IconCopy /></button></div>}
                 <div className="cs-data-row"><dt>เบอร์โทร</dt><dd data-testid="result-mobile">{bundle.owner.mobile}</dd><button type="button" className="cs-copy" onClick={() => void copy('เบอร์โทร', bundle.owner.mobile)} aria-label="คัดลอกเบอร์โทร"><IconCopy /></button></div>
                 <div className="cs-data-row"><dt>Reference</dt><dd data-testid="result-reference">{result.reference}</dd><button type="button" className="cs-copy" onClick={() => void copy(' Reference', result.reference)} aria-label="คัดลอก Reference ID"><IconCopy /></button></div>
               </dl>
               <p className="cs-data-date">ครั้งที่ {result.chanceNo} • วันที่ได้รับ {formatDateTime(result.createdAt, campaign.timezone)}</p>
             </section>
             <p className="cs-toast" role="status" aria-live="polite" data-testid="result-toast">{toast}</p>
-            {result.outcome === 'COUPON' ? (
+            {result.outcome === 'COUPON' && viaCs ? (
               <>
                 <div className="cs-notice"><IconCapture /><p>{campaign.copy.claimInstruction ?? 'กรุณาแคปภาพหน้าจอนี้ และส่งให้แอดมินช่องทางทางการเท่านั้น'}<br /><span>{campaign.copy.resultNotice ?? 'เจ้าหน้าที่จะตรวจสอบ Reference ID จากระบบก่อนมอบสิทธิ์'}</span></p></div>
-                {bundle.csUrl && !campaign.mock && !simulationLabel ? (
-                  <a className="cs-btn" href={bundle.csUrl} target="_blank" rel="noopener noreferrer" data-testid="cs-link">ติดต่อแอดมินรับคูปอง</a>
+                {contactHref ? (
+                  <a className="cs-btn" href={contactHref} target="_blank" rel="noopener noreferrer" data-testid="cs-link">{contactLabel}</a>
                 ) : (
-                  <button type="button" className="cs-btn" data-testid="cs-link" onClick={() => setToast(simulationLabel ? 'DEMO: ไม่มีการติดต่อ CS จริง' : bundle.csUrl ? 'ข้อมูลตัวอย่าง: ยังไม่ได้ตั้งค่า CS URL จริง' : 'ยังไม่ได้ตั้งค่าช่องทางติดต่อ')}>ติดต่อแอดมินรับคูปอง</button>
+                  <button type="button" className="cs-btn" data-testid="cs-link" onClick={() => setToast(simulationLabel ? 'DEMO: ไม่มีการติดต่อ CS จริง' : bundle.csUrl ? 'ข้อมูลตัวอย่าง: ยังไม่ได้ตั้งค่า CS URL จริง' : 'ยังไม่ได้ตั้งค่าช่องทางติดต่อ')}>{contactLabel}</button>
                 )}
               </>
             ) : null}

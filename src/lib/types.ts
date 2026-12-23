@@ -3,6 +3,8 @@
 export type PublicState = 'COMING_SOON' | 'ACTIVE' | 'ENDED' | 'MAINTENANCE';
 
 export interface CampaignCopy {
+  /** Small line above the campaign title on the landing screen. */
+  eyebrow?: string | null;
   tagline?: string | null;
   subhead?: string | null;
   couponOverview?: string | null;
@@ -11,6 +13,29 @@ export interface CampaignCopy {
   resultNotice?: string | null;
   disclosure?: string | null;
   privacyHint?: string | null;
+  /** Campaign-specific wording from the marketing brief. All optional. */
+  headline?: string | null;
+  periodText?: string | null;
+  eligibilityNotes?: string[] | null;
+  ctaLabel?: string | null;
+  endedText?: string | null;
+  termsAcceptLabel?: string | null;
+  termsContinueLabel?: string | null;
+  identifierLabel?: string | null;
+  identifierPlaceholder?: string | null;
+  verifyErrorText?: string | null;
+  alreadyJoinedText?: string | null;
+  winHeadlines?: string[] | null;
+  noRewardMessages?: string[] | null;
+  rewardLine?: string | null;
+  creditNote?: string | null;
+  openingSub?: string | null;
+  /** Replaces "chances left: N" on the gift selection screen (e.g. "one chance per ID"). */
+  chancesText?: string | null;
+  /** Label of the contact-admin button on a winning result. */
+  contactLabel?: string | null;
+  /** Label of the contact-admin button shown with the "member not found" message. */
+  contactHelpLabel?: string | null;
 }
 
 export interface PublicCampaign {
@@ -26,6 +51,12 @@ export interface PublicCampaign {
   brandLogo: string | null;
   giftCount: number;
   rewardsOverview: { name: string; displayValue: string }[];
+  /** Which identifier the verify form asks for next to the phone number. */
+  verifyBy: 'BRAND_ID' | 'NICKNAME';
+  /** false when rewards are credited automatically (no screenshot / contact-CS step). */
+  claimViaCs: boolean;
+  /** Official contact link (LINE etc.). Null while the campaign only has a placeholder link. */
+  contactUrl: string | null;
   /** true when values are development mock data — UI shows an explicit label. */
   mock: boolean;
 }
@@ -60,7 +91,7 @@ export interface SealedDraw { reference: string; giftNo: number | null; chanceNo
 export interface DrawResponse { draw: SealedDraw; remaining: number; replayed: boolean }
 
 export interface ResultsBundle {
-  owner: { brandId: string; mobile: string };
+  owner: { brandId: string; mobile: string; nickname?: string | null };
   results: ResultView[];
   /** Committed draws still waiting for the coupon tap. */
   sealed: SealedDraw[];

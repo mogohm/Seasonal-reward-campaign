@@ -97,14 +97,28 @@ async function drawInTx(tx: Tx, input: DrawInput, hooks: DrawHooks): Promise<Dra
   if (elig.used_chances >= elig.total_chances) throw fail(409, 'NO_CHANCES');
   if (intent.chance_no !== elig.used_chances + 1) throw fail(409, 'INTENT_STALE');
 
-  // 5. Eligible pool, locked. Visibility does not affect eligibility.
-  const rr = await tx.query<{ id: string; name: string; display_value: string; conditions: string; image_path: string | null; tier: string | null; weight: number; stock_remaining: number; version: number }>(
-    `SELECT id, name, display_value, conditions, image_path, tier, weight, stock_remaining, version FROM rewards
-     WHERE campaign_id = $1 AND active AND NOT locked AND weight > 0 AND stock_remaining > 0 ORDER BY id FOR UPDATE`, [c.id]);
+  // 5. Pool, locked. Every configured reward is read (also the ones that cannot be drawn right now) because under
+  //    TO_NO_REWARD their weight moves to "no reward". Release window and daily cap are judged on the database clock.
+  const cfg = parseConfig(c.config);
+  const all = await tx.query<{ id: string; name: string; display_value: string; conditions: string; image_path: string | null; tier: string | null; weight: number; stock_remaining: number; version: number; in_window: boolean; daily_cap: number | null }>(
+    `SELECT id, name, display_value, conditions, image_path, tier, weight, stock_remaining, version, daily_cap,
+            ((available_from IS NULL OR available_from <= now()) AND (available_until IS NULL OR now() < available_until)) AS in_window
+     FROM rewards WHERE campaign_id = $1 AND active AND NOT locked AND weight > 0 ORDER BY id FOR UPDATE`, [c.id]);
   if (c.reward_mode !== 'GUARANTEED' && c.reward_mode !== 'ALLOW_NO_REWARD') throw fail(409, 'CAMPAIGN_NOT_ACTIVE');
+  const issuedToday = new Map<string, number>();
+  if (all.rows.some((r) => r.daily_cap !== null)) {
+    // "Today" is the campaign's calendar day. The campaign lock above makes this count stable for the whole draw.
+    const t = await tx.query<{ reward_id: string; n: number }>(
+      `SELECT reward_id, count(*)::int AS n FROM draws
+       WHERE campaign_id = $1 AND reward_id IS NOT NULL AND created_at >= (date_trunc('day', now() AT TIME ZONE $2) AT TIME ZONE $2) GROUP BY reward_id`, [c.id, cfg.timezone ?? 'Asia/Bangkok']);
+    for (const x of t.rows) issuedToday.set(x.reward_id, x.n);
+  }
+  const state = all.rows.map((r) => ({ ...r, available: r.in_window && (r.daily_cap === null || (issuedToday.get(r.id) ?? 0) < r.daily_cap) }));
   const noRewardWeight = c.reward_mode === 'ALLOW_NO_REWARD' ? c.no_reward_weight : null;
-  const entries = buildPool(rr.rows.map((r) => ({ id: r.id, weight: r.weight, stockRemaining: r.stock_remaining, locked: false, active: true })), noRewardWeight);
+  const redistribution = c.redistribution === 'TO_NO_REWARD' ? 'TO_NO_REWARD' : 'RENORMALIZE';
+  const entries = buildPool(state.map((r) => ({ id: r.id, weight: r.weight, stockRemaining: r.stock_remaining, locked: false, active: true, available: r.available })), noRewardWeight, redistribution);
   if (entries.length === 0) throw fail(503, 'POOL_UNAVAILABLE'); // rollback → no chance consumed (T09)
+  const rr = { rows: state.filter((r) => r.stock_remaining > 0 && r.available) };
 
   // 6. Cryptographic weighted draw. Never Math.random; nothing from the client influences the outcome.
   const total = totalWeight(entries);
@@ -122,7 +136,6 @@ async function drawInTx(tx: Tx, input: DrawInput, hooks: DrawHooks): Promise<Dra
      WHERE campaign_id = $1 AND customer_id = $2 AND used_chances < total_chances AND used_chances = $3`, [c.id, input.customerId, intent.chance_no - 1]);
   if (u.rowCount !== 1) throw new Error('chance increment invariant violated');
 
-  const cfg = parseConfig(c.config);
   const drawId = newId();
   const reference = newReference(cfg.referencePrefix ?? 'RW');
   const rewardSnapshot = reward
@@ -130,7 +143,9 @@ async function drawInTx(tx: Tx, input: DrawInput, hooks: DrawHooks): Promise<Dra
     : { termsVersion: c.current_terms_version };
   const poolSnapshot = {
     configVersion: c.config_version, rewardMode: c.reward_mode, redistribution: c.redistribution, noRewardWeight, totalWeight: total,
+    noRewardWeightEffective: entries.find((e) => e.rewardId === null)?.weight ?? null,
     entries: rr.rows.map((r) => ({ rewardId: r.id, rewardVersion: r.version, weight: r.weight, stockBefore: r.stock_remaining })),
+    heldBack: state.filter((r) => !(r.stock_remaining > 0 && r.available)).map((r) => ({ rewardId: r.id, weight: r.weight, reason: r.stock_remaining <= 0 ? 'OUT_OF_STOCK' : r.in_window ? 'DAILY_CAP' : 'OUTSIDE_WINDOW' })),
   };
   await tx.query(
     `INSERT INTO draws(id, reference_id, campaign_id, customer_id, chance_no, intent_id, idempotency_key, reward_id, outcome, claim_status, config_version, reward_snapshot, pool_snapshot, gift_no)
@@ -141,6 +156,9 @@ async function drawInTx(tx: Tx, input: DrawInput, hooks: DrawHooks): Promise<Dra
     campaignId: c.id, adminId: null, action: 'DRAW_COMMITTED', entityType: 'draw', entityId: reference,
     changes: { chanceNo: intent.chance_no, outcome: reward ? 'COUPON' : 'NO_REWARD', rewardId: reward?.id ?? null, configVersion: c.config_version },
   });
+
+  // Queued in the same transaction as the draw: a committed draw is always queued, a rolled-back one never is.
+  if (cfg.sheetSync === true) await tx.query(`INSERT INTO sheet_outbox(draw_id, campaign_id) VALUES ($1,$2)`, [drawId, c.id]);
 
   await hooks.beforeCommit?.();
 

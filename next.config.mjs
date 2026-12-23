@@ -34,6 +34,7 @@ const nextConfig = {
   // Each target type-checks against its own generated route types.
   typescript: { tsconfigPath: target === 'demo' ? 'tsconfig.demo.json' : 'tsconfig.json' },
   poweredByHeader: false,
+  devIndicators: false, // no framework badge on screen while developing (it showed up in recorded videos)
   reactStrictMode: true,
   serverExternalPackages: ['pg', 'exceljs'],
   env: { NEXT_PUBLIC_APP_TARGET: target },

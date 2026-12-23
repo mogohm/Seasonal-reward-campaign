@@ -5,7 +5,7 @@ import { GatewayError, type TermsDoc } from '@/lib/types';
 import { formatPeriod, msg } from '@/lib/messages';
 import { useHydrated } from '@/lib/use-hydrated';
 import { normalizeMobile } from '@/lib/phone';
-import { Art, Spinner, Stage, useFlow } from './flow';
+import { Spinner, Stage, useFlow } from './flow';
 import { resumeState } from './journey';
 
 const IconCalendar = () => (
@@ -27,9 +27,8 @@ const IconLock = () => (
 
 /* ───────────────────────── 01 Landing ───────────────────────── */
 export function LandingScreen() {
-  const { campaign, theme, go } = useFlow();
-  const g = theme.assets.gifts;
-  const period = formatPeriod(campaign.startAt, campaign.endAtExclusive, campaign.timezone);
+  const { campaign, go } = useFlow();
+  const period = campaign.copy.periodText ?? formatPeriod(campaign.startAt, campaign.endAtExclusive, campaign.timezone);
   const active = campaign.state === 'ACTIVE';
   const words = campaign.title.trim().split(/\s+/);
   // Compact reward summary built from the live campaign data (never a hardcoded value or total).
@@ -39,26 +38,29 @@ export function LandingScreen() {
   // Thai has no spaces inside a phrase, so a two-phrase tagline breaks at its single space (as in the reference).
   const tagline = (campaign.copy.tagline ?? '').trim().split(/\s+/);
   return (
-    <Stage>
+    <Stage scene="landing">
       <main className="cs-screen" data-screen="landing">
-        <h1 className="cs-headline">{words.length === 2 ? <>{words[0]}<br />{words[1]}</> : campaign.title}</h1>
-        {campaign.copy.tagline ? <p className="cs-ribbon">{tagline.length === 2 ? <>{tagline[0]}<br />{tagline[1]}</> : campaign.copy.tagline}</p> : null}
-        {campaign.copy.subhead ? <p className="cs-sub">{campaign.copy.subhead}</p> : null}
-        {/* Layered scene, back to front: framing trees, warm backlight, gift cluster, snow contact. */}
-        <div className="cs-hero" aria-hidden="true">
-          <Art src={theme.assets.tree} className="tree left" />
-          <Art src={theme.assets.tree} className="tree right" />
-          <div className="cs-hero-light" />
-          <Art src={g[0]!.closed} className="gift a" />
-          <Art src={(g[2] ?? g[0]!).closed} className="gift c" />
-          <Art src={(g[1] ?? g[0]!).closed} className="gift b" />
-          <Art src={g[0]!.closed} className="gift d" />
-          <div className="snow" />
+        {/* The scene behind this screen already holds the tree and the gifts; everything readable is live HTML. */}
+        <div className="cs-hero-copy">
+          {campaign.copy.eyebrow ? <p className="cs-eyebrow">{campaign.copy.eyebrow}</p> : null}
+          <h1 className="cs-headline" data-words={words.length}>{words.length === 2 ? <>{words[0]}<br />{words[1]}</> : words.length === 3 ? <>{words[0]}<br />{words[1]} {words[2]}</> : campaign.title}</h1>
+          <span className="cs-divider" aria-hidden="true" />
+          {campaign.copy.tagline ? <p className="cs-ribbon">{tagline.length === 2 ? <>{tagline[0]}<br /><b>{tagline[1]}</b></> : campaign.copy.tagline}</p> : null}
+          {campaign.copy.headline ? <p className="cs-ribbon cs-lead" data-testid="landing-headline">{campaign.copy.headline}</p> : null}
+          {campaign.copy.subhead ? <p className="cs-sub">{campaign.copy.subhead}</p> : null}
         </div>
-        {!active ? <p className="cs-state" role="status" data-testid="campaign-state">{msg(campaign.state)}</p> : null}
-        <section className="cs-card cs-info" aria-label="รายละเอียดกิจกรรม">
+        <div className="cs-spacer" />
+        {!active ? <p className="cs-state" role="status" data-testid="campaign-state">{campaign.state === 'ENDED' && campaign.copy.endedText ? campaign.copy.endedText : msg(campaign.state)}</p> : null}
+        <section className="cs-info" aria-label="รายละเอียดกิจกรรม">
+          <button type="button" className="cs-btn" disabled={!active} onClick={() => go('terms')}>{campaign.copy.ctaLabel ?? 'ร่วมกิจกรรม'}</button>
+          {campaign.state === 'ENDED'
+            ? <button type="button" className="cs-btn outline" onClick={() => go('terms')}>ตรวจสอบผลรางวัลเดิม</button>
+            : null}
           {period ? (
-            <div className="cs-info-row"><IconCalendar /><div><b>ระยะเวลากิจกรรม</b><span>{period}{campaign.copy.dateNote ? ` (${campaign.copy.dateNote})` : ''}</span></div></div>
+            <div className="cs-info-row"><IconCalendar /><div><b>ระยะเวลากิจกรรม</b><span>{campaign.copy.periodText ?? period}{campaign.copy.dateNote ? ` (${campaign.copy.dateNote})` : ''}</span></div></div>
+          ) : null}
+          {campaign.copy.eligibilityNotes?.length ? (
+            <ul className="cs-notes" data-testid="eligibility-notes">{campaign.copy.eligibilityNotes.map((n, i) => <li key={i}>{n}</li>)}</ul>
           ) : null}
           {campaign.copy.couponOverview || summary ? (
             <div className="cs-info-row"><IconGift /><div>
@@ -66,10 +68,6 @@ export function LandingScreen() {
               {summary ? <span data-testid="reward-summary">{summary}</span> : null}
             </div></div>
           ) : null}
-          <button type="button" className="cs-btn" disabled={!active} onClick={() => go('terms')}>ร่วมกิจกรรม</button>
-          {campaign.state === 'ENDED'
-            ? <button type="button" className="cs-btn outline" onClick={() => go('terms')}>ตรวจสอบผลรางวัลเดิม</button>
-            : null}
           <button type="button" className="cs-link dark" onClick={() => go('terms')} disabled={!termsOpen}>รายละเอียดและเงื่อนไข</button>
         </section>
         {campaign.copy.disclosure ? <p className="cs-disclosure">{campaign.copy.disclosure}</p> : null}
@@ -115,19 +113,23 @@ export function TermsScreen() {
               {/* Only the legal text scrolls; the consent checkbox and the continue button stay in view. */}
               <div className="cs-terms-body" tabIndex={0} role="region" aria-label="ข้อความเงื่อนไขและประกาศความเป็นส่วนตัว" data-testid="terms-body">
                 <h2>กรุณาอ่านและยอมรับเงื่อนไขก่อนเข้าร่วมกิจกรรม</h2>
-                {doc.termsText.split(/\n+/).map((line, i) => <p key={`t${i}`}>{line}</p>)}
+                {doc.termsText.split(/\n+/).map((line, i) => {
+                  // A line that starts with a two-digit number ("01 …") is shown as a numbered condition.
+                  const m = /^(\d{2})\s+(.+)$/.exec(line.trim());
+                  return m ? <p key={`t${i}`} className="cs-term"><b>{m[1]}</b><span>{m[2]}</span></p> : <p key={`t${i}`}>{line}</p>;
+                })}
                 <h3>ประกาศความเป็นส่วนตัว</h3>
                 {doc.privacyText.split(/\n+/).map((line, i) => <p key={`p${i}`}>{line}</p>)}
                 <p className="cs-terms-version">ฉบับที่ {doc.version}{campaign.mock ? ' • ข้อความตัวอย่าง ยังไม่ใช่เงื่อนไขจริง' : ''}</p>
               </div>
               <label className="cs-check">
                 <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
-                <span>ฉันได้อ่านและยอมรับเงื่อนไขการเข้าร่วมกิจกรรม</span>
+                <span>{campaign.copy.termsAcceptLabel ?? 'ฉันได้อ่านและยอมรับเงื่อนไขการเข้าร่วมกิจกรรม'}</span>
               </label>
             </>
           ) : error ? null : <p role="status">กำลังโหลดเงื่อนไข…</p>}
           {error ? <p className="cs-error" role="alert">{error}</p> : null}
-          <button type="submit" className="cs-btn" disabled={!doc || !accepted || busy}>{busy ? <Spinner /> : null}ดำเนินการต่อ</button>
+          <button type="submit" className="cs-btn" disabled={!doc || !accepted || busy}>{busy ? <Spinner /> : null}{campaign.copy.termsContinueLabel ?? 'ดำเนินการต่อ'}</button>
         </form>
         <button type="button" className="cs-link" onClick={() => go('landing')}>กลับหน้าหลัก</button>
       </main>
@@ -137,11 +139,15 @@ export function TermsScreen() {
 
 /* ───────────────────────── 03 Verify ───────────────────────── */
 export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile: string } }) {
-  const { gateway, go, campaign, theme, setResultView, resume } = useFlow();
+  const { gateway, go, campaign, setResultView, resume } = useFlow();
   const hydrated = useHydrated();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** true while the shown error is the generic "could not verify" answer: that one comes with the help buttons. */
+  const [notFound, setNotFound] = useState(false);
   const [hint, setHint] = useState<{ brandId?: string; mobile?: string }>({});
+  const byNickname = campaign.verifyBy === 'NICKNAME';
+  const idLabel = campaign.copy.identifierLabel ?? (byNickname ? 'Nickname' : 'Brand ID');
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -152,9 +158,9 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
     const mobile = String(fd.get('mobile') ?? '');
     // Format checks only. Whether the pair matches is decided by the server and reported generically.
     const h: typeof hint = {};
-    if (!brandId.trim()) h.brandId = 'กรุณากรอก Brand ID';
+    if (!brandId.trim()) h.brandId = `กรุณากรอก ${idLabel}`;
     if (!normalizeMobile(mobile)) h.mobile = 'กรุณากรอกเบอร์มือถือ 10 หลัก เช่น 08X-XXX-XXXX หรือ +668XXXXXXXX';
-    setHint(h); setError(null);
+    setHint(h); setError(null); setNotFound(false);
     if (h.brandId || h.mobile) return;
     setBusy(true);
     try {
@@ -169,11 +175,11 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
       setResultView('latest');
       const target = resumeState(me);
       if (target !== 'ERROR') resume(target, { replace: true });
-      else setError(msg(me.status === 'NO_CHANCES' ? 'NO_CHANCES' : 'CAMPAIGN_NOT_ACTIVE'));
+      else setError(me.status === 'NO_CHANCES' ? (campaign.copy.alreadyJoinedText ?? msg('NO_CHANCES')) : msg('CAMPAIGN_NOT_ACTIVE'));
     } catch (err) {
       const ge = err as GatewayError;
       if (ge.code === 'TERMS_REQUIRED') { setError(msg('TERMS_REQUIRED')); setTimeout(() => go('terms', { replace: true }), 1200); }
-      else setError(msg(ge.code, ge.message));
+      else { setNotFound(ge.code === 'INVALID_VERIFICATION'); setError(ge.code === 'INVALID_VERIFICATION' && campaign.copy.verifyErrorText ? campaign.copy.verifyErrorText : msg(ge.code, ge.message)); }
     } finally { setBusy(false); }
   }
 
@@ -184,8 +190,8 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
         <p className="cs-sub">กรอกข้อมูลให้ถูกต้องตามที่ลงทะเบียนไว้<br />เพื่อรับสิทธิ์เปิดกล่องของขวัญ</p>
         <form className="cs-verify-form" onSubmit={submit} method="post" noValidate aria-busy={busy}>
           <div className="cs-card cs-field">
-            <IconUser /><label htmlFor="cs-brand">Brand ID / Customer ID</label>
-            <input id="cs-brand" name="brandId" type="text" defaultValue={initial?.brandId ?? ''} placeholder="กรอกรหัสลูกค้า" maxLength={64}
+            <IconUser /><label htmlFor="cs-brand">{campaign.copy.identifierLabel ?? (byNickname ? 'Nickname' : 'Brand ID / Customer ID')}</label>
+            <input id="cs-brand" name="brandId" type="text" defaultValue={initial?.brandId ?? ''} placeholder={campaign.copy.identifierPlaceholder ?? (byNickname ? 'พิมพ์ให้ตรงตัวพิมพ์เล็ก–ใหญ่' : 'กรอกรหัสลูกค้า')} maxLength={64}
               autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-invalid={Boolean(hint.brandId)} aria-describedby={hint.brandId ? 'cs-brand-hint' : undefined} />
             {hint.brandId ? <small id="cs-brand-hint">{hint.brandId}</small> : null}
           </div>
@@ -195,17 +201,18 @@ export function VerifyScreen({ initial }: { initial?: { brandId: string; mobile:
               autoComplete="off" aria-invalid={Boolean(hint.mobile)} aria-describedby={hint.mobile ? 'cs-mobile-hint' : undefined} />
             {hint.mobile ? <small id="cs-mobile-hint">{hint.mobile}</small> : null}
           </div>
-          {error ? <p className="cs-error" role="alert" data-testid="verify-error">{error}</p> : null}
+          {error ? <p className="cs-error" role="alert" data-testid="verify-error">{error.split(/\n+/).map((l, i) => <span key={i} style={{ display: 'block' }}>{l}</span>)}</p> : null}
           <button type="submit" className="cs-btn" disabled={busy || !hydrated}>{busy ? <><Spinner />กำลังตรวจสอบ…</> : 'ตรวจสอบสิทธิ์'}</button>
+          {/* One answer for every failed check (wrong pair, wrong case, not a member yet), with a way to get help. */}
+          {error && notFound ? (
+            <div className="cs-help" data-testid="verify-help">
+              {campaign.contactUrl ? <a className="cs-btn secondary" href={campaign.contactUrl} target="_blank" rel="noopener noreferrer" data-testid="verify-contact">{campaign.copy.contactHelpLabel ?? 'ติดต่อแอดมิน'}</a> : null}
+              <button type="button" className="cs-btn secondary" data-testid="verify-terms" onClick={() => go('terms')}>อ่านเงื่อนไขอีกครั้ง</button>
+            </div>
+          ) : null}
         </form>
         <p className="cs-muted cs-privacy"><IconLock />{campaign.copy.privacyHint ?? 'ข้อมูลของคุณใช้เพื่อยืนยันสิทธิ์ในการร่วมกิจกรรมเท่านั้น'}</p>
         <button type="button" className="cs-link" onClick={() => go('terms')}>กลับ</button>
-        {/* Winter foreground that grounds the lower part of the screen (decorative). */}
-        <div className="cs-foreground" aria-hidden="true">
-          <Art src={theme.assets.tree} className="tree" />
-          <Art src={(theme.assets.gifts[1] ?? theme.assets.gifts[0]!).closed} className="gift back" />
-          <Art src={theme.assets.gifts[0]!.closed} className="gift front" />
-        </div>
       </main>
     </Stage>
   );

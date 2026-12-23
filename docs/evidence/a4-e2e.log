@@ -1,0 +1,198 @@
+[e2e] production target :3100, demo target :3200, postgres :63820
+
+Running 190 tests using 4 workers
+
+  ok   2 [desktop-chromium] › tests\e2e\security.spec.ts:15:1 › security headers and no-store on sensitive surfaces (419ms)
+  ok   5 [desktop-chromium] › tests\e2e\security.spec.ts:29:1 › public payloads never expose weights, stock or other draw internals (189ms)
+  ok   6 [desktop-chromium] › tests\e2e\security.spec.ts:40:1 › CSRF: mutations need the custom header and a same-origin Origin (T41) (32ms)
+  ok   7 [desktop-chromium] › tests\e2e\security.spec.ts:48:1 › injection payloads are treated as data: generic refusal, never a server error (T41) (138ms)
+  ok   8 [desktop-chromium] › tests\e2e\security.spec.ts:65:1 › draw API: needs a verified session, ignores client-chosen outcomes, replays instead of double-drawing (T11, T19, T33, T41) (430ms)
+  ok   9 [desktop-chromium] › tests\e2e\security.spec.ts:110:1 › admin API: authentication and server-side RBAC (T27, T31, T32) (1.7s)
+  ok  10 [desktop-chromium] › tests\e2e\security.spec.ts:168:1 › stored XSS: admin-entered copy is rendered as text (T41) (1.0s)
+  ok  11 [desktop-chromium] › tests\e2e\security.spec.ts:191:1 › environment isolation: no demo surface on production, no production surface on demo (T33, T44) (156ms)
+  ok  12 [desktop-chromium] › tests\e2e\security.spec.ts:206:1 › before hydration, forms cannot leak field values into the URL (T35) (37ms)
+  ok   4 [desktop-chromium] › tests\e2e\admin.spec.ts:25:3 › admin back office › login gate, wrong password, and every section renders for the owner (7.9s)
+  ok  14 [desktop-chromium] › tests\e2e\admin.spec.ts:56:3 › admin back office › import wizard: preview separates valid / invalid / duplicate, commit adds only valid rows (T21 UI) (1.8s)
+  ok  13 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:26:1 › fresh customer: exactly seven stages in order, one draw, no next-gift button (W01 fresh path) (6.4s)
+  ok   3 [desktop-chromium] › tests\e2e\customer.spec.ts:6:3 › customer flow › seven screens end to end: terms → verify → pick → open → coupon → result (T04, T35, T36, T37) (10.8s)
+  ok  17 [desktop-chromium] › tests\e2e\customer.spec.ts:73:3 › customer flow › wrong ID/phone pair gets one generic message and no session (T03, T05) (2.1s)
+  ok  15 [desktop-chromium] › tests\e2e\admin.spec.ts:84:3 › admin back office › CS verifies a winner from the system record and marks the claim; operation sees masked data only (T29, T31) (4.1s)
+  ok  19 [desktop-chromium] › tests\e2e\admin.spec.ts:159:3 › admin back office › activation is fail-closed in the UI and on the server (T07, T45) (1.3s)
+  ok  18 [desktop-chromium] › tests\e2e\customer.spec.ts:92:3 › customer flow › direct navigation cannot skip terms or verification (T01, T41) (2.3s)
+  -   21 [mobile-chromium] › tests\e2e\admin.spec.ts:25:3 › admin back office › login gate, wrong password, and every section renders for the owner
+  -   22 [mobile-chromium] › tests\e2e\admin.spec.ts:56:3 › admin back office › import wizard: preview separates valid / invalid / duplicate, commit adds only valid rows (T21 UI)
+  -   23 [mobile-chromium] › tests\e2e\admin.spec.ts:84:3 › admin back office › CS verifies a winner from the system record and marks the claim; operation sees masked data only (T29, T31)
+  -   24 [mobile-chromium] › tests\e2e\admin.spec.ts:159:3 › admin back office › activation is fail-closed in the UI and on the server (T07, T45)
+  ok   1 [desktop-chromium] › tests\e2e\demo.spec.ts:38:1 › demo: access gate, forced outcome, persistent watermark, capture mode, reset (T34) (20.0s)
+  ok  16 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:47:1 › returning customer with a chance left starts at gift selection; history is a separate view (W01, W02, D06) (12.5s)
+  ok  25 [mobile-chromium] › tests\e2e\customer.spec.ts:6:3 › customer flow › seven screens end to end: terms → verify → pick → open → coupon → result (T04, T35, T36, T37) (9.6s)
+  ok  28 [mobile-chromium] › tests\e2e\customer.spec.ts:73:3 › customer flow › wrong ID/phone pair gets one generic message and no session (T03, T05) (1.7s)
+  ok  20 [desktop-chromium] › tests\e2e\customer.spec.ts:103:3 › customer flow › two chances: second draw only by an explicit tap after the first result, then no chances left (T16) (13.9s)
+  ok  29 [mobile-chromium] › tests\e2e\customer.spec.ts:92:3 › customer flow › direct navigation cannot skip terms or verification (T01, T41) (2.1s)
+  ok  27 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:98:1 › exhausted customer lands on the existing result; gift page cannot draw; reference copy and CS action (W01, D06) (7.6s)
+  ok  30 [desktop-chromium] › tests\e2e\customer.spec.ts:151:3 › customer flow › double tap and lost response: exactly one result, recoverable (T11, T13, T39) (3.4s)
+  ok  32 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:137:1 › a committed draw that never reached the screen is recovered first; same key returns the same reference (recovery, idempotency) (3.4s)
+  ok  33 [desktop-chromium] › tests\e2e\customer.spec.ts:177:3 › customer flow › campaign states: coming soon, ended, maintenance, unknown (state screens) (2.5s)
+  ok  35 [desktop-chromium] › tests\e2e\customer.spec.ts:194:3 › accessibility & theme (desktop Chromium only) › keyboard-only flow with reduced motion (T38) (4.2s)
+  ok  26 [mobile-chromium] › tests\e2e\demo.spec.ts:38:1 › demo: access gate, forced outcome, persistent watermark, capture mode, reset (T34) (19.9s)
+  -   37 [mobile-chromium] › tests\e2e\security.spec.ts:15:1 › security headers and no-store on sensitive surfaces
+  -   38 [mobile-chromium] › tests\e2e\security.spec.ts:29:1 › public payloads never expose weights, stock or other draw internals
+  -   39 [mobile-chromium] › tests\e2e\security.spec.ts:40:1 › CSRF: mutations need the custom header and a same-origin Origin (T41)
+  -   40 [mobile-chromium] › tests\e2e\security.spec.ts:48:1 › injection payloads are treated as data: generic refusal, never a server error (T41)
+  -   41 [mobile-chromium] › tests\e2e\security.spec.ts:65:1 › draw API: needs a verified session, ignores client-chosen outcomes, replays instead of double-drawing (T11, T19, T33, T41)
+  -   42 [mobile-chromium] › tests\e2e\security.spec.ts:110:1 › admin API: authentication and server-side RBAC (T27, T31, T32)
+  -   43 [mobile-chromium] › tests\e2e\security.spec.ts:168:1 › stored XSS: admin-entered copy is rendered as text (T41)
+  -   44 [mobile-chromium] › tests\e2e\security.spec.ts:191:1 › environment isolation: no demo surface on production, no production surface on demo (T33, T44)
+  -   45 [mobile-chromium] › tests\e2e\security.spec.ts:206:1 › before hydration, forms cannot leak field values into the URL (T35)
+  -   46 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:26:1 › fresh customer: exactly seven stages in order, one draw, no next-gift button (W01 fresh path)
+  -   47 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:47:1 › returning customer with a chance left starts at gift selection; history is a separate view (W01, W02, D06)
+  -   48 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:98:1 › exhausted customer lands on the existing result; gift page cannot draw; reference copy and CS action (W01, D06)
+  -   49 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:137:1 › a committed draw that never reached the screen is recovered first; same key returns the same reference (recovery, idempotency)
+  -   50 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:189:1 › two tabs tapping different boxes at once commit one draw with one reference (multi-tab)
+  -   51 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:210:1 › reward pool unavailable keeps the chance; an expired session returns to the start (error states)
+  -   52 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 375x812: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   53 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 390x844: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   54 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 430x932: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   55 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 768x1024: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   56 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 1440x900: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   57 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:474:1 › V4 opening cannot be skipped; the coupon never opens by itself; double tap reveals once
+  -   58 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:523:1 › V4 refresh during opening, while the coupon waits, during the reveal and after it: always the same committed draw
+  -   59 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:563:1 › V4 connection lost after the draw committed: recovery leads to the sealed coupon of the same draw
+  -   60 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:582:1 › V4 connection lost during the reveal: the coupon stays sealed on screen and a second tap shows the same reward
+  -   61 [mobile-chromium] › tests\e2e\workflow-v4.spec.ts:601:1 › V4 two chances: each draw has its own opening and its own coupon tap; stock and chances move once per draw
+  -   62 [small-mobile-chromium] › tests\e2e\admin.spec.ts:25:3 › admin back office › login gate, wrong password, and every section renders for the owner
+  -   63 [small-mobile-chromium] › tests\e2e\admin.spec.ts:56:3 › admin back office › import wizard: preview separates valid / invalid / duplicate, commit adds only valid rows (T21 UI)
+  -   64 [small-mobile-chromium] › tests\e2e\admin.spec.ts:84:3 › admin back office › CS verifies a winner from the system record and marks the claim; operation sees masked data only (T29, T31)
+  -   65 [small-mobile-chromium] › tests\e2e\admin.spec.ts:159:3 › admin back office › activation is fail-closed in the UI and on the server (T07, T45)
+  ok  34 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:189:1 › two tabs tapping different boxes at once commit one draw with one reference (multi-tab) (7.8s)
+  ok  31 [mobile-chromium] › tests\e2e\customer.spec.ts:103:3 › customer flow › two chances: second draw only by an explicit tap after the first result, then no chances left (T16) (13.7s)
+  ok  67 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:210:1 › reward pool unavailable keeps the chance; an expired session returns to the start (error states) (2.0s)
+  ok  36 [desktop-chromium] › tests\e2e\customer.spec.ts:240:3 › accessibility & theme (desktop Chromium only) › a second season is only a theme + config change (T43) (4.9s)
+  ok  68 [mobile-chromium] › tests\e2e\customer.spec.ts:151:3 › customer flow › double tap and lost response: exactly one result, recoverable (T11, T13, T39) (2.8s)
+  ok  71 [mobile-chromium] › tests\e2e\customer.spec.ts:177:3 › customer flow › campaign states: coming soon, ended, maintenance, unknown (state screens) (2.0s)
+  -   72 [mobile-chromium] › tests\e2e\customer.spec.ts:194:3 › accessibility & theme (desktop Chromium only) › keyboard-only flow with reduced motion (T38)
+  -   73 [mobile-chromium] › tests\e2e\customer.spec.ts:240:3 › accessibility & theme (desktop Chromium only) › a second season is only a theme + config change (T43)
+  -   74 [small-mobile-chromium] › tests\e2e\security.spec.ts:15:1 › security headers and no-store on sensitive surfaces
+  -   75 [small-mobile-chromium] › tests\e2e\security.spec.ts:29:1 › public payloads never expose weights, stock or other draw internals
+  -   76 [small-mobile-chromium] › tests\e2e\security.spec.ts:40:1 › CSRF: mutations need the custom header and a same-origin Origin (T41)
+  -   77 [small-mobile-chromium] › tests\e2e\security.spec.ts:48:1 › injection payloads are treated as data: generic refusal, never a server error (T41)
+  -   78 [small-mobile-chromium] › tests\e2e\security.spec.ts:65:1 › draw API: needs a verified session, ignores client-chosen outcomes, replays instead of double-drawing (T11, T19, T33, T41)
+  -   79 [small-mobile-chromium] › tests\e2e\security.spec.ts:110:1 › admin API: authentication and server-side RBAC (T27, T31, T32)
+  -   80 [small-mobile-chromium] › tests\e2e\security.spec.ts:168:1 › stored XSS: admin-entered copy is rendered as text (T41)
+  -   81 [small-mobile-chromium] › tests\e2e\security.spec.ts:191:1 › environment isolation: no demo surface on production, no production surface on demo (T33, T44)
+  -   82 [small-mobile-chromium] › tests\e2e\security.spec.ts:206:1 › before hydration, forms cannot leak field values into the URL (T35)
+  -   83 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:26:1 › fresh customer: exactly seven stages in order, one draw, no next-gift button (W01 fresh path)
+  -   84 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:47:1 › returning customer with a chance left starts at gift selection; history is a separate view (W01, W02, D06)
+  -   85 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:98:1 › exhausted customer lands on the existing result; gift page cannot draw; reference copy and CS action (W01, D06)
+  -   86 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:137:1 › a committed draw that never reached the screen is recovered first; same key returns the same reference (recovery, idempotency)
+  -   87 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:189:1 › two tabs tapping different boxes at once commit one draw with one reference (multi-tab)
+  -   88 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:210:1 › reward pool unavailable keeps the chance; an expired session returns to the start (error states)
+  -   89 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 375x812: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   90 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 390x844: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   91 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 430x932: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   92 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 768x1024: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   93 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 1440x900: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -   94 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:474:1 › V4 opening cannot be skipped; the coupon never opens by itself; double tap reveals once
+  -   95 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:523:1 › V4 refresh during opening, while the coupon waits, during the reveal and after it: always the same committed draw
+  -   96 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:563:1 › V4 connection lost after the draw committed: recovery leads to the sealed coupon of the same draw
+  -   97 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:582:1 › V4 connection lost during the reveal: the coupon stays sealed on screen and a second tap shows the same reward
+  -   98 [small-mobile-chromium] › tests\e2e\workflow-v4.spec.ts:601:1 › V4 two chances: each draw has its own opening and its own coupon tap; stock and chances move once per draw
+  ok  66 [small-mobile-chromium] › tests\e2e\customer.spec.ts:6:3 › customer flow › seven screens end to end: terms → verify → pick → open → coupon → result (T04, T35, T36, T37) (9.3s)
+  ok 100 [small-mobile-chromium] › tests\e2e\customer.spec.ts:73:3 › customer flow › wrong ID/phone pair gets one generic message and no session (T03, T05) (1.5s)
+  ok 101 [small-mobile-chromium] › tests\e2e\customer.spec.ts:92:3 › customer flow › direct navigation cannot skip terms or verification (T01, T41) (1.9s)
+  ok  69 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 375x812: festive theme, layout rules, gift hit areas, opening frames, sealed coupon (11.6s)
+  ok  99 [tablet-webkit] › tests\e2e\admin.spec.ts:25:3 › admin back office › login gate, wrong password, and every section renders for the owner (8.4s)
+  -  104 [tablet-webkit] › tests\e2e\admin.spec.ts:56:3 › admin back office › import wizard: preview separates valid / invalid / duplicate, commit adds only valid rows (T21 UI)
+  -  105 [tablet-webkit] › tests\e2e\admin.spec.ts:84:3 › admin back office › CS verifies a winner from the system record and marks the claim; operation sees masked data only (T29, T31)
+  -  106 [tablet-webkit] › tests\e2e\admin.spec.ts:159:3 › admin back office › activation is fail-closed in the UI and on the server (T07, T45)
+  ok  70 [small-mobile-chromium] › tests\e2e\demo.spec.ts:38:1 › demo: access gate, forced outcome, persistent watermark, capture mode, reset (T34) (19.4s)
+  ok 102 [small-mobile-chromium] › tests\e2e\customer.spec.ts:103:3 › customer flow › two chances: second draw only by an explicit tap after the first result, then no chances left (T16) (13.2s)
+  ok 107 [tablet-webkit] › tests\e2e\customer.spec.ts:6:3 › customer flow › seven screens end to end: terms → verify → pick → open → coupon → result (T04, T35, T36, T37) (10.6s)
+  ok 109 [small-mobile-chromium] › tests\e2e\customer.spec.ts:151:3 › customer flow › double tap and lost response: exactly one result, recoverable (T11, T13, T39) (2.8s)
+  ok 110 [tablet-webkit] › tests\e2e\customer.spec.ts:73:3 › customer flow › wrong ID/phone pair gets one generic message and no session (T03, T05) (2.7s)
+  ok 103 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 390x844: festive theme, layout rules, gift hit areas, opening frames, sealed coupon (16.0s)
+  ok 111 [small-mobile-chromium] › tests\e2e\customer.spec.ts:177:3 › customer flow › campaign states: coming soon, ended, maintenance, unknown (state screens) (2.0s)
+  -  114 [small-mobile-chromium] › tests\e2e\customer.spec.ts:194:3 › accessibility & theme (desktop Chromium only) › keyboard-only flow with reduced motion (T38)
+  -  115 [small-mobile-chromium] › tests\e2e\customer.spec.ts:240:3 › accessibility & theme (desktop Chromium only) › a second season is only a theme + config change (T43)
+  -  116 [tablet-webkit] › tests\e2e\security.spec.ts:15:1 › security headers and no-store on sensitive surfaces
+  -  117 [tablet-webkit] › tests\e2e\security.spec.ts:29:1 › public payloads never expose weights, stock or other draw internals
+  -  118 [tablet-webkit] › tests\e2e\security.spec.ts:40:1 › CSRF: mutations need the custom header and a same-origin Origin (T41)
+  -  119 [tablet-webkit] › tests\e2e\security.spec.ts:48:1 › injection payloads are treated as data: generic refusal, never a server error (T41)
+  -  120 [tablet-webkit] › tests\e2e\security.spec.ts:65:1 › draw API: needs a verified session, ignores client-chosen outcomes, replays instead of double-drawing (T11, T19, T33, T41)
+  -  121 [tablet-webkit] › tests\e2e\security.spec.ts:110:1 › admin API: authentication and server-side RBAC (T27, T31, T32)
+  -  122 [tablet-webkit] › tests\e2e\security.spec.ts:168:1 › stored XSS: admin-entered copy is rendered as text (T41)
+  -  123 [tablet-webkit] › tests\e2e\security.spec.ts:191:1 › environment isolation: no demo surface on production, no production surface on demo (T33, T44)
+  -  124 [tablet-webkit] › tests\e2e\security.spec.ts:206:1 › before hydration, forms cannot leak field values into the URL (T35)
+  -  125 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:26:1 › fresh customer: exactly seven stages in order, one draw, no next-gift button (W01 fresh path)
+  -  126 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:47:1 › returning customer with a chance left starts at gift selection; history is a separate view (W01, W02, D06)
+  -  127 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:98:1 › exhausted customer lands on the existing result; gift page cannot draw; reference copy and CS action (W01, D06)
+  -  128 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:137:1 › a committed draw that never reached the screen is recovered first; same key returns the same reference (recovery, idempotency)
+  -  129 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:189:1 › two tabs tapping different boxes at once commit one draw with one reference (multi-tab)
+  -  130 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:210:1 › reward pool unavailable keeps the chance; an expired session returns to the start (error states)
+  -  131 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 375x812: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  132 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 390x844: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  133 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 430x932: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  134 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 768x1024: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  135 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 1440x900: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  136 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:474:1 › V4 opening cannot be skipped; the coupon never opens by itself; double tap reveals once
+  -  137 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:523:1 › V4 refresh during opening, while the coupon waits, during the reveal and after it: always the same committed draw
+  -  138 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:563:1 › V4 connection lost after the draw committed: recovery leads to the sealed coupon of the same draw
+  -  139 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:582:1 › V4 connection lost during the reveal: the coupon stays sealed on screen and a second tap shows the same reward
+  -  140 [tablet-webkit] › tests\e2e\workflow-v4.spec.ts:601:1 › V4 two chances: each draw has its own opening and its own coupon tap; stock and chances move once per draw
+  -  141 [mobile-webkit] › tests\e2e\admin.spec.ts:25:3 › admin back office › login gate, wrong password, and every section renders for the owner
+  -  142 [mobile-webkit] › tests\e2e\admin.spec.ts:56:3 › admin back office › import wizard: preview separates valid / invalid / duplicate, commit adds only valid rows (T21 UI)
+  -  143 [mobile-webkit] › tests\e2e\admin.spec.ts:84:3 › admin back office › CS verifies a winner from the system record and marks the claim; operation sees masked data only (T29, T31)
+  -  144 [mobile-webkit] › tests\e2e\admin.spec.ts:159:3 › admin back office › activation is fail-closed in the UI and on the server (T07, T45)
+  ok 112 [tablet-webkit] › tests\e2e\customer.spec.ts:92:3 › customer flow › direct navigation cannot skip terms or verification (T01, T41) (3.2s)
+  ok 113 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 430x932: festive theme, layout rules, gift hit areas, opening frames, sealed coupon (12.0s)
+  ok 108 [tablet-webkit] › tests\e2e\demo.spec.ts:38:1 › demo: access gate, forced outcome, persistent watermark, capture mode, reset (T34) (22.0s)
+  ok 145 [mobile-webkit] › tests\e2e\customer.spec.ts:6:3 › customer flow › seven screens end to end: terms → verify → pick → open → coupon → result (T04, T35, T36, T37) (13.4s)
+  ok 148 [mobile-webkit] › tests\e2e\customer.spec.ts:73:3 › customer flow › wrong ID/phone pair gets one generic message and no session (T03, T05) (3.7s)
+  ok 146 [tablet-webkit] › tests\e2e\customer.spec.ts:103:3 › customer flow › two chances: second draw only by an explicit tap after the first result, then no chances left (T16) (16.5s)
+  ok 150 [mobile-webkit] › tests\e2e\customer.spec.ts:92:3 › customer flow › direct navigation cannot skip terms or verification (T01, T41) (3.6s)
+  ok 151 [tablet-webkit] › tests\e2e\customer.spec.ts:151:3 › customer flow › double tap and lost response: exactly one result, recoverable (T11, T13, T39) (4.2s)
+  ok 153 [tablet-webkit] › tests\e2e\customer.spec.ts:177:3 › customer flow › campaign states: coming soon, ended, maintenance, unknown (state screens) (2.2s)
+  -  154 [tablet-webkit] › tests\e2e\customer.spec.ts:194:3 › accessibility & theme (desktop Chromium only) › keyboard-only flow with reduced motion (T38)
+  -  155 [tablet-webkit] › tests\e2e\customer.spec.ts:240:3 › accessibility & theme (desktop Chromium only) › a second season is only a theme + config change (T43)
+  -  156 [mobile-webkit] › tests\e2e\security.spec.ts:15:1 › security headers and no-store on sensitive surfaces
+  -  157 [mobile-webkit] › tests\e2e\security.spec.ts:29:1 › public payloads never expose weights, stock or other draw internals
+  -  158 [mobile-webkit] › tests\e2e\security.spec.ts:40:1 › CSRF: mutations need the custom header and a same-origin Origin (T41)
+  -  159 [mobile-webkit] › tests\e2e\security.spec.ts:48:1 › injection payloads are treated as data: generic refusal, never a server error (T41)
+  -  160 [mobile-webkit] › tests\e2e\security.spec.ts:65:1 › draw API: needs a verified session, ignores client-chosen outcomes, replays instead of double-drawing (T11, T19, T33, T41)
+  -  161 [mobile-webkit] › tests\e2e\security.spec.ts:110:1 › admin API: authentication and server-side RBAC (T27, T31, T32)
+  -  162 [mobile-webkit] › tests\e2e\security.spec.ts:168:1 › stored XSS: admin-entered copy is rendered as text (T41)
+  -  163 [mobile-webkit] › tests\e2e\security.spec.ts:191:1 › environment isolation: no demo surface on production, no production surface on demo (T33, T44)
+  -  164 [mobile-webkit] › tests\e2e\security.spec.ts:206:1 › before hydration, forms cannot leak field values into the URL (T35)
+  -  165 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:26:1 › fresh customer: exactly seven stages in order, one draw, no next-gift button (W01 fresh path)
+  -  166 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:47:1 › returning customer with a chance left starts at gift selection; history is a separate view (W01, W02, D06)
+  -  167 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:98:1 › exhausted customer lands on the existing result; gift page cannot draw; reference copy and CS action (W01, D06)
+  -  168 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:137:1 › a committed draw that never reached the screen is recovered first; same key returns the same reference (recovery, idempotency)
+  -  169 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:189:1 › two tabs tapping different boxes at once commit one draw with one reference (multi-tab)
+  -  170 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:210:1 › reward pool unavailable keeps the chance; an expired session returns to the start (error states)
+  -  171 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 375x812: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  172 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 390x844: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  173 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 430x932: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  174 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 768x1024: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  175 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 1440x900: festive theme, layout rules, gift hit areas, opening frames, sealed coupon
+  -  176 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:474:1 › V4 opening cannot be skipped; the coupon never opens by itself; double tap reveals once
+  -  177 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:523:1 › V4 refresh during opening, while the coupon waits, during the reveal and after it: always the same committed draw
+  -  178 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:563:1 › V4 connection lost after the draw committed: recovery leads to the sealed coupon of the same draw
+  -  179 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:582:1 › V4 connection lost during the reveal: the coupon stays sealed on screen and a second tap shows the same reward
+  -  180 [mobile-webkit] › tests\e2e\workflow-v4.spec.ts:601:1 › V4 two chances: each draw has its own opening and its own coupon tap; stock and chances move once per draw
+  ok 147 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 768x1024: festive theme, layout rules, gift hit areas, opening frames, sealed coupon (15.6s)
+  ok 149 [mobile-webkit] › tests\e2e\demo.spec.ts:38:1 › demo: access gate, forced outcome, persistent watermark, capture mode, reset (T34) (24.8s)
+  ok 152 [mobile-webkit] › tests\e2e\customer.spec.ts:103:3 › customer flow › two chances: second draw only by an explicit tap after the first result, then no chances left (T16) (18.2s)
+  ok 182 [mobile-webkit] › tests\e2e\customer.spec.ts:151:3 › customer flow › double tap and lost response: exactly one result, recoverable (T11, T13, T39) (5.0s)
+  ok 181 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:287:3 › seven screens at 1440x900: festive theme, layout rules, gift hit areas, opening frames, sealed coupon (19.1s)
+  ok 183 [mobile-webkit] › tests\e2e\customer.spec.ts:177:3 › customer flow › campaign states: coming soon, ended, maintenance, unknown (state screens) (3.1s)
+  -  185 [mobile-webkit] › tests\e2e\customer.spec.ts:194:3 › accessibility & theme (desktop Chromium only) › keyboard-only flow with reduced motion (T38)
+  -  186 [mobile-webkit] › tests\e2e\customer.spec.ts:240:3 › accessibility & theme (desktop Chromium only) › a second season is only a theme + config change (T43)
+  ok 184 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:474:1 › V4 opening cannot be skipped; the coupon never opens by itself; double tap reveals once (11.1s)
+  ok 187 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:523:1 › V4 refresh during opening, while the coupon waits, during the reveal and after it: always the same committed draw (6.5s)
+  ok 188 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:563:1 › V4 connection lost after the draw committed: recovery leads to the sealed coupon of the same draw (2.1s)
+  ok 189 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:582:1 › V4 connection lost during the reveal: the coupon stays sealed on screen and a second tap shows the same reward (6.1s)
+  ok 190 [desktop-chromium] › tests\e2e\workflow-v4.spec.ts:601:1 › V4 two chances: each draw has its own opening and its own coupon tap; stock and chances move once per draw (11.3s)
+
+  123 skipped
+  67 passed (2.7m)
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.

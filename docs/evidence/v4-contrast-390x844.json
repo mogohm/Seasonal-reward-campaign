@@ -2,31 +2,31 @@
  {
   "screen": "landing",
   "selector": ".cs-ribbon",
-  "px": 17,
-  "bold": false,
-  "large": false,
-  "low": 7.87,
-  "min": 7.81,
-  "need": 4.5
+  "px": 21.06,
+  "bold": true,
+  "large": true,
+  "low": 4.16,
+  "min": 1,
+  "need": 3
  },
  {
   "screen": "landing",
   "selector": ".cs-info-row b",
-  "px": 15,
+  "px": 12.5,
   "bold": false,
   "large": false,
-  "low": 16.06,
-  "min": 16.05,
+  "low": 10.44,
+  "min": 8.84,
   "need": 4.5
  },
  {
   "screen": "landing",
   "selector": ".cs-info-row span",
-  "px": 14.5,
+  "px": 12.5,
   "bold": false,
   "large": false,
-  "low": 11.17,
-  "min": 11.16,
+  "low": 8.72,
+  "min": 7.39,
   "need": 4.5
  },
  {
@@ -35,28 +35,28 @@
   "px": 17,
   "bold": false,
   "large": false,
-  "low": 5.54,
-  "min": 5.4,
+  "low": 5.8,
+  "min": 5.8,
   "need": 4.5
  },
  {
   "screen": "landing",
   "selector": ".cs-link.dark",
-  "px": 14.5,
+  "px": 13.5,
   "bold": false,
   "large": false,
-  "low": 6.9,
-  "min": 6.79,
+  "low": 12.87,
+  "min": 12.86,
   "need": 4.5
  },
  {
   "screen": "landing",
   "selector": ".cs-disclosure",
-  "px": 12,
+  "px": 11,
   "bold": false,
   "large": false,
-  "low": 9.92,
-  "min": 9.78,
+  "low": 13.98,
+  "min": 13.98,
   "need": 4.5
  },
  {
@@ -65,28 +65,28 @@
   "px": 26.91,
   "bold": true,
   "large": true,
-  "low": 6.17,
-  "min": 3.17,
+  "low": 12.7,
+  "min": 12.55,
   "need": 3
  },
  {
   "screen": "terms",
   "selector": ".cs-terms-body h2",
-  "px": 16.5,
+  "px": 16,
   "bold": true,
   "large": false,
-  "low": 16.07,
-  "min": 16.05,
+  "low": 14.12,
+  "min": 14.12,
   "need": 4.5
  },
  {
   "screen": "terms",
   "selector": ".cs-terms-body p",
-  "px": 14.5,
+  "px": 14,
   "bold": false,
   "large": false,
-  "low": 16.05,
-  "min": 15.94,
+  "low": 14.12,
+  "min": 14.12,
   "need": 4.5
  },
  {
@@ -95,8 +95,8 @@
   "px": 15,
   "bold": true,
   "large": false,
-  "low": 6.31,
-  "min": 6.3,
+  "low": 7.55,
+  "min": 7.55,
   "need": 4.5
  },
  {
@@ -105,58 +105,58 @@
   "px": 12,
   "bold": false,
   "large": false,
-  "low": 6.78,
-  "min": 6.78,
+  "low": 8.15,
+  "min": 8.15,
   "need": 4.5
  },
  {
   "screen": "terms",
   "selector": ".cs-check span",
-  "px": 15,
+  "px": 14.5,
   "bold": false,
   "large": false,
-  "low": 15.3,
-  "min": 15.19,
+  "low": 13.65,
+  "min": 12.83,
   "need": 4.5
  },
  {
   "screen": "terms",
   "selector": "[data-screen=\"terms\"] > .cs-link",
-  "px": 14.5,
+  "px": 13.5,
   "bold": false,
   "large": false,
-  "low": 7.4,
-  "min": 7.36,
+  "low": 13.24,
+  "min": 12.3,
   "need": 4.5
  },
  {
   "screen": "verify",
   "selector": ".cs-title",
-  "px": 28.86,
+  "px": 26.91,
   "bold": true,
   "large": true,
-  "low": 7.22,
-  "min": 6.49,
+  "low": 12.71,
+  "min": 12.55,
   "need": 3
  },
  {
   "screen": "verify",
   "selector": ".cs-sub",
-  "px": 16,
+  "px": 15,
   "bold": false,
   "large": false,
-  "low": 6.96,
-  "min": 6.85,
+  "low": 10.35,
+  "min": 10.24,
   "need": 4.5
  },
  {
   "screen": "verify",
   "selector": ".cs-field label",
-  "px": 15.5,
+  "px": 14.5,
   "bold": false,
   "large": false,
-  "low": 15.82,
-  "min": 15.81,
+  "low": 13.07,
+  "min": 12.97,
   "need": 4.5
  },
  {
@@ -165,28 +165,28 @@
   "px": 17,
   "bold": false,
   "large": false,
-  "low": 5.54,
-  "min": 5.48,
+  "low": 5.8,
+  "min": 5.8,
   "need": 4.5
  },
  {
   "screen": "verify",
   "selector": ".cs-privacy",
-  "px": 13.5,
+  "px": 13,
   "bold": false,
   "large": false,
-  "low": 7.99,
-  "min": 7.36,
+  "low": 11.1,
+  "min": 11.1,
   "need": 4.5
  },
  {
   "screen": "verify",
   "selector": "[data-screen=\"verify\"] > .cs-link",
-  "px": 14.5,
+  "px": 13.5,
   "bold": false,
   "large": false,
-  "low": 7.97,
-  "min": 7.9,
+  "low": 14.01,
+  "min": 14.01,
   "need": 4.5
  },
  {
@@ -195,39 +195,49 @@
   "px": 26.91,
   "bold": true,
   "large": true,
-  "low": 4.76,
-  "min": 1.08,
+  "low": 11.96,
+  "min": 11.81,
   "need": 3
  },
  {
   "screen": "select",
   "selector": ".cs-remaining",
-  "px": 15,
+  "px": 14.5,
   "bold": false,
   "large": false,
-  "low": 5.5,
-  "min": 5.36,
+  "low": 10.52,
+  "min": 10.52,
   "need": 4.5
  },
  {
   "screen": "select",
   "selector": ".cs-hint",
-  "px": 14,
+  "px": 13,
   "bold": false,
   "large": false,
-  "low": 7.21,
-  "min": 7.21,
+  "low": 13.52,
+  "min": 12.83,
   "need": 4.5
  },
  {
   "screen": "coupon",
-  "selector": ".cs-coupon .cs-title .gold",
-  "px": 30.42,
+  "selector": ".cs-coupon .cs-title",
+  "px": 28.86,
   "bold": true,
   "large": true,
-  "low": 5.96,
-  "min": 2.61,
+  "low": 12.96,
+  "min": 12.84,
   "need": 3
+ },
+ {
+  "screen": "coupon",
+  "selector": ".cs-coupon .cs-sub",
+  "px": 15,
+  "bold": false,
+  "large": false,
+  "low": 10.52,
+  "min": 10.45,
+  "need": 4.5
  },
  {
   "screen": "coupon",
@@ -235,8 +245,8 @@
   "px": 17,
   "bold": false,
   "large": false,
-  "low": 5.69,
-  "min": 5.63,
+  "low": 5.8,
+  "min": 5.8,
   "need": 4.5
  },
  {
@@ -245,8 +255,8 @@
   "px": 27.3,
   "bold": true,
   "large": true,
-  "low": 3.55,
-  "min": 3.26,
+  "low": 6.75,
+  "min": 6.66,
   "need": 3
  },
  {
@@ -255,38 +265,38 @@
   "px": 27.3,
   "bold": true,
   "large": true,
-  "low": 4.41,
-  "min": 2.88,
+  "low": 12.71,
+  "min": 12.48,
   "need": 3
  },
  {
   "screen": "result",
   "selector": ".cs-voucher b",
-  "px": 17,
-  "bold": false,
+  "px": 18,
+  "bold": true,
   "large": false,
-  "low": 8.54,
-  "min": 6.21,
+  "low": 12.21,
+  "min": 11.85,
   "need": 4.5
  },
  {
   "screen": "result",
   "selector": ".cs-voucher strong",
-  "px": 46.8,
+  "px": 54.6,
   "bold": true,
   "large": true,
-  "low": 4.58,
-  "min": 1,
+  "low": 9.57,
+  "min": 1.01,
   "need": 3
  },
  {
   "screen": "result",
   "selector": ".cs-voucher span",
-  "px": 13,
+  "px": 12.5,
   "bold": false,
   "large": false,
-  "low": 10.25,
-  "min": 10.16,
+  "low": 9.69,
+  "min": 9.37,
   "need": 4.5
  },
  {
@@ -295,8 +305,8 @@
   "px": 15.5,
   "bold": true,
   "large": false,
-  "low": 15.39,
-  "min": 15.01,
+  "low": 14.12,
+  "min": 14.12,
   "need": 4.5
  },
  {
@@ -305,18 +315,18 @@
   "px": 13.5,
   "bold": false,
   "large": false,
-  "low": 11.26,
-  "min": 11.26,
+  "low": 14.12,
+  "min": 14.12,
   "need": 4.5
  },
  {
   "screen": "result",
   "selector": ".cs-data-row dd",
   "px": 14.5,
-  "bold": true,
+  "bold": false,
   "large": false,
-  "low": 15.94,
-  "min": 15.94,
+  "low": 14.12,
+  "min": 14.12,
   "need": 4.5
  },
  {
@@ -325,28 +335,28 @@
   "px": 12,
   "bold": false,
   "large": false,
-  "low": 10.73,
-  "min": 10.71,
+  "low": 11.27,
+  "min": 11.27,
   "need": 4.5
  },
  {
   "screen": "result",
   "selector": ".cs-notice span",
-  "px": 13.5,
+  "px": 14,
   "bold": false,
   "large": false,
-  "low": 10.12,
-  "min": 10.05,
+  "low": 11.03,
+  "min": 9.36,
   "need": 4.5
  },
  {
   "screen": "result",
   "selector": ".cs-notice p",
-  "px": 13.5,
+  "px": 14,
   "bold": false,
   "large": false,
-  "low": 10.2,
-  "min": 10.05,
+  "low": 13.81,
+  "min": 11.53,
   "need": 4.5
  },
  {
@@ -355,8 +365,8 @@
   "px": 17,
   "bold": false,
   "large": false,
-  "low": 5.54,
-  "min": 5.4,
+  "low": 5.8,
+  "min": 5.8,
   "need": 4.5
  },
  {
@@ -365,8 +375,8 @@
   "px": 17,
   "bold": false,
   "large": false,
-  "low": 8.32,
-  "min": 8.26,
+  "low": 11.42,
+  "min": 11.42,
   "need": 4.5
  }
 ]

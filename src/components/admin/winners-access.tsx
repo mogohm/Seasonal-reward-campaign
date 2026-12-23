@@ -10,6 +10,46 @@ interface Winner { reference: string; brandId: string; mobile: string; outcome: 
 interface WinnerDetail { masked: boolean; reference: string; brandId: string; mobile: string; outcome: string; claimStatus: string; reward: { name: string; displayValue: string; conditions: string } | null; termsVersion: string | null;
   chanceNo: number; createdAt: string; version: number; allowedTransitions: string[]; history: { from: string; to: string; reason: string; at: string; actor: string }[] }
 
+interface SheetStatus { enabled: boolean; configured: boolean; pending: number; sent: number; failedAttempts: number; lastError: string | null; lastSentAt: string | null }
+
+/** Copy of every draw in the marketing collection sheet: how many rows went out, how many wait, and a "send now" button. */
+function SheetSyncPanel() {
+  const { base } = useAdmin();
+  const { data, error, reload } = useLoad<SheetStatus>(`${base}/sheet-sync`);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ kind: 'ok' | 'bad'; text: string } | null>(null);
+  async function send() {
+    setBusy(true); setNote(null);
+    try {
+      const r = await api<{ configured: boolean; sent: number; failed: number }>(`${base}/sheet-sync`, { method: 'POST', body: {} });
+      setNote(!r.configured ? { kind: 'bad', text: 'ยังไม่ได้ตั้งค่าที่อยู่ของชีตบนเซิร์ฟเวอร์ จึงยังไม่มีการส่งข้อมูล' }
+        : r.failed ? { kind: 'bad', text: `ส่งไม่สำเร็จ ${r.failed} แถว (ส่งแล้ว ${r.sent} แถว) แถวที่ค้างยังอยู่ในคิว ลองใหม่ได้` }
+          : { kind: 'ok', text: r.sent ? `ส่งลงชีตแล้ว ${r.sent} แถว` : 'ไม่มีแถวค้างส่ง' });
+      reload();
+    } catch (e) { setNote({ kind: 'bad', text: (e as Error).message }); }
+    finally { setBusy(false); }
+  }
+  return (
+    <div className="ad-panel" data-testid="sheet-sync">
+      <h2>ส่งข้อมูลการสุ่มลงชีตการตลาด</h2>
+      {error ? <Alert kind="bad">{error}</Alert> : null}
+      {data ? (
+        <>
+          {!data.enabled ? <p className="ad-muted">แคมเปญนี้ยังไม่ได้เปิดการส่งข้อมูลลงชีต</p>
+            : !data.configured ? <Alert kind="bad">ยังไม่ได้ตั้งค่าที่อยู่ของชีตบนเซิร์ฟเวอร์ (SHEET_WEBHOOK_URL) ข้อมูลการสุ่มถูกเก็บในระบบและรอส่ง ยังไม่มีข้อมูลออกนอกระบบ</Alert> : null}
+          <p>รอส่ง <b data-testid="sheet-pending">{data.pending}</b> แถว • ส่งแล้ว <b data-testid="sheet-sent">{data.sent}</b> แถว{data.lastSentAt ? <> • ส่งล่าสุด {fmt(data.lastSentAt)}</> : null}</p>
+          {data.failedAttempts ? <Alert kind="bad">มี {data.failedAttempts} แถวที่เคยส่งไม่สำเร็จ ({data.lastError ?? 'ไม่ทราบสาเหตุ'}) แถวเหล่านี้ยังอยู่ในคิว</Alert> : null}
+          {note ? <Alert kind={note.kind}>{note.text}</Alert> : null}
+          <div className="ad-row">
+            <button type="button" className="primary" disabled={busy || !data.enabled || data.pending === 0} onClick={() => void send()}>{busy ? 'กำลังส่ง…' : 'ส่งแถวที่ค้างลงชีตตอนนี้'}</button>
+            <span className="ad-muted">ระบบส่งให้เองหลังการสุ่มทุกครั้ง ปุ่มนี้ใช้เมื่อมีแถวค้าง ข้อมูลต้นทางอยู่ในระบบเสมอ และดาวน์โหลดเป็น CSV สำรองได้จากปุ่มด้านบน</span>
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 export function WinnersPage() {
   const { campaign, base, can } = useAdmin();
   const [form, setForm] = useState({ q: '', status: '', rewardId: '' });
@@ -54,6 +94,8 @@ export function WinnersPage() {
               <>
                 <a className="btn" href={`${base}/winners/export?format=xlsx&${qs}`}>ส่งออก Excel</a>
                 <a className="btn" href={`${base}/winners/export?format=csv&${qs}`}>ส่งออก CSV</a>
+                <a className="btn" href={`${base}/winners/export?format=xlsx&layout=sheet&${qs}`} title="วันที่เวลาที่สุ่มได้ / Brand ID / Phone no. / Nick name N8 / รายละเอียดรางวัล (บาท)">ส่งออกตามรูปแบบชีตการตลาด</a>
+                <a className="btn" href={`${base}/winners/export?format=csv&layout=sheet&${qs}`} title="ไฟล์ CSV สำรองของทุกการสุ่ม ใช้คอลัมน์เดียวกับชีตการตลาด">ดาวน์โหลด CSV สำรอง</a>
                 <span className="ad-muted">ไฟล์ส่งออกมีข้อมูลส่วนบุคคลแบบเต็ม และระบบบันทึกการส่งออกทุกครั้ง</span>
               </>
             ) : <span className="ad-muted">การส่งออกต้องได้รับสิทธิ์ EXPORTER เพิ่มเติม</span>}
@@ -64,6 +106,7 @@ export function WinnersPage() {
           </div>
         </div>
       </div>
+      {can('export.pii') ? <SheetSyncPanel /> : null}
       {open ? <WinnerDrawer reference={open} onClose={() => setOpen(null)} onChanged={reload} /> : null}
     </>
   );

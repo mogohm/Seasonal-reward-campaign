@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useCallback, useContext, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { sound } from '@/lib/sound';
 import type { CampaignGateway, PublicCampaign, ResultView, SealedDraw } from '@/lib/types';
 import { canTransition, STEP_OF, type JourneyState, type Step } from './journey';
 import { useHydrated } from '@/lib/use-hydrated';
@@ -67,10 +68,13 @@ export function FlowProvider(props: Omit<Flow, 'current' | 'setCurrent' | 'seale
 }
 
 /** Stage chrome shared by every screen: themed background, logo header, optional simulation watermark. No device frame. */
-export function Stage({ children, subdued = false }: { children: ReactNode; subdued?: boolean }) {
+export function Stage({ children, subdued = false, scene = 'plain' }: { children: ReactNode; subdued?: boolean; /** Which full-stage scene sits behind the screen. Scenes the theme does not supply fall back to the plain background. */ scene?: 'plain' | 'landing' | 'select' | 'opening' }) {
   const { campaign, theme, simulationLabel } = useFlow();
   const hydrated = useHydrated();
   const t = theme.tokens;
+  const sc = theme.assets.scenes ?? {};
+  const sceneArt = scene === 'landing' ? [sc.landingMobile, sc.landing] : scene === 'select' ? [sc.selectMobile, sc.select] : scene === 'opening' ? [sc.openingMobile, sc.opening] : [];
+  const sceneOn = Boolean(sceneArt[0] ?? sceneArt[1]);
   const style = {
     '--ink': t.ink, '--deep': t.deep, '--primary': t.primary, '--accent': t.accent, '--gold': t.gold, '--ivory': t.ivory, '--lavender': t.lavender, '--green': t.green ?? t.primary, '--emerald': t.emerald ?? t.deep,
     '--bg-mobile': `url("${theme.assets.mobileBackground}")`, '--bg-desktop': `url("${theme.assets.background}")`, '--coupon': `url("${theme.assets.coupon}")`,
@@ -79,18 +83,24 @@ export function Stage({ children, subdued = false }: { children: ReactNode; subd
     ...(theme.assets.mysteryCoupon ? { '--mystery': `url("${theme.assets.mysteryCoupon}")` } : {}),
     ...(theme.assets.couponBack ? { '--coupon-back': `url("${theme.assets.couponBack}")` } : {}),
     ...(theme.assets.bow ? { '--bow': `url("${theme.assets.bow}")` } : {}),
-    ...(theme.assets.garland ? { '--garland': `url("${theme.assets.garland}")` } : {}),
+    ...(theme.assets.revealGlow ? { '--reveal-glow': `url("${theme.assets.revealGlow}")` } : {}),
+    ...(sceneOn ? { '--scene-mobile': `url("${sceneArt[0] ?? sceneArt[1]}")`, '--scene-desktop': `url("${sceneArt[1] ?? sceneArt[0]}")` } : {}),
     '--open-ms': `${theme.animationMs}ms`, '--reveal-ms': `${theme.revealMs ?? 1000}ms`,
   } as CSSProperties;
   return (
     <div className="cs-root" style={style} data-theme={theme.key} data-hydrated={hydrated}>
       <div className="cs-backdrop" aria-hidden="true" />
-      <div className="cs-stage" data-subdued={subdued}>
-        {theme.assets.garland ? <div className="cs-garland" aria-hidden="true" /> : null}
-        <header className="cs-header">
+      <div className="cs-stage" data-subdued={subdued} data-scene={sceneOn ? scene : 'plain'}>
+        {/* Photographic scene, sized exactly like the art (9:16, anchored bottom-centre) so gifts placed on its floor line up. */}
+        <div className="cs-scenery" aria-hidden="true" />
+        {/* The brand logo sits in the corner, except on the first screen where it is centred above the title. */}
+        <header className="cs-header" data-logo={scene === 'landing' ? 'center' : 'corner'}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={campaign.brandLogo ?? theme.assets.logo} alt={`${campaign.title} — โลโก้แบรนด์`} width={130} height={32} />
-          {simulationLabel ? <span className="cs-badge">DEMO ONLY</span> : campaign.mock ? <span className="cs-badge">ข้อมูลตัวอย่าง</span> : null}
+          <div className="cs-header-tools">
+            {simulationLabel ? <span className="cs-badge">DEMO ONLY</span> : campaign.mock ? <span className="cs-badge">ข้อมูลตัวอย่าง</span> : null}
+            <SoundToggle />
+          </div>
         </header>
         {children}
         {simulationLabel ? (
@@ -101,6 +111,26 @@ export function Stage({ children, subdued = false }: { children: ReactNode; subd
         ) : null}
       </div>
     </div>
+  );
+}
+
+/** Mute / un-mute button in the corner of every screen. The music itself starts with the customer's first tap. */
+function SoundToggle() {
+  const muted = useSyncExternalStore(sound.subscribe, sound.isMuted, () => false);
+  useEffect(() => {
+    const unlock = () => sound.unlock();
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('keydown', unlock);
+    return () => { window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
+  }, []);
+  return (
+    <button type="button" className="cs-sound" data-testid="sound-toggle" aria-pressed={muted} aria-label={muted ? 'เปิดเสียง' : 'ปิดเสียง'} title={muted ? 'เปิดเสียง' : 'ปิดเสียง'}
+      onClick={() => sound.setMuted(!muted)}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 9.500h3.200L12 5.500v13l-4.800-4H4z" />
+        {muted ? <path d="M16 9.500l5 5M21 9.500l-5 5" /> : <path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" />}
+      </svg>
+    </button>
   );
 }
 

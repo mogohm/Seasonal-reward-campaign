@@ -42,12 +42,13 @@ export async function previewImport(ctx: AdminCtx, uploads: Upload[], mappingIn:
   const fileInfo = files.map((f) => ({ filename: f.filename, headers: f.headers, rowCount: f.rows.length }));
   const common = files[0]!.headers.filter((h) => h && files.every((f) => f.headers.includes(h)));
   const suggested = suggestMapping(common);
-  const mapping = { brandId: mappingIn?.brandId ?? suggested.brandId, mobile: mappingIn?.mobile ?? suggested.mobile, chances: mappingIn?.chances === undefined ? (suggested.chances ?? null) : mappingIn.chances };
+  const mapping = { brandId: mappingIn?.brandId ?? suggested.brandId, mobile: mappingIn?.mobile ?? suggested.mobile, chances: mappingIn?.chances === undefined ? (suggested.chances ?? null) : mappingIn.chances,
+    nickname: mappingIn?.nickname === undefined ? (suggested.nickname ?? null) : mappingIn.nickname };
   const mapped = (h: string | null | undefined) => h === null || (typeof h === 'string' && common.includes(h));
-  if (!mapping.brandId || !mapping.mobile || !mapped(mapping.brandId) || !mapped(mapping.mobile) || !mapped(mapping.chances)) {
+  if (!mapping.brandId || !mapping.mobile || !mapped(mapping.brandId) || !mapped(mapping.mobile) || !mapped(mapping.chances) || !mapped(mapping.nickname)) {
     return { needsMapping: true as const, files: fileInfo, commonHeaders: common, suggested };
   }
-  const finalMapping: Mapping = { brandId: mapping.brandId, mobile: mapping.mobile, chances: mapping.chances ?? null };
+  const finalMapping: Mapping = { brandId: mapping.brandId, mobile: mapping.mobile, chances: mapping.chances ?? null, nickname: mapping.nickname ?? null };
 
   return withTx(async (tx) => {
     const c = await campaignById(tx, ctx.campaignId);
@@ -56,7 +57,7 @@ export async function previewImport(ctx: AdminCtx, uploads: Upload[], mappingIn:
     const cfg = parseConfig(c.config);
     const rules: ImportRules = {
       defaultChances: cfg.defaultChances ?? null, allowZeroChances: cfg.importPolicy?.allowZeroChances ?? false,
-      sameMobileMultipleIds: cfg.importPolicy?.sameMobileMultipleIds ?? 'CONFLICT', maxChances: 1000,
+      sameMobileMultipleIds: cfg.importPolicy?.sameMobileMultipleIds ?? 'CONFLICT', maxChances: 1000, requireNickname: cfg.verifyBy === 'NICKNAME',
     };
     const rows = validateRows(files, finalMapping, rules);
     const fresh = rows.filter((r) => r.status === 'NEW');
@@ -92,10 +93,10 @@ export async function previewImport(ctx: AdminCtx, uploads: Upload[], mappingIn:
     }
     for (const f of files) await tx.query(`INSERT INTO import_files(id, batch_id, filename, file_hash, row_count) VALUES ($1,$2,$3,$4,$5)`, [newId(), batchId, f.filename, f.hash, f.rows.length]);
     await tx.query(
-      `INSERT INTO import_rows(batch_id, seq, file_index, row_no, brand_id, mobile_raw, normalized_mobile, chances, chances_raw, status, reasons)
-       SELECT $1, * FROM unnest($2::int[], $3::int[], $4::int[], $5::text[], $6::text[], $7::text[], $8::int[], $9::text[], $10::text[], $11::jsonb[])`,
+      `INSERT INTO import_rows(batch_id, seq, file_index, row_no, brand_id, mobile_raw, normalized_mobile, chances, chances_raw, status, reasons, nickname)
+       SELECT $1, * FROM unnest($2::int[], $3::int[], $4::int[], $5::text[], $6::text[], $7::text[], $8::int[], $9::text[], $10::text[], $11::jsonb[], $12::text[])`,
       [batchId, rows.map((_, i) => i + 1), rows.map((r) => r.fileIndex), rows.map((r) => r.rowNo), rows.map((r) => r.brandId), rows.map((r) => r.mobileRaw),
-        rows.map((r) => r.normalizedMobile), rows.map((r) => r.chances), rows.map((r) => r.chancesRaw), rows.map((r) => r.status), rows.map((r) => JSON.stringify(r.reasons))]);
+        rows.map((r) => r.normalizedMobile), rows.map((r) => r.chances), rows.map((r) => r.chancesRaw), rows.map((r) => r.status), rows.map((r) => JSON.stringify(r.reasons)), rows.map((r) => r.nickname ?? null)]);
     const stats = await statsOf(tx, batchId);
     await tx.query(`UPDATE import_batches SET stats = $2 WHERE id = $1`, [batchId, JSON.stringify(stats)]);
     await writeAudit(tx, { campaignId: c.id, adminId: ctx.admin.id, roles: ctx.roles, requestId, action: 'IMPORT_PREVIEWED', entityType: 'import_batch', entityId: batchId,
@@ -133,9 +134,16 @@ export async function commitImport(ctx: AdminCtx, batchId: string, previewVersio
         `UPDATE import_rows r SET status = 'CONFLICT', reasons = r.reasons || '["SAME_MOBILE_MULTIPLE_IDS"]'::jsonb
          WHERE r.batch_id = $1 AND r.status = 'NEW' AND EXISTS (SELECT 1 FROM customers cu WHERE cu.normalized_mobile = r.normalized_mobile AND cu.brand_id <> r.brand_id)`, [batchId]);
     }
+    // Nickname: a member who already has one keeps it; a different value in the file goes to conflict review, never overwritten.
     await tx.query(
-      `INSERT INTO customers(id, brand_id, normalized_mobile, source)
-       SELECT gen_random_uuid(), r.brand_id, r.normalized_mobile, $2::text FROM import_rows r WHERE r.batch_id = $1::uuid AND r.status = 'NEW'
+      `UPDATE import_rows r SET status = 'CONFLICT', reasons = r.reasons || '["NICKNAME_DIFFERS_EXISTING"]'::jsonb FROM customers cu
+       WHERE r.batch_id = $1 AND r.status IN ('NEW','UNCHANGED') AND r.nickname IS NOT NULL AND cu.brand_id = r.brand_id AND cu.nickname IS NOT NULL AND cu.nickname <> r.nickname`, [batchId]);
+    await tx.query(
+      `UPDATE customers cu SET nickname = r.nickname FROM import_rows r
+       WHERE r.batch_id = $1 AND r.status IN ('NEW','UNCHANGED') AND r.nickname IS NOT NULL AND cu.brand_id = r.brand_id AND cu.normalized_mobile = r.normalized_mobile AND cu.nickname IS NULL`, [batchId]);
+    await tx.query(
+      `INSERT INTO customers(id, brand_id, normalized_mobile, nickname, source)
+       SELECT gen_random_uuid(), r.brand_id, r.normalized_mobile, r.nickname, $2::text FROM import_rows r WHERE r.batch_id = $1::uuid AND r.status = 'NEW'
        ON CONFLICT (brand_id) DO NOTHING`, [batchId, `import:${batchId}`]);
     await tx.query(
       `INSERT INTO eligibilities(campaign_id, customer_id, total_chances)
@@ -145,7 +153,7 @@ export async function commitImport(ctx: AdminCtx, batchId: string, previewVersio
     const stats = await statsOf(tx, batchId);
     await tx.query(`UPDATE import_batches SET status = 'COMMITTED', committed_at = now(), stats = $2 WHERE id = $1`, [batchId, JSON.stringify(stats)]);
     // Data minimisation: rows that need no follow-up lose their PII immediately; error rows stay until the preview TTL for the error report.
-    await tx.query(`UPDATE import_rows SET brand_id = NULL, mobile_raw = NULL, normalized_mobile = NULL WHERE batch_id = $1 AND status IN ('IMPORTED','UNCHANGED','DUPLICATE')`, [batchId]);
+    await tx.query(`UPDATE import_rows SET brand_id = NULL, mobile_raw = NULL, normalized_mobile = NULL, nickname = NULL WHERE batch_id = $1 AND status IN ('IMPORTED','UNCHANGED','DUPLICATE')`, [batchId]);
     await writeAudit(tx, { campaignId: c.id, adminId: ctx.admin.id, roles: ctx.roles, requestId, action: 'IMPORT_COMMITTED', entityType: 'import_batch', entityId: batchId, changes: { stats } });
     return { batchId, stats, alreadyCommitted: false };
   });

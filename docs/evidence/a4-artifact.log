@@ -1,0 +1,1 @@
+ARTIFACT CHECK PASSED: no demo code/routes in production artifact, no database code/production routes in demo artifact, no local secret values in either.

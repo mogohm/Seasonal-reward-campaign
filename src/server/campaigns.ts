@@ -11,7 +11,7 @@ export interface CampaignRow {
   id: string; slug: string; title: string; theme_key: string;
   status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDED' | 'MAINTENANCE';
   start_at: Date | null; end_at_exclusive: Date | null; current_terms_version: string | null;
-  reward_mode: 'GUARANTEED' | 'ALLOW_NO_REWARD' | null; redistribution: 'RENORMALIZE' | null;
+  reward_mode: 'GUARANTEED' | 'ALLOW_NO_REWARD' | null; redistribution: 'RENORMALIZE' | 'TO_NO_REWARD' | null;
   no_reward_weight: number | null; config: unknown; config_version: number;
   approved_at: Date | null; approved_by: string | null; db_now: Date;
 }
@@ -67,6 +67,8 @@ export async function publicCampaignView(slug: string): Promise<PublicCampaign |
     timezone: cfg.timezone ?? 'Asia/Bangkok', themeKey: theme.key, termsVersion: c.current_terms_version,
     copy: cfg.copy ?? {}, brandLogo: cfg.brandLogo ?? null, giftCount: cfg.giftCount ?? theme.giftCount,
     rewardsOverview: rewards.rows.map((r) => ({ name: r.name, displayValue: r.display_value })),
-    mock: cfg.mock === true,
+    mock: cfg.mock === true, verifyBy: cfg.verifyBy ?? 'BRAND_ID', claimViaCs: cfg.claimViaCs !== false,
+    // A mock campaign's placeholder link is never offered as a real link; a confirmed one is.
+    contactUrl: cfg.csUrl && (cfg.mock !== true || cfg.csUrlConfirmed === true) ? cfg.csUrl : null,
   };
 }

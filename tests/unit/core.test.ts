@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cleanBrandId, maskBrandId, maskMobile, normalizeMobile } from '@/lib/phone';
 import { csvCell, neutralizeFormula, parseCsv, toCsv } from '@/lib/csv';
 import { formatPeriod, msg } from '@/lib/messages';
+import { pickStable } from '@/lib/messages';
 import { buildPool, effectiveOdds, pickByRoll, totalWeight, type PoolReward } from '@/server/rewards/pool';
 import { can, permissionsOf, ROLES } from '@/server/auth/permissions';
 import { evaluateReadiness, type ReadinessInput } from '@/server/settings/readiness';
@@ -100,7 +101,7 @@ describe('weighted pool (T08, T09)', () => {
   });
   it('renormalises odds over the remaining rewards when one is locked or out of stock', () => {
     const odds = effectiveOdds([R('a', 60, 1), R('b', 30, 0), R('c', 10, 1)], null);
-    expect(odds.byReward).toEqual({ a: 85.71, b: 0, c: 14.29 });
+    expect(odds.byReward).toEqual({ a: 85.7143, b: 0, c: 14.2857 });
     expect(effectiveOdds([R('a', 50, 1)], 50)).toEqual({ byReward: { a: 50 }, noReward: 50 });
     expect(effectiveOdds([R('a', 50, 0)], 50)).toEqual({ byReward: { a: 0 }, noReward: 0 });
   });
@@ -237,5 +238,40 @@ describe('import parsing & validation (T21, T22, T24)', () => {
     await expect(parseFile('evil.exe', Buffer.from('x'), 10)).rejects.toThrow();
     await expect(parseFile('a.csv', Buffer.from('Brand ID,Mobile\n1,0812345678\n2,0812345679\n3,0812345670\n'), 2)).rejects.toThrow();
     await expect(parseFile('fake.xlsx', Buffer.from('this is not a zip'), 10)).rejects.toThrow();
+  });
+});
+
+describe('TO_NO_REWARD redistribution (marketing brief: absolute win rates)', () => {
+  const R = (id: string, weight: number, stockRemaining: number, over: Partial<PoolReward> = {}): PoolReward => ({ id, weight, stockRemaining, locked: false, active: true, ...over });
+  it('moves the weight of prizes that cannot be drawn right now to no-reward, keeping the total constant', () => {
+    const rewards = [R('grand', 1, 1, { available: false }), R('gone', 3, 0), R('small', 350, 350), R('off', 500, 10, { active: false })];
+    expect(buildPool(rewards, 6510, 'TO_NO_REWARD')).toEqual([{ rewardId: 'small', weight: 350 }, { rewardId: null, weight: 6514 }]);
+    // default policy unchanged: they simply leave the pool
+    expect(buildPool(rewards, 6510)).toEqual([{ rewardId: 'small', weight: 350 }, { rewardId: null, weight: 6510 }]);
+  });
+  it('brief table: 490 prize weights + 6,510 = 7,000 gives the briefed rates', () => {
+    const tiers: [string, number][] = [['100000', 1], ['20000', 1], ['10000', 3], ['5000', 5], ['1000', 10], ['500', 20], ['200', 100], ['100', 350]];
+    const odds = effectiveOdds(tiers.map(([id, w]) => R(id, w, w)), 6510, 'TO_NO_REWARD');
+    expect(odds.byReward).toEqual({ '100000': 0.0143, '20000': 0.0143, '10000': 0.0429, '5000': 0.0714, '1000': 0.1429, '500': 0.2857, '200': 1.4286, '100': 5 });
+    expect(odds.noReward).toBe(93);
+  });
+  it('when no prize can go out right now the draw is "no prize" (22 Dec review); with no prize configured at all the pool is empty', () => {
+    expect(buildPool([R('a', 5, 5, { available: false })], 10, 'TO_NO_REWARD')).toEqual([{ rewardId: null, weight: 15 }]);
+    expect(buildPool([R('a', 5, 0)], 10, 'TO_NO_REWARD')).toEqual([{ rewardId: null, weight: 15 }]); // all stock gone
+    expect(buildPool([R('a', 5, 5, { active: false })], 10, 'TO_NO_REWARD')).toEqual([]); // set-up error, not a result
+    expect(buildPool([], 10, 'TO_NO_REWARD')).toEqual([]);
+    expect(buildPool([R('a', 5, 0)], 10)).toEqual([]); // RENORMALIZE keeps the original rule
+    expect(() => buildPool([R('a', 5, 5)], null, 'TO_NO_REWARD')).toThrow();
+  });
+});
+
+describe('pickStable', () => {
+  it('always returns the same line for the same reference and only lines from the list', () => {
+    const list = ['a', 'b', 'c', 'd'];
+    const seen = new Set<string>();
+    for (let i = 0; i < 200; i++) { const ref = `N8SS-${i}`; const x = pickStable(list, ref); expect(pickStable(list, ref)).toBe(x); seen.add(x!); }
+    expect([...seen].sort()).toEqual(list);
+    expect(pickStable([], 'x')).toBeNull();
+    expect(pickStable(null, 'x')).toBeNull();
   });
 });

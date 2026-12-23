@@ -111,11 +111,12 @@ function CustomerDrawer({ id, canAdjust, onClose, onChanged }: { id: string; can
 }
 
 /* ───────────────────────── Import wizard ───────────────────────── */
-interface Inspect { needsMapping: true; files: { filename: string; headers: string[]; rowCount: number }[]; commonHeaders: string[]; suggested: { brandId?: string; mobile?: string; chances?: string } }
-interface Preview { needsMapping: false; alreadyImported: boolean; batchId: string; previewVersion: number; stats: Record<string, number>; files: { filename: string; rowCount: number }[]; mapping: { brandId: string; mobile: string; chances: string | null } }
+interface Inspect { needsMapping: true; files: { filename: string; headers: string[]; rowCount: number }[]; commonHeaders: string[]; suggested: { brandId?: string; mobile?: string; chances?: string; nickname?: string } }
+interface Preview { needsMapping: false; alreadyImported: boolean; batchId: string; previewVersion: number; stats: Record<string, number>; files: { filename: string; rowCount: number }[]; mapping: { brandId: string; mobile: string; chances: string | null; nickname?: string | null } }
 interface Row { seq: number; fileIndex: number; rowNo: number; brandId: string | null; mobileRaw: string | null; chances: number | null; chancesRaw: string | null; status: string; reasons: string[] }
 
 const REASONS: Record<string, string> = {
+  MISSING_NICKNAME: 'ไม่มี N8 Nickname', NICKNAME_INVALID: 'N8 Nickname ไม่ถูกต้อง', NICKNAME_NOT_TEXT: 'N8 Nickname ต้องเป็นเซลล์ข้อความ', NICKNAME_DIFFERS_EXISTING: 'N8 Nickname ไม่ตรงกับที่บันทึกไว้เดิม',
   MISSING_BRAND_ID: 'ไม่มี Brand ID', MISSING_MOBILE: 'ไม่มีเบอร์มือถือ', FORMULA_CELL: 'ไม่รับเซลล์ที่เป็นสูตรหรือคล้ายสูตร', ID_NUMERIC_CELL: 'Brand ID ถูกเก็บเป็นตัวเลขใน Excel — เลข 0 นำหน้าอาจหาย กรุณาแก้ไฟล์ต้นทางให้เป็นข้อความ',
   ID_SCIENTIFIC_NOTATION: 'Brand ID อยู่ในรูปเลขยกกำลัง — ค่าเดิมสูญหาย', ID_INVALID: 'Brand ID ไม่ถูกต้อง', MOBILE_NUMERIC_CELL: 'เบอร์มือถือถูกเก็บเป็นตัวเลข — เลข 0 นำหน้าหาย กรุณาแก้ไฟล์ต้นทางให้เป็นข้อความ', MOBILE_INVALID: 'ไม่ใช่เบอร์มือถือไทยที่ถูกต้อง',
   CHANCES_MISSING_NO_DEFAULT: 'ไม่มีจำนวนสิทธิ์ และยังไม่ได้ตั้งค่าเริ่มต้นที่อนุมัติ', CHANCES_INVALID: 'จำนวนสิทธิ์ต้องเป็นจำนวนเต็ม', CHANCES_OUT_OF_RANGE: 'จำนวนสิทธิ์อยู่นอกช่วงที่อนุญาต',
@@ -127,7 +128,7 @@ function ImportWizard({ onDone }: { onDone: () => void }) {
   const { base } = useAdmin();
   const [files, setFiles] = useState<File[]>([]);
   const [inspect, setInspect] = useState<Inspect | null>(null);
-  const [mapping, setMapping] = useState<{ brandId: string; mobile: string; chances: string }>({ brandId: '', mobile: '', chances: '' });
+  const [mapping, setMapping] = useState<{ brandId: string; mobile: string; chances: string; nickname: string }>({ brandId: '', mobile: '', chances: '', nickname: '' });
   const [preview, setPreview] = useState<Preview | null>(null);
   const [rowFilter, setRowFilter] = useState('NEW');
   const [result, setResult] = useState<{ stats: Record<string, number> } | null>(null);
@@ -140,12 +141,12 @@ function ImportWizard({ onDone }: { onDone: () => void }) {
     try {
       const form = new FormData();
       for (const f of files) form.append('files', f, f.name);
-      if (withMapping) form.append('mapping', JSON.stringify({ brandId: mapping.brandId, mobile: mapping.mobile, chances: mapping.chances || null }));
+      if (withMapping) form.append('mapping', JSON.stringify({ brandId: mapping.brandId, mobile: mapping.mobile, chances: mapping.chances || null, nickname: mapping.nickname || null }));
       const out = await api<Inspect | Preview>(`${base}/imports/preview`, { method: 'POST', form });
       if (out.needsMapping) {
         setInspect(out); setPreview(null);
-        setMapping({ brandId: out.suggested.brandId ?? '', mobile: out.suggested.mobile ?? '', chances: out.suggested.chances ?? '' });
-      } else { setPreview(out); setInspect(null); setMapping({ brandId: out.mapping.brandId, mobile: out.mapping.mobile, chances: out.mapping.chances ?? '' }); }
+        setMapping({ brandId: out.suggested.brandId ?? '', mobile: out.suggested.mobile ?? '', chances: out.suggested.chances ?? '', nickname: out.suggested.nickname ?? '' });
+      } else { setPreview(out); setInspect(null); setMapping({ brandId: out.mapping.brandId, mobile: out.mapping.mobile, chances: out.mapping.chances ?? '', nickname: out.mapping.nickname ?? '' }); }
     } catch (e) { setError(errText(e)); } finally { setBusy(false); }
   }
   async function commit() {
@@ -170,10 +171,10 @@ function ImportWizard({ onDone }: { onDone: () => void }) {
           <h2>2. จับคู่คอลัมน์</h2>
           <p className="ad-muted">หัวคอลัมน์ที่พบในทุกไฟล์: {inspect.commonHeaders.join(', ') || 'ไม่มี'}</p>
           <div className="ad-form">
-            {([['brandId', 'คอลัมน์ Brand ID (จำเป็น)'], ['mobile', 'คอลัมน์เบอร์มือถือที่ลงทะเบียน (จำเป็น)'], ['chances', 'คอลัมน์จำนวนสิทธิ์ (ไม่บังคับ)']] as const).map(([k, label]) => (
+            {([['brandId', 'คอลัมน์ Brand ID (จำเป็น)'], ['mobile', 'คอลัมน์เบอร์มือถือที่ลงทะเบียน (จำเป็น)'], ['chances', 'คอลัมน์จำนวนสิทธิ์ (ไม่บังคับ)'], ['nickname', 'คอลัมน์ N8 Nickname (จำเป็นเมื่อแคมเปญยืนยันตัวตนด้วย Nickname)']] as const).map(([k, label]) => (
               <label className="f" key={k}>{label}
                 <select value={mapping[k]} onChange={(e) => setMapping((m) => ({ ...m, [k]: e.target.value }))}>
-                  <option value="">{k === 'chances' ? '— ไม่มีในไฟล์ (ใช้ค่าเริ่มต้นที่อนุมัติ) —' : '— เลือก —'}</option>
+                  <option value="">{k === 'chances' ? '— ไม่มีในไฟล์ (ใช้ค่าเริ่มต้นที่อนุมัติ) —' : k === 'nickname' ? '— ไม่มีในไฟล์ —' : '— เลือก —'}</option>
                   {inspect.commonHeaders.map((h) => <option key={h} value={h}>{h}</option>)}
                 </select>
               </label>
@@ -187,7 +188,7 @@ function ImportWizard({ onDone }: { onDone: () => void }) {
         <>
           <h2>3. ตรวจสอบผลก่อนนำเข้า</h2>
           {preview.alreadyImported ? <Alert kind="warn">ไฟล์ชุดนี้ถูกนำเข้าไปแล้ว ระบบจะไม่เพิ่มข้อมูลซ้ำ</Alert> : null}
-          <p className="ad-muted">การจับคู่: Brand ID ← “{preview.mapping.brandId}”, เบอร์มือถือ ← “{preview.mapping.mobile}”, จำนวนสิทธิ์ ← {preview.mapping.chances ? `“${preview.mapping.chances}”` : 'ค่าเริ่มต้นที่อนุมัติ'} ไฟล์: {preview.files.map((f) => `${f.filename} (${f.rowCount} แถว)`).join(', ')}</p>
+          <p className="ad-muted">การจับคู่: Brand ID ← “{preview.mapping.brandId}”, เบอร์มือถือ ← “{preview.mapping.mobile}”, จำนวนสิทธิ์ ← {preview.mapping.chances ? `“${preview.mapping.chances}”` : 'ค่าเริ่มต้นที่อนุมัติ'}{preview.mapping.nickname ? `, N8 Nickname ← “${preview.mapping.nickname}”` : ''} ไฟล์: {preview.files.map((f) => `${f.filename} (${f.rowCount} แถว)`).join(', ')}</p>
           <div className="ad-grid">
             {result ? stat('IMPORTED', 'นำเข้าแล้ว') : stat('NEW', 'ถูกต้อง — จะถูกเพิ่ม')}
             {stat('UNCHANGED', 'มีอยู่แล้ว (ไม่เปลี่ยนแปลง)')}{stat('DUPLICATE', 'ซ้ำในไฟล์')}{stat('INVALID', 'ไม่ถูกต้อง')}{stat('CONFLICT', 'ขัดแย้ง — ต้องตรวจสอบ')}

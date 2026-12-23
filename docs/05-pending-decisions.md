@@ -52,3 +52,69 @@ Points that need an explicit answer because the source does not settle them:
   whether to commission them before launch.
 - **Green usage.** Green is used for the chances pill, the "open next box" button, green gift boxes and the desktop
   surround. Confirm against brand guidelines.
+
+## Added 20 Dec 2026 (Secret Santa "A4 Champagne Terrace" asset pack) — need owner confirmation
+
+- **Number of gift boxes.** The approved A4 mock-up shows three boxes on the selection screen. The theme manifest
+  and the settings schema require 5–7 (currently 6), so six boxes stand on the terrace in two rows. Confirm 6, or
+  approve lowering the minimum to 3.
+- **Campaign name.** The mock campaign is now titled "Secret Santa" with the small line "Christmas Rewards"
+  (`copy.eyebrow`, editable in Admin → Settings). Both are mock values until the real name is approved.
+- **Landing facts.** The mock-up has only the button and the terms link under the gifts. The period and the reward
+  summary are kept as two small lines under the button. Confirm keeping them or moving them to the terms screen.
+- **Second way to reveal.** The mock-up has a button under the mystery coupon. It runs the same idempotent reveal
+  as tapping the coupon. Confirm that a button is acceptable next to the "tap the coupon" interaction.
+- **Opening sequence.** The mock-up shows the lid hovering over the box. The existing 4 s sequence is kept (lid
+  lifts away, sealed coupon rises), now with the supplied light burst. Confirm.
+- **Brand logo.** The header has no bar any more, so a logo must be legible on a light sky. Supply a dark logo.
+- **Superseded.** The red/green/gold V4 palette, `IMAGE_GENERATION_REQUESTS_V4.md` and the earlier "green usage"
+  question no longer apply to this theme.
+
+## Added 20 Dec 2026 (marketing brief "N8TH Secret Santa") — need owner confirmation
+
+Implemented as the MOCK campaign `n8th-secret-santa` (docs/20-n8th-secret-santa-brief.md). Production activation
+stays blocked by `mock: true` until these are approved.
+
+- **Conflict with the handover rule "No nickname".** The brief verifies by phone + N8 Nickname (case-sensitive).
+  Implemented as a per-campaign setting (`verifyBy: NICKNAME`); the default for every other campaign is still
+  Brand ID + phone. Confirm that the nickname is the approved second factor (it is low assurance, see D09).
+- **Headline "กว่า 1,000,000฿".** The same brief sets the prize budget at 250,000 baht and says the total is not
+  told to customers. Confirm what the 1,000,000 figure refers to before it is shown publicly; it is a separate
+  copy field (`copy.headline`) and can be removed without touching anything else.
+- **Collection sheet (brief p.6).** The Google Sheet is readable by anyone with the link. Writing member phone
+  numbers into it automatically needs (a) a decision that this is acceptable, (b) restricted sharing, (c) a
+  service account. Until then: Admin export in the sheet's five columns.
+- **Error messages.** "Mismatch" and "not found" are shown as one combined message so the form cannot be used to
+  look up members. Confirm.
+- **"Already took part".** The message is shown together with the earlier result. Confirm, or decide that the
+  result must not be shown again.
+- **Release days and "spread every day".** Proposed reading: release day = first day the prize can be drawn, it
+  stays available afterwards; 10,000 and 5,000 tiers at most one per day; daily caps 2 / 3 / 15 / 50 for the
+  1,000 / 500 / 200 / 100 tiers. Confirm or give the intended numbers.
+- **Guaranteed prizes.** With per-draw rates a top prize may never be given (see docs/20). Decide whether that is
+  acceptable or a guaranteed-release rule is wanted.
+- **All prizes gone.** The draw then stops and the member keeps the chance (handover rule "no eligible pool = no
+  deduction"). Decide whether such members should instead get "no prize".
+- **Step order and button label.** Terms → verify → gifts is kept; the briefed terms button "ไปหน้าสุ่มของขวัญ"
+  leads to verification. Confirm the label or the order.
+- **"กล่องของขวัญแดงเขียว"** in the brief versus the approved A4 cream / cognac art. A4 art kept. Confirm.
+- **Missing from the brief:** privacy notice, retention, brand logo, the member-list file layout (assumed
+  columns: Brand ID, Phone no., Nick name N8), what happens when a member's nickname changes (currently sent to
+  conflict review, never overwritten).
+- **Internal demo (port 3200)** still shows the generic mock campaign, not the N8 wording.
+
+## Added 22 Dec 2026 (marketing review of the N8TH Secret Santa build) — answers and what is still open
+
+Full list: docs/21-marketing-review-22dec.md. Answered by marketing and implemented (still MOCK): dates 24 Dec –
+1 Jan; nickname + phone confirmed; cream A4 art confirmed; terms → verify → gifts order confirmed; daily limits
+agreed; contact link https://lin.ee/rvBRB9Q; headline budget 250K; one combined "not found" message with contact
+and conditions buttons; earlier result shown again with "already took part".
+
+- **Changed handover rule.** "No eligible pool = no deduction" no longer applies to `TO_NO_REWARD` campaigns:
+  when a prize is configured but none can go out, the draw gives "no prize" and uses the chance (marketing: prizes
+  must last to the last day; refusal lines supplied). Owner sign-off wanted because it overrides a hard constraint.
+- **Public sheet with phone numbers.** Marketing: no need to restrict. Needs confirmation from the owner of
+  customer-data policy. Nothing is sent until `SHEET_WEBHOOK_URL` / `SHEET_WEBHOOK_SECRET` are set.
+- **250,000฿ on the first screen** versus "the total is not told to customers" in the brief table. Confirm.
+- **Condition 01 dates**, **privacy sentence**, **music track**, **darker logo**, **guaranteed big prize**: see
+  docs/21 "Still open".

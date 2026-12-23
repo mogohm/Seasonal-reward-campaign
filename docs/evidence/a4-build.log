@@ -1,0 +1,72 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.mjs took 18ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 654ms
+  Running TypeScript ...
+  Finished TypeScript in 1872ms ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/7) ...
+  Generating static pages using 15 workers (1/7) 
+  Generating static pages using 15 workers (3/7) 
+  Generating static pages using 15 workers (5/7) 
+✓ Generating static pages using 15 workers (7/7) in 130ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /admin
+├ ƒ /admin/access
+├ ƒ /admin/customers
+├ ƒ /admin/login
+├ ƒ /admin/rewards
+├ ƒ /admin/settings
+├ ƒ /admin/winners
+├ ƒ /api/health
+├ ƒ /api/v1/admin/auth/login
+├ ƒ /api/v1/admin/auth/logout
+├ ƒ /api/v1/admin/auth/me
+├ ƒ /api/v1/admin/campaigns
+├ ƒ /api/v1/admin/campaigns/[id]/access
+├ ƒ /api/v1/admin/campaigns/[id]/audit
+├ ƒ /api/v1/admin/campaigns/[id]/customers
+├ ƒ /api/v1/admin/campaigns/[id]/customers/[customerId]
+├ ƒ /api/v1/admin/campaigns/[id]/dashboard
+├ ƒ /api/v1/admin/campaigns/[id]/eligibilities/[customerId]
+├ ƒ /api/v1/admin/campaigns/[id]/imports
+├ ƒ /api/v1/admin/campaigns/[id]/imports/[batch]/commit
+├ ƒ /api/v1/admin/campaigns/[id]/imports/[batch]/errors
+├ ƒ /api/v1/admin/campaigns/[id]/imports/[batch]/rows
+├ ƒ /api/v1/admin/campaigns/[id]/imports/preview
+├ ƒ /api/v1/admin/campaigns/[id]/rewards
+├ ƒ /api/v1/admin/campaigns/[id]/rewards/[rewardId]
+├ ƒ /api/v1/admin/campaigns/[id]/settings
+├ ƒ /api/v1/admin/campaigns/[id]/settings/terms
+├ ƒ /api/v1/admin/campaigns/[id]/winners
+├ ƒ /api/v1/admin/campaigns/[id]/winners/[reference]
+├ ƒ /api/v1/admin/campaigns/[id]/winners/[reference]/claim
+├ ƒ /api/v1/admin/campaigns/[id]/winners/export
+├ ƒ /api/v1/campaigns/[slug]
+├ ƒ /api/v1/campaigns/[slug]/draw
+├ ƒ /api/v1/campaigns/[slug]/logout
+├ ƒ /api/v1/campaigns/[slug]/me
+├ ƒ /api/v1/campaigns/[slug]/results
+├ ƒ /api/v1/campaigns/[slug]/results/[reference]
+├ ƒ /api/v1/campaigns/[slug]/results/[reference]/acknowledge
+├ ƒ /api/v1/campaigns/[slug]/results/[reference]/reveal
+├ ƒ /api/v1/campaigns/[slug]/terms
+├ ƒ /api/v1/campaigns/[slug]/verify
+├ ƒ /c/[slug]
+├ ƒ /c/[slug]/coupon
+├ ƒ /c/[slug]/gifts
+├ ƒ /c/[slug]/opening
+├ ƒ /c/[slug]/result
+├ ƒ /c/[slug]/terms
+└ ƒ /c/[slug]/verify
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

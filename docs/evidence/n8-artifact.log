@@ -1,0 +1,3 @@
+scanned 1022 files
+production routes: 51, demo routes: 6 (/_global-error, /_not-found, /api/demo/health, /api/demo/login, /api/demo/logout, /)
+ARTIFACT CHECK PASSED: no demo code/routes in production artifact, no database code/production routes in demo artifact, no local secret values in either.

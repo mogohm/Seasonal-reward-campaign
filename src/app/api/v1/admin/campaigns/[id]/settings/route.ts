@@ -14,7 +14,7 @@ const Body = z.object({
   expectedVersion: z.number().int().min(1), reason,
   changes: z.object({
     title: z.string().trim().min(1).max(120), themeKey: z.string().min(1).max(64), startAt: iso, endAtExclusive: iso,
-    rewardMode: z.enum(['GUARANTEED', 'ALLOW_NO_REWARD']).nullable(), redistribution: z.enum(['RENORMALIZE']).nullable(),
+    rewardMode: z.enum(['GUARANTEED', 'ALLOW_NO_REWARD']).nullable(), redistribution: z.enum(['RENORMALIZE', 'TO_NO_REWARD']).nullable(),
     noRewardWeight: z.number().int().min(1).max(1_000_000).nullable(), currentTermsVersion: z.string().min(1).max(64).nullable(),
     status: z.enum(['DRAFT', 'ACTIVE', 'PAUSED', 'ENDED', 'MAINTENANCE']), config: z.record(z.string(), z.unknown()),
   }).partial().strict(),

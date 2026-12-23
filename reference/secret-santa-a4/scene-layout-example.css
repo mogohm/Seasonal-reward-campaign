@@ -1,0 +1,48 @@
+/* A4 production layering example. Adapt selectors to existing app. */
+:root{
+  --ss-cream: #f7ecdc;
+  --ss-ink: #3c2117;
+  --ss-forest: #203b27;
+  --ss-gold: #d5aa64;
+  --ss-cognac: #965120;
+  --ss-cta: #8f4517;
+}
+.ss-stage {
+  position: relative; isolation: isolate; min-height: 100svh;
+  aspect-ratio: 390 / 844; width: 100%; max-width: 540px; margin-inline: auto;
+  overflow: hidden; background-color: var(--ss-cream);
+  background-position:center bottom; background-size:cover; background-repeat:no-repeat;
+  color: var(--ss-ink); font-family: Kanit, "Noto Sans Thai", sans-serif;
+}
+.ss-stage[data-screen="landing"]{background-image:url("public/themes/christmas-v4/landing-scene-mobile.webp")}
+.ss-stage[data-screen="terms"],.ss-stage[data-screen="verify"],.ss-stage[data-screen="result"]{background-image:url("public/themes/christmas-v4/festive-background-mobile.webp")}
+.ss-stage[data-screen="select"]{background-image:url("public/themes/christmas-v4/gift-selection-scene-mobile.webp")}
+.ss-stage[data-screen="opening"],.ss-stage[data-screen="mystery"]{background-image:url("public/themes/christmas-v4/opening-scene-mobile.webp")}
+@media (min-width: 768px){
+  .ss-stage[data-screen="landing"]{background-image:url("public/themes/christmas-v4/landing-scene.webp")}
+  .ss-stage[data-screen="terms"],.ss-stage[data-screen="verify"],.ss-stage[data-screen="result"]{background-image:url("public/themes/christmas-v4/festive-background.webp")}
+  .ss-stage[data-screen="select"]{background-image:url("public/themes/christmas-v4/gift-selection-scene.webp")}
+  .ss-stage[data-screen="opening"],.ss-stage[data-screen="mystery"]{background-image:url("public/themes/christmas-v4/opening-scene.webp")}
+}
+/* Do not render legacy tree, gift, garland, snow-floor layers on the integrated landing. 
+   Do not render legacy tree, garland and snow-floor on selection. 
+   GIFTS remain independent actionable elements on screen 04. */
+.ss-hero-copy{position:absolute; top:5%; left:5%; width:90%; text-align:center;}
+.ss-action-area{position:absolute; bottom:3%; left:8%; width:84%;text-align:center;}
+.ss-gift {
+  position:absolute; padding:0; border:0; background:none;
+  display:block; line-height:0; cursor:pointer; z-index:3;
+}
+.ss-gift img{display:block;width:100%;height:auto;position:relative;z-index:2}
+.ss-gift::before {
+  content:"";position:absolute;z-index:1;left:12%;right:12%;bottom:3%;height:12%;
+  border-radius:50%;background:rgba(65,42,25,.26);filter:blur(5px);
+}
+.ss-gift[data-colour="red"]{width:31%;left:6.7%;bottom:17%}
+.ss-gift[data-colour="green"]{width:31%;right:6.7%;bottom:17%}
+.ss-gift[data-colour="ivory"]{width:35%;left:32.5%;bottom:14%;z-index:4}
+.ss-gift:focus-visible{outline:2px solid #bb8843;outline-offset:4px;border-radius:8px}
+.ss-gift[aria-pressed="true"] img{filter:drop-shadow(0 0 5px #f4c76b)}
+.ss-ticket {background: url("public/themes/christmas-v4/coupon-frame.webp") center / 100% 100% no-repeat;}
+/* Background positions and gift percentages are tuned for 390x844.
+   Re-evaluate in production for other aspect ratios; do not stretch images. */

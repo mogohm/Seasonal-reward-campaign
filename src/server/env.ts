@@ -48,5 +48,19 @@ export const env = {
   get importMaxFiles(): number { return int('IMPORT_MAX_FILES', 10); },
   get importMaxRows(): number { return int('IMPORT_MAX_ROWS', 20000); },
   get importPreviewTtlMin(): number { return int('IMPORT_PREVIEW_TTL_MIN', 60); },
+  /**
+   * Marketing collection sheet (optional). Null = nothing is ever sent. The address must be a Google Apps Script
+   * web app over https, so a typo can never post member data to some other host.
+   */
+  get sheetWebhook(): { url: string; secret: string } | null {
+    const url = process.env.SHEET_WEBHOOK_URL ?? '';
+    const secret = process.env.SHEET_WEBHOOK_SECRET ?? '';
+    if (!url && !secret) return null;
+    let host = '';
+    try { const u = new URL(url); host = u.protocol === 'https:' ? u.hostname : ''; } catch { /* invalid */ }
+    if (host !== 'script.google.com') throw new Error('SHEET_WEBHOOK_URL must be an https://script.google.com/... web app address');
+    if (secret.length < 24) throw new Error('SHEET_WEBHOOK_SECRET must be set to at least 24 characters');
+    return { url, secret };
+  },
   get dbPoolMax(): number { return int('DB_POOL_MAX', 10); },
 };

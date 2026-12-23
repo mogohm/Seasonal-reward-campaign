@@ -1,0 +1,27 @@
+﻿Filename,Width px,Height px,Background,Dev spec (required),Size bytes,Source / notes
+bow-red.webp,1024,666,transparent,Yes,175248,Retained matching champagne-gold animation/coupon asset
+coupon-back.webp,1280,800,transparent,Yes,258158,Retained matching champagne-gold animation/coupon asset
+coupon-frame.webp,1280,680,transparent,Yes,100720,Retained matching champagne-gold animation/coupon asset
+festive-background-mobile.webp,1080,1920,opaque,Yes,94914,New A4 production scene; no text
+festive-background.webp,1600,2400,opaque,Yes,154290,New A4 production scene; no text
+garland.webp,2400,256,transparent,Yes,218860,New A4 transparent element
+gift-green-body.webp,1136,928,transparent,Yes,116240,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-green-closed.webp,1106,1164,transparent,Yes,230594,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-green-lid.webp,1236,888,transparent,Yes,155068,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-ivory-body.webp,1136,928,transparent,Yes,131416,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-ivory-closed.webp,1106,1164,transparent,Yes,266458,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-ivory-lid.webp,1236,888,transparent,Yes,165502,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-red-body.webp,1136,928,transparent,Yes,130304,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-red-closed.webp,1106,1164,transparent,Yes,226944,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-red-lid.webp,1236,888,transparent,Yes,163386,Retained matching three-color sprite set; aligned perspective and lid/body sizes
+gift-selection-scene-mobile.webp,1080,1920,opaque,No (A4 layout support),306248,New A4 production scene; no text
+gift-selection-scene.webp,1600,2400,opaque,No (A4 layout support),459686,New A4 production scene; no text
+landing-scene-mobile.webp,1080,1920,opaque,No (A4 layout support),321550,New A4 production scene; no text
+landing-scene.webp,1600,2400,opaque,No (A4 layout support),489590,New A4 production scene; no text
+mystery-coupon.webp,1280,800,transparent,Yes,156558,Retained matching champagne-gold animation/coupon asset
+opening-scene-mobile.webp,1080,1920,opaque,No (A4 layout support),86964,New A4 production scene; no text
+opening-scene.webp,1600,2400,opaque,No (A4 layout support),143092,New A4 production scene; no text
+reveal-glow.webp,1280,1280,transparent,No (A4 layout support),430426,Retained matching champagne-gold animation/coupon asset
+snow-contact.webp,1600,160,transparent,No (A4 layout support),66634,Optional snow edge overlay; use sparingly
+snow-floor.webp,1600,650,opaque,Yes,159604,New A4 snowy palace terrace foreground
+tree.webp,1234,1320,transparent,Yes,345106,New A4 transparent element

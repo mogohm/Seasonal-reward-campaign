@@ -1,5 +1,5 @@
 import { DECISION_IDS, type CampaignConfig } from './config';
-import { isEligibleReward, type PoolReward } from '../rewards/pool';
+import { isConfiguredReward, type PoolReward } from '../rewards/pool';
 import { hasTheme } from '@/themes/registry';
 
 export interface ReadinessInput {
@@ -31,11 +31,12 @@ export function evaluateReadiness(i: ReadinessInput): ReadinessReport {
   add('timezone', 'Timezone Asia/Bangkok', (c.timezone ?? 'Asia/Bangkok') === 'Asia/Bangkok');
   add('brandLogo', 'Approved brand logo', filled(c.brandLogo) && !(i.appEnv === 'production' && /placeholder/i.test(c.brandLogo ?? '')),
     /placeholder/i.test(c.brandLogo ?? '') ? 'placeholder logo — not allowed in production' : undefined);
-  add('copy', 'Approved landing copy', filled(c.copy?.tagline) && filled(c.copy?.couponOverview));
+  // A campaign that shows no coupon line on its first screen (N8 review, 22 Dec 2026) must have a headline instead.
+  add('copy', 'Approved landing copy', filled(c.copy?.tagline) && (filled(c.copy?.couponOverview) || filled(c.copy?.headline)));
   add('defaultChances', 'Chances per person (D01)', c.defaultChances !== null && c.defaultChances !== undefined);
   add('rewardMode', 'Reward mode (D02)', i.rewardMode === 'GUARANTEED' || (i.rewardMode === 'ALLOW_NO_REWARD' && (i.noRewardWeight ?? 0) > 0));
-  add('redistribution', 'Redistribution policy (D04)', i.redistribution === 'RENORMALIZE');
-  add('rewardConfig', 'Approved reward configuration with at least one drawable reward (D03)', i.rewards.some(isEligibleReward) && filled(c.rewardConfigApproval));
+  add('redistribution', 'Redistribution policy (D04)', i.redistribution === 'RENORMALIZE' || (i.redistribution === 'TO_NO_REWARD' && i.rewardMode === 'ALLOW_NO_REWARD'));
+  add('rewardConfig', 'Approved reward configuration with at least one drawable reward (D03)', i.rewards.some(isConfiguredReward) && i.rewards.some((r) => isConfiguredReward(r) && r.stockRemaining > 0) && filled(c.rewardConfigApproval));
   add('termsVersion', 'Published terms version', filled(i.termsVersion) && filled(i.termsText));
   add('privacyNotice', 'Privacy notice', filled(i.privacyText));
   add('csUrl', 'Official CS URL (D08)', filled(c.csUrl));

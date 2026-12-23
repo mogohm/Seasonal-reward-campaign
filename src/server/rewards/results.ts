@@ -12,8 +12,8 @@ export async function ownerBundle(slug: string, reference?: string): Promise<Res
   const db = pool();
   const c = await requirePublicCampaign(db, slug);
   const s = await requireVerified(c.id);
-  const o = await db.query<{ brand_id: string; normalized_mobile: string; remaining: number }>(
-    `SELECT cu.brand_id, cu.normalized_mobile, GREATEST(e.total_chances - e.used_chances, 0) AS remaining
+  const o = await db.query<{ brand_id: string; normalized_mobile: string; nickname: string | null; remaining: number }>(
+    `SELECT cu.brand_id, cu.normalized_mobile, cu.nickname, GREATEST(e.total_chances - e.used_chances, 0) AS remaining
      FROM customers cu JOIN eligibilities e ON e.customer_id = cu.id AND e.campaign_id = $1 WHERE cu.id = $2`, [c.id, s.customerId]);
   const owner = o.rows[0];
   if (!owner) throw fail(401, 'SESSION_EXPIRED');
@@ -26,5 +26,5 @@ export async function ownerBundle(slug: string, reference?: string): Promise<Res
   } else {
     ({ results, sealed } = await ownResults(db, c.id, s.customerId));
   }
-  return { owner: { brandId: owner.brand_id, mobile: owner.normalized_mobile }, results, sealed, csUrl: parseConfig(c.config).csUrl ?? null, remaining: owner.remaining };
+  return { owner: { brandId: owner.brand_id, mobile: owner.normalized_mobile, nickname: owner.nickname ?? null }, results, sealed, csUrl: parseConfig(c.config).csUrl ?? null, remaining: owner.remaining };
 }

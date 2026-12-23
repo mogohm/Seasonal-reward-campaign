@@ -11,6 +11,7 @@ const Body = z.object({
     imagePath: z.string().max(200).nullable(), tier: z.string().trim().max(40).nullable(),
     weight: z.number().int().min(0).max(1_000_000), stockTotal: z.number().int().min(0).max(10_000_000),
     locked: z.boolean(), active: z.boolean(), visible: z.boolean(),
+    availableFrom: z.iso.datetime({ offset: true }).nullable(), availableUntil: z.iso.datetime({ offset: true }).nullable(), dailyCap: z.number().int().min(1).max(10_000_000).nullable(),
   }).partial().strict(),
 }).strict();
 export const PATCH = handler(async (req, { params, requestId }) => {

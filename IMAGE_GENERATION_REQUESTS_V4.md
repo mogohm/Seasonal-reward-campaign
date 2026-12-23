@@ -1,5 +1,8 @@
 # Image generation requests — Christmas Festive V4
 
+> Superseded on 20 Dec 2026: the "Secret Santa A4 Champagne Terrace" asset pack supplied every file listed here
+> (see `docs/19-secret-santa-a4.md`). Kept for the sizes and file names only.
+
 No image-generation tool was available when V4 was built. The site currently uses art re-graded from the
 photoreal V2 masters plus vector coupons (see `docs/15-festive-v4-design.md`). The requests below are for
 purpose-made replacements. Save each file under `public/themes/christmas-v4/` with the given name; the layout

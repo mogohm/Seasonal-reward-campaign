@@ -1,0 +1,5 @@
+[e2e] production target :3100, demo target :3200, postgres :58460
+recorded docs/video/customer-flow-mobile-390x844.webm
+recorded docs/video/customer-flow-desktop-1440x900.webm
+recorded docs/video/customer-flow-returning-mobile-390x844.webm
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.

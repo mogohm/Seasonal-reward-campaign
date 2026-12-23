@@ -309,13 +309,15 @@ for (const v of VIEWPORTS) {
     await expect(page.getByTestId('reward-summary')).toBeVisible();
     await expect(page.getByTestId('simulation-watermark')).toHaveCount(0);
     await expect(page.getByText(/DEMO0|E2E0/)).toHaveCount(0); // no test credentials on production pages
-    // Festive V4 theme is live: red / green / gold tokens and V4 art, nothing from the purple set.
+    // Secret Santa A4 theme is live: cognac / forest / champagne-gold tokens, the landing scene art, nothing from the purple set.
     const themeUse = await page.evaluate(() => {
       const cs = getComputedStyle(document.querySelector('.cs-root')!);
       const urls = [...document.images].map((i) => i.currentSrc).concat([cs.getPropertyValue('--bg-mobile'), cs.getPropertyValue('--bg-desktop'), cs.getPropertyValue('--snow')]);
       return { primary: cs.getPropertyValue('--primary').trim().toLowerCase(), green: cs.getPropertyValue('--green').trim().toLowerCase(), gold: cs.getPropertyValue('--gold').trim().toLowerCase(), purple: urls.filter((u) => /purple|winter-background|-realistic\./.test(u)) };
     });
-    expect(themeUse).toEqual({ primary: '#d71932', green: '#008d49', gold: '#ffd36a', purple: [] });
+    expect(themeUse).toEqual({ primary: '#984a1b', green: '#203b27', gold: '#d5aa64', purple: [] });
+    expect(await page.locator('.cs-stage').getAttribute('data-scene')).toBe('landing');
+    expect(await page.locator('.cs-scenery').evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/christmas-v4\/landing-scene/);
     await shot('01-landing');
     const measured: Contrast[] = [];
     const tool = v.w === 390 ? await ctx.newPage() : null;
@@ -410,7 +412,8 @@ for (const v of VIEWPORTS) {
 
     // 06 Mystery coupon: sealed, tappable, and it stays sealed until the tap.
     await page.waitForURL(/\/coupon$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/คูปองรางวัล\s*พร้อมแล้ว!/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('คูปองปริศนา');
+    await expect(page.getByTestId('reveal-button')).toBeEnabled();
     await expect(page.getByText('แตะคูปองเพื่อเปิดดูรางวัล')).toBeVisible();
     await expect(coupon(page)).toHaveAccessibleName(/แตะเพื่อเปิดดูรางวัล/);
     await inViewport(coupon(page), 'mystery coupon');
@@ -425,7 +428,7 @@ for (const v of VIEWPORTS) {
     expect(page.url()).toMatch(/\/coupon$/);
     await expect(page.locator('main[data-journey="COUPON_READY"]')).toBeVisible();
     await shot('06-coupon');
-    await check('coupon', ['.cs-coupon .cs-title .gold', '.cs-tap']);
+    await check('coupon', ['.cs-coupon .cs-title', '.cs-coupon .cs-sub', '.cs-tap']);
     if (tool) { await page.reload(); await coupon(page).waitFor(); } // refresh while waiting: same sealed coupon
     await coupon(page).focus();
     await page.keyboard.press('Enter'); // keyboard reveal
@@ -441,7 +444,7 @@ for (const v of VIEWPORTS) {
     await shot('07-result');
     await check('result', ['.cs-congrats .gold', '.cs-congrats', '.cs-voucher b', '.cs-voucher strong', '.cs-voucher span', '.cs-data h2', '.cs-data-row dt', '.cs-data-row dd', '.cs-data-date', '.cs-notice span', '.cs-notice p', '[data-testid="cs-link"]', '.cs-btn.secondary']);
     // No purple left anywhere in the customer flow's own stylesheet values.
-    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.cs-root')!).getPropertyValue('--primary').trim().toLowerCase())).toBe('#d71932');
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.cs-root')!).getPropertyValue('--primary').trim().toLowerCase())).toBe('#984a1b');
     if (tool) {
       fs.mkdirSync(path.resolve('docs', 'evidence'), { recursive: true });
       fs.writeFileSync(path.resolve('docs', 'evidence', 'v4-contrast-390x844.json'), JSON.stringify(measured, null, 1));

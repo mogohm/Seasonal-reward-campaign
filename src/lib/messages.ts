@@ -18,6 +18,15 @@ export const MSG: Record<string, string> = {
   INTERNAL: 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง',
 };
 
+/** Stable pick from a list: the same reference always shows the same line, so a refresh never changes the message. */
+export function pickStable(list: readonly string[] | null | undefined, seed: string): string | null {
+  const items = (list ?? []).filter((x) => x.trim() !== '');
+  if (items.length === 0) return null;
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return items[(h >>> 0) % items.length]!;
+}
+
 export const msg = (code: string, fallback?: string): string => MSG[code] ?? fallback ?? MSG.INTERNAL!;
 
 /** Campaign period in Asia/Bangkok with Buddhist-era year, e.g. "15 – 31 ธ.ค. 2569". End is exclusive in storage. */

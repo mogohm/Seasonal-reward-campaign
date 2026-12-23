@@ -52,7 +52,7 @@ describe('rewards administration', () => {
   it('effective odds: A60/B30/C10 with C locked shows 66.67 / 33.33 / 0', async () => {
     const c = await makeCampaign({ rewards: [{ weight: 60, stock: 10 }, { weight: 30, stock: 10 }, { weight: 10, stock: 10, locked: true }] });
     const list = await listRewards(c.id);
-    expect(list.rewards.map((r) => r.effectivePercent)).toEqual([66.67, 33.33, 0]);
+    expect(list.rewards.map((r) => r.effectivePercent)).toEqual([66.6667, 33.3333, 0]);
   });
 
   it('T27 permission matrix denies stock changes to CS, AUDITOR and EXPORTER (HTTP 403 path is covered in e2e)', () => {

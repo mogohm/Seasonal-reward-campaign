@@ -8,6 +8,7 @@ import { acceptsDraws, publicState, requirePublicCampaign } from '../campaigns';
 import { createSession, findSession, revokeSession } from '../auth/customer-session';
 import { sessionAcceptedVersion } from './terms';
 import { cleanBrandId, normalizeMobile } from '@/lib/phone';
+import { parseConfig } from '../settings/config';
 
 export interface VerifyOk { token: string; remaining: number; hasHistory: boolean }
 
@@ -40,13 +41,21 @@ export async function verifyCustomer(slug: string, token: string | null, brandId
   if (checks.some((r) => !r.allowed)) throw fail(429, 'RATE_LIMITED');
 
   // Always run the lookup, even for malformed input, to keep timing uniform.
+  // The second factor is the Brand ID by default, or the member nickname (exact, case-sensitive) when the campaign says so.
+  // Either way the value arrives in the same request field and must sit on the SAME customer record as the phone.
+  const byNickname = parseConfig(c.config).verifyBy === 'NICKNAME';
   const r = await db.query<{ id: string; normalized_mobile: string; total_chances: number; used_chances: number; status: string; draws: number }>(
     `SELECT cu.id, cu.normalized_mobile, e.total_chances, e.used_chances, e.status,
             (SELECT count(*) FROM draws d WHERE d.campaign_id = e.campaign_id AND d.customer_id = cu.id)::int AS draws
      FROM customers cu JOIN eligibilities e ON e.customer_id = cu.id AND e.campaign_id = $1
-     WHERE cu.brand_id = $2`, [c.id, brandId ?? '']);
-  const row = r.rows[0];
-  const phoneOk = timingSafeEqualStr(row?.normalized_mobile ?? 'x', mobile ?? 'y');
+     WHERE ${byNickname ? 'cu.nickname = $2' : 'cu.brand_id = $2'} ORDER BY cu.id LIMIT 50`, [c.id, brandId ?? '']);
+  // A nickname is not unique by itself: every record carrying it is compared, without stopping early.
+  let row: (typeof r.rows)[number] | undefined;
+  let phoneOk = false;
+  for (const cand of r.rows.length ? r.rows : [undefined]) {
+    const ok = timingSafeEqualStr(cand?.normalized_mobile ?? 'x', mobile ?? 'y');
+    if (ok && !phoneOk) { row = cand; phoneOk = true; } else if (!row) row = cand;
+  }
   if (!row || !brandId || !mobile || !phoneOk || row.status !== 'ELIGIBLE') throw fail(422, 'INVALID_VERIFICATION');
 
   const hasHistory = row.draws > 0;

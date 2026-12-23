@@ -41,7 +41,7 @@ test.describe('customer flow', () => {
     await page.waitForTimeout(600);
     await shot(page, info, 'customer', '05-opening', false);
     await page.waitForURL(/\/coupon$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/คูปองรางวัล\s*พร้อมแล้ว!/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('คูปองปริศนา');
     await expect(page.getByText('แตะคูปองเพื่อเปิดดูรางวัล')).toBeVisible();
     await expect(page.getByTestId('voucher')).toHaveCount(0); // nothing about the reward before the tap
     await shot(page, info, 'customer', '06-coupon', false);

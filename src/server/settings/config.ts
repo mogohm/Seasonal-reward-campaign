@@ -11,11 +11,30 @@ export const DECISION_IDS = ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D
 export const configSchema = z.object({
   mock: z.boolean().optional(),
   copy: z.object({
-    tagline: text(120).nullable().optional(), subhead: text(200).nullable().optional(),
+    eyebrow: text(60).nullable().optional(), tagline: text(120).nullable().optional(), subhead: text(200).nullable().optional(),
     couponOverview: text(200).nullable().optional(), dateNote: text(120).nullable().optional(),
     claimInstruction: text(300).nullable().optional(), resultNotice: text(300).nullable().optional(),
     disclosure: text(500).nullable().optional(), privacyHint: text(200).nullable().optional(),
+    // Campaign-specific wording (marketing brief). Everything is optional; without it the generic texts are used.
+    headline: text(200).nullable().optional(), periodText: text(80).nullable().optional(),
+    eligibilityNotes: z.array(text(240)).max(6).nullable().optional(), ctaLabel: text(40).nullable().optional(),
+    endedText: text(120).nullable().optional(), termsAcceptLabel: text(160).nullable().optional(), termsContinueLabel: text(40).nullable().optional(),
+    identifierLabel: text(60).nullable().optional(), identifierPlaceholder: text(60).nullable().optional(),
+    verifyErrorText: text(400).nullable().optional(), alreadyJoinedText: text(160).nullable().optional(),
+    winHeadlines: z.array(text(120)).max(20).nullable().optional(), noRewardMessages: z.array(text(160)).max(20).nullable().optional(),
+    /** "{value}" is replaced by the reward's display value. */
+    rewardLine: text(160).nullable().optional(), creditNote: text(200).nullable().optional(),
+    openingSub: text(80).nullable().optional(),
+    chancesText: text(80).nullable().optional(), contactLabel: text(60).nullable().optional(), contactHelpLabel: text(60).nullable().optional(),
   }).nullable().optional(),
+  /** Which second factor is matched with the registered phone. Default BRAND_ID. */
+  verifyBy: z.enum(['BRAND_ID', 'NICKNAME']).optional(),
+  /** false = the result is credited automatically: no "send a screenshot to CS" step is shown. Default true. */
+  claimViaCs: z.boolean().optional(),
+  /** true = csUrl is the real, confirmed contact link, so it is shown as a working link even while other values are still mock. */
+  csUrlConfirmed: z.boolean().optional(),
+  /** true = every committed draw is queued for the marketing collection sheet (sent only when the server has a webhook configured). */
+  sheetSync: z.boolean().optional(),
   brandLogo: z.string().refine(isAllowedAsset, 'asset path not in allowlist').nullable().optional(),
   timezone: z.literal('Asia/Bangkok').optional(),
   defaultChances: z.number().int().min(0).max(1000).nullable().optional(),

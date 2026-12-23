@@ -7,7 +7,7 @@ import { cleanBrandId, normalizeMobile } from '@/lib/phone';
 export type CellKind = 'string' | 'number' | 'formula' | 'empty' | 'other';
 export interface Cell { text: string; kind: CellKind }
 export interface ParsedFile { filename: string; hash: string; headers: string[]; rows: { rowNo: number; cells: Cell[] }[] }
-export interface Mapping { brandId: string; mobile: string; chances: string | null }
+export interface Mapping { brandId: string; mobile: string; chances: string | null; nickname?: string | null }
 
 export class ImportFileError extends Error {
   constructor(public code: string, message: string) { super(message); }
@@ -78,15 +78,16 @@ export async function parseFile(filenameRaw: string, buf: Buffer, maxRows: numbe
   return { filename, hash, headers, rows: table };
 }
 
-const SYNONYMS: Record<keyof Mapping, RegExp> = {
+const SYNONYMS: Record<'brandId' | 'mobile' | 'chances' | 'nickname', RegExp> = {
   brandId: /^(brand\s*id|customer\s*id|brand_id|customer_id|member\s*id|รหัสลูกค้า)$/i,
-  mobile: /^(registered\s*mobile|mobile|phone|tel|เบอร์โทร|เบอร์โทรศัพท์|เบอร์มือถือ|registered_mobile)$/i,
+  mobile: /^(registered\s*mobile|mobile|phone|phone\s*no\.?|tel|เบอร์โทร|เบอร์โทรศัพท์|เบอร์มือถือ|registered_mobile)$/i,
   chances: /^(total\s*chances|chances|สิทธิ์|จำนวนสิทธิ์|total_chances)$/i,
+  nickname: /^(nick\s*name(\s*n8)?|n8\s*nick\s*name|nickname_n8|ชื่อเล่น|ชื่อเล่น\s*n8)$/i,
 };
 /** Header suggestion only — the admin confirms the mapping (real headers are pending, D05). */
 export function suggestMapping(headers: string[]): Partial<Mapping> {
   const out: Partial<Mapping> = {};
-  for (const k of ['brandId', 'mobile', 'chances'] as const) {
+  for (const k of ['brandId', 'mobile', 'chances', 'nickname'] as const) {
     const h = headers.find((x) => SYNONYMS[k].test(x.trim()));
     if (h) out[k] = h;
   }
@@ -97,20 +98,27 @@ export type RowStatus = 'NEW' | 'UNCHANGED' | 'DUPLICATE' | 'INVALID' | 'CONFLIC
 export interface StagedRow {
   fileIndex: number; rowNo: number; brandId: string | null; mobileRaw: string | null; normalizedMobile: string | null;
   chances: number | null; chancesRaw: string | null; status: RowStatus; reasons: string[];
+  /** Second identifier (N8 Nickname). Case is preserved; only outer whitespace is trimmed. */
+  nickname?: string | null;
 }
-export interface ImportRules { defaultChances: number | null; allowZeroChances: boolean; sameMobileMultipleIds: 'CONFLICT' | 'ALLOW'; maxChances: number }
+export interface ImportRules { defaultChances: number | null; allowZeroChances: boolean; sameMobileMultipleIds: 'CONFLICT' | 'ALLOW'; maxChances: number; /** true when the campaign verifies by nickname: a row without one cannot be used. */ requireNickname?: boolean }
 
 /** Pure per-row validation + in-batch duplicate/conflict detection. No values are ever "repaired" by guessing. */
 export function validateRows(files: ParsedFile[], mapping: Mapping, rules: ImportRules): StagedRow[] {
   const out: StagedRow[] = [];
   files.forEach((f, fileIndex) => {
     const col = (name: string | null) => (name === null ? -1 : f.headers.indexOf(name));
-    const iId = col(mapping.brandId), iMobile = col(mapping.mobile), iCh = col(mapping.chances);
+    const iId = col(mapping.brandId), iMobile = col(mapping.mobile), iCh = col(mapping.chances), iNick = col(mapping.nickname ?? null);
     for (const r of f.rows) {
       const id = r.cells[iId] ?? EMPTY, mob = r.cells[iMobile] ?? EMPTY, ch = iCh >= 0 ? (r.cells[iCh] ?? EMPTY) : EMPTY;
       const reasons: string[] = [];
       if (iId < 0 || iMobile < 0) reasons.push('COLUMN_NOT_MAPPED');
-      if ([id, mob, ch].some((c) => c.kind === 'formula')) reasons.push('FORMULA_CELL');
+      const nick = iNick >= 0 ? (r.cells[iNick] ?? EMPTY) : EMPTY;
+      if ([id, mob, ch, nick].some((c) => c.kind === 'formula')) reasons.push('FORMULA_CELL');
+      let nickname: string | null = null;
+      if (nick.kind === 'empty') { if (rules.requireNickname) reasons.push('MISSING_NICKNAME'); }
+      else if (nick.kind === 'string') { nickname = cleanBrandId(nick.text); if (!nickname) reasons.push('NICKNAME_INVALID'); }
+      else if (nick.kind !== 'formula') reasons.push('NICKNAME_NOT_TEXT'); // a numeric cell may have lost leading zeros — never guessed
 
       let brandId: string | null = null;
       if (id.kind === 'empty') reasons.push('MISSING_BRAND_ID');
@@ -135,7 +143,7 @@ export function validateRows(files: ParsedFile[], mapping: Mapping, rules: Impor
       if (chances !== null && (chances < min || chances > rules.maxChances)) { reasons.push('CHANCES_OUT_OF_RANGE'); chances = null; }
 
       out.push({ fileIndex, rowNo: r.rowNo, brandId: brandId ?? (id.kind === 'empty' ? null : id.text.slice(0, 80)), mobileRaw: mob.kind === 'empty' ? null : mob.text.slice(0, 40),
-        normalizedMobile, chances, chancesRaw: ch.kind === 'empty' ? null : ch.text.slice(0, 20), status: reasons.length ? 'INVALID' : 'NEW', reasons });
+        normalizedMobile, chances, chancesRaw: ch.kind === 'empty' ? null : ch.text.slice(0, 20), status: reasons.length ? 'INVALID' : 'NEW', reasons, nickname });
     }
   });
 
