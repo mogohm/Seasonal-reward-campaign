@@ -10,6 +10,8 @@ export interface ThemeManifest {
   status: string;
   tokens: { ink: string; deep: string; primary: string; accent: string; gold: string; ivory: string; lavender: string; /** Optional second brand colour pair (V4 festive green). */ green?: string; emerald?: string; font: string };
   assets: { background: string; mobileBackground: string; tree: string; logo: string; coupon: string; sparkle: string; ornament: string; gifts: GiftArt[]; /** Optional ground plane that anchors the tree and gifts into the scene. */ snowFloor?: string; /** Optional decorative laurel shown beside the result heading. */ laurel?: string; /** Optional strip hung under the header. */ garland?: string; /** Sealed coupon the customer taps (front) and the face it flips to (back). No reward text is ever baked in. */ mysteryCoupon?: string; couponBack?: string; /** Optional satin bow laid over the coupons. */ bow?: string; /** Optional light burst placed at the mouth of the opened box. */ revealGlow?: string; /** Optional thin snow edge. */ snowContact?: string; /** Optional full-stage scenes that already contain the tree (and, on landing, the gifts). A screen without a scene uses the plain background. */ scenes?: Partial<Record<SceneKey, string>> };
+  /** Optional colour of the page around the stage and of the browser's own bars on phones (status bar, toolbar). Without it the site default is used. */
+  pageColor?: string;
   giftCount: number;
   animationMs: number;
   /** Duration of the coupon reveal after the tap (ms). */

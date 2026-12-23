@@ -1,0 +1,18 @@
+[e2e] production target :3100, demo target :3200, postgres :54279
+
+Running 10 tests using 2 workers
+
+  ok  1 [mobile-chromium] › tests\e2e\n8.spec.ts:34:1 › landing and terms carry the brief wording; the prize table is never sent to the browser (1.8s)
+  ok  2 [mobile-chromium] › tests\e2e\customer.spec.ts:6:3 › customer flow › seven screens end to end: terms → verify → pick → open → coupon → result (T04, T35, T36, T37) (10.0s)
+  ok  4 [mobile-chromium] › tests\e2e\customer.spec.ts:73:3 › customer flow › wrong ID/phone pair gets one generic message and no session (T03, T05) (1.5s)
+  ok  3 [mobile-chromium] › tests\e2e\n8.spec.ts:77:1 › phone only: an unknown number gets the briefed message with a way to get help; a member's number opens exactly one gift (9.7s)
+  ok  5 [mobile-chromium] › tests\e2e\customer.spec.ts:92:3 › customer flow › direct navigation cannot skip terms or verification (T01, T41) (1.9s)
+  ok  6 [mobile-chromium] › tests\e2e\customer.spec.ts:103:3 › customer flow › two chances: second draw only by an explicit tap after the first result, then no chances left (T16) (12.9s)
+  ok  7 [mobile-chromium] › tests\e2e\customer.spec.ts:151:3 › customer flow › double tap and lost response: exactly one result, recoverable (T11, T13, T39) (2.6s)
+  ok  8 [mobile-chromium] › tests\e2e\customer.spec.ts:177:3 › customer flow › campaign states: coming soon, ended, maintenance, unknown (state screens) (1.9s)
+  -   9 [mobile-chromium] › tests\e2e\customer.spec.ts:194:3 › accessibility & theme (desktop Chromium only) › keyboard-only flow with reduced motion (T38)
+  -  10 [mobile-chromium] › tests\e2e\customer.spec.ts:240:3 › accessibility & theme (desktop Chromium only) › a second season is only a theme + config change (T43)
+
+  2 skipped
+  8 passed (39.9s)
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.
