@@ -1,0 +1,17 @@
+[e2e] production target :3100, demo target :3200, postgres :53325
+
+Running 10 tests using 4 workers
+
+  ok  1 [small-mobile-chromium] › tests\e2e\n8.spec.ts:34:1 › landing and terms carry the brief wording; the prize table is never sent to the browser (2.1s)
+  ok  2 [mobile-chromium] › tests\e2e\n8.spec.ts:34:1 › landing and terms carry the brief wording; the prize table is never sent to the browser (2.2s)
+  ok  3 [desktop-chromium] › tests\e2e\n8.spec.ts:34:1 › landing and terms carry the brief wording; the prize table is never sent to the browser (2.5s)
+  ok  4 [tablet-webkit] › tests\e2e\n8.spec.ts:34:1 › landing and terms carry the brief wording; the prize table is never sent to the browser (2.7s)
+  ok  5 [small-mobile-chromium] › tests\e2e\n8.spec.ts:77:1 › phone only: an unknown number gets the briefed message with a way to get help; a member's number opens exactly one gift (10.0s)
+  ok  6 [mobile-chromium] › tests\e2e\n8.spec.ts:77:1 › phone only: an unknown number gets the briefed message with a way to get help; a member's number opens exactly one gift (10.1s)
+  ok  7 [desktop-chromium] › tests\e2e\n8.spec.ts:77:1 › phone only: an unknown number gets the briefed message with a way to get help; a member's number opens exactly one gift (9.9s)
+  ok  8 [tablet-webkit] › tests\e2e\n8.spec.ts:77:1 › phone only: an unknown number gets the briefed message with a way to get help; a member's number opens exactly one gift (11.4s)
+  ok  9 [mobile-webkit] › tests\e2e\n8.spec.ts:34:1 › landing and terms carry the brief wording; the prize table is never sent to the browser (2.5s)
+  ok 10 [mobile-webkit] › tests\e2e\n8.spec.ts:77:1 › phone only: an unknown number gets the briefed message with a way to get help; a member's number opens exactly one gift (11.7s)
+
+  10 passed (35.7s)
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.

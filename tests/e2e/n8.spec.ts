@@ -39,8 +39,8 @@ test('landing and terms carry the brief wording; the prize table is never sent t
   await expect(landing).toContainText(brief.copy.tagline);
   await expect(page.getByTestId('landing-headline')).toHaveText(brief.copy.headline);
   await expect(landing).toContainText(brief.copy.periodText);
-  await expect(page.getByTestId('eligibility-notes')).toContainText(brief.copy.eligibilityNotes[0]);
-  for (const n of brief.copy.eligibilityNotes as string[]) await expect(page.getByTestId('eligibility-notes')).toContainText(n);
+  // a note may carry its own line break: each part is its own line
+  for (const n of brief.copy.eligibilityNotes as string[]) for (const part of n.split('\n')) await expect(page.getByTestId('eligibility-notes')).toContainText(part);
   // 22 Dec review: brand logo centred on the first screen, no coupon section, a sound button in the corner
   await expect(page.locator('.cs-header[data-logo="center"] img')).toHaveAttribute('src', brief.brandLogo);
   await expect(landing.locator('.cs-eyebrow')).toHaveCount(0);

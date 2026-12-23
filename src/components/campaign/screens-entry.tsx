@@ -66,7 +66,7 @@ export function LandingScreen() {
             <div className="cs-info-row"><IconCalendar /><div><b>ระยะเวลากิจกรรม</b><span>{campaign.copy.periodText ?? period}{campaign.copy.dateNote ? ` (${campaign.copy.dateNote})` : ''}</span></div></div>
           ) : null}
           {campaign.copy.eligibilityNotes?.length ? (
-            <ul className="cs-notes" data-testid="eligibility-notes">{campaign.copy.eligibilityNotes.map((n, i) => <li key={i}>{n}</li>)}</ul>
+            <ul className="cs-notes" data-testid="eligibility-notes">{campaign.copy.eligibilityNotes.map((n, i) => <li key={i}>{n.split(/\n+/).map((part, k) => <span key={k}>{part}</span>)}</li>)}</ul>
           ) : null}
           {campaign.copy.couponOverview || summary ? (
             <div className="cs-info-row"><IconGift /><div>

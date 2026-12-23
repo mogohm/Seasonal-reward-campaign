@@ -391,3 +391,5 @@
 .cs-voucher[data-layout='titled'] strong { font-size: clamp(38px, 13cqw, 56px); line-height: 1; }
 .cs-voucher[data-layout='titled'] span { font-size: 12.5px; }
 .cs-noreward-sub { margin: 0 0 4px; text-align: center; text-wrap: balance; }
+/* A note may carry its own line break (set in the campaign copy). */
+.cs-notes li span { display: block; text-wrap: balance; }
