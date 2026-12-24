@@ -97,3 +97,7 @@ config file to a campaign that already exists (versioned, audited; dates, prizes
 A click-through TEST campaign (`n8th-secret-santa-test`, 30 fabricated numbers 0600000001–30, about half of the draws
 win, no sheet sync, closes at the real start time) is created by `npm run setup:test-campaign`; it refuses to run with
 `APP_ENV=production`.
+
+## Adding one member by hand (24 Dec 2026)
+
+Back office → ลูกค้าและการนำเข้า → เพิ่มทีละราย (`POST /api/v1/admin/campaigns/:id/customers`, permission `import.manage`). Phone is required; the ID is optional only in a campaign that verifies by phone. It follows the import rules: it only inserts a new member, and refuses a phone or ID that is already registered (`ALREADY_MEMBER`, `PHONE_ALREADY_MEMBER`, `PHONE_MISMATCH_EXISTING`, `SAME_MOBILE_MULTIPLE_IDS`). A reason is required; the audit entry (`MEMBER_ADDED`) holds no phone number or ID.

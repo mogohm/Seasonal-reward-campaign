@@ -5,6 +5,8 @@ import { campaignById } from './campaigns';
 import { writeAudit } from './audit/audit';
 import { has, type AdminCtx } from './auth/admin';
 import { cleanBrandId, maskBrandId, maskMobile, normalizeMobile } from '@/lib/phone';
+import { parseConfig } from './settings/config';
+import { phoneMemberId } from './imports/parse';
 
 /** Exact-match search only (Brand ID or normalised mobile) — no fuzzy/prefix search that could be used to harvest PII. */
 export async function listCustomers(ctx: AdminCtx, opts: { q?: string | null; cursor?: string | null; limit?: number }) {
@@ -62,5 +64,47 @@ export async function adjustEligibility(ctx: AdminCtx, customerId: string, input
     await writeAudit(tx, { campaignId: c.id, adminId: ctx.admin.id, roles: ctx.roles, requestId, action: 'ELIGIBILITY_ADJUSTED', entityType: 'eligibility', entityId: customerId,
       changes: { totalChances: { from: e.total_chances, to: total }, status: { from: e.status, to: status }, usedChances: e.used_chances, version: e.version + 1 }, reason: input.reason });
     return { version: e.version + 1, totalChances: total, status };
+  });
+}
+
+/**
+ * Adds ONE member by hand (24 Dec 2026), with the same rules as a file import: it only ever inserts a new customer and a new
+ * eligibility, never changes an existing member, and refuses anything the import would send to conflict review.
+ * The ID may be left empty only in a campaign that verifies by phone (an internal ID is derived from the phone).
+ */
+export async function addMember(ctx: AdminCtx, input: { mobile: string; brandId?: string | null; totalChances?: number; reason: string }, requestId: string) {
+  const mobile = normalizeMobile(input.mobile);
+  if (!mobile) throw new ApiError(422, 'INVALID_MOBILE', 'Mobile number is not a valid Thai mobile number.');
+  const typedId = input.brandId?.trim() ? cleanBrandId(input.brandId) : null;
+  if (input.brandId?.trim() && !typedId) throw new ApiError(422, 'INVALID_BRAND_ID', 'ID is not valid.');
+  return withTx(async (tx) => {
+    const c = await campaignById(tx, ctx.campaignId, true);
+    if (!c) throw fail(404, 'NOT_FOUND');
+    const cfg = parseConfig(c.config);
+    const phoneOnly = cfg.verifyBy === 'PHONE';
+    if (!typedId && !phoneOnly) throw new ApiError(422, 'ID_REQUIRED', 'This campaign needs an ID for every member.');
+    const brandId = typedId ?? phoneMemberId(mobile);
+    const chances = input.totalChances ?? cfg.defaultChances ?? null;
+    if (chances === null) throw new ApiError(422, 'CHANCES_REQUIRED', 'Number of chances is required (the campaign has no default).');
+    if (chances < (cfg.importPolicy?.allowZeroChances ? 0 : 1)) throw new ApiError(422, 'CHANCES_REQUIRED', 'Number of chances must be at least 1.');
+
+    const same = (await tx.query<{ id: string; normalized_mobile: string; member: boolean }>(
+      `SELECT cu.id, cu.normalized_mobile, EXISTS (SELECT 1 FROM eligibilities e WHERE e.customer_id = cu.id AND e.campaign_id = $2) AS member
+       FROM customers cu WHERE cu.brand_id = $1 FOR UPDATE`, [brandId, c.id])).rows[0];
+    if (same && same.normalized_mobile !== mobile) throw new ApiError(409, 'PHONE_MISMATCH_EXISTING', 'This ID is already registered with a different phone number.');
+    if (same?.member) throw new ApiError(409, 'ALREADY_MEMBER', 'This member is already in the campaign.');
+    const others = (await tx.query<{ member: boolean }>(
+      `SELECT EXISTS (SELECT 1 FROM eligibilities e WHERE e.customer_id = cu.id AND e.campaign_id = $3) AS member
+       FROM customers cu WHERE cu.normalized_mobile = $1 AND cu.brand_id <> $2`, [mobile, brandId, c.id])).rows;
+    if (phoneOnly && others.some((o) => o.member)) throw new ApiError(409, 'PHONE_ALREADY_MEMBER', 'This phone number is already a member of the campaign.');
+    if (others.length && (cfg.importPolicy?.sameMobileMultipleIds ?? 'CONFLICT') === 'CONFLICT') throw new ApiError(409, 'SAME_MOBILE_MULTIPLE_IDS', 'This phone number is already registered with a different ID.');
+
+    const customerId = same?.id ?? (await tx.query<{ id: string }>(
+      `INSERT INTO customers(id, brand_id, normalized_mobile, source) VALUES (gen_random_uuid(), $1, $2, 'manual') RETURNING id`, [brandId, mobile])).rows[0]!.id;
+    await tx.query(`INSERT INTO eligibilities(campaign_id, customer_id, total_chances) VALUES ($1, $2, $3)`, [c.id, customerId, chances]);
+    // No phone number or ID in the audit trail: the entity id points at the member.
+    await writeAudit(tx, { campaignId: c.id, adminId: ctx.admin.id, roles: ctx.roles, requestId, action: 'MEMBER_ADDED', entityType: 'eligibility', entityId: customerId,
+      changes: { totalChances: chances, idTyped: typedId !== null, newCustomer: !same }, reason: input.reason });
+    return { customerId, totalChances: chances, idTyped: typedId !== null };
   });
 }

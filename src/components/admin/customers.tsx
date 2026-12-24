@@ -10,7 +10,7 @@ interface CustomerList { masked: boolean; items: Customer[]; nextCursor: string 
 interface Detail extends Customer { masked: boolean; draws: { reference: string; chanceNo: number; outcome: string; claimStatus: string; rewardName: string | null; displayValue: string | null; createdAt: string }[];
   adjustments: { createdAt: string; reason: string | null; actor: string | null; changes: Record<string, unknown> }[] }
 
-const TABS = [['list', 'ลูกค้า'], ['import', 'นำเข้าข้อมูล'], ['history', 'ประวัติการนำเข้า']] as const;
+const TABS = [['list', 'ลูกค้า'], ['add', 'เพิ่มทีละราย'], ['import', 'นำเข้าข้อมูล'], ['history', 'ประวัติการนำเข้า']] as const;
 
 export function CustomersPage() {
   const { campaign, can } = useAdmin();
@@ -22,8 +22,36 @@ export function CustomersPage() {
     <>
       <h1>ลูกค้าและการนำเข้า</h1>
       <Tabs tabs={tabs} value={tab} onChange={setTab} />
-      {tab === 'list' ? <CustomerList /> : tab === 'import' ? <ImportWizard onDone={() => setTab('history')} /> : <ImportHistory />}
+      {tab === 'list' ? <CustomerList /> : tab === 'add' ? <AddMember /> : tab === 'import' ? <ImportWizard onDone={() => setTab('history')} /> : <ImportHistory />}
     </>
+  );
+}
+
+/** One member typed in by hand: same rules as the file import, one row at a time. */
+function AddMember() {
+  const { base } = useAdmin();
+  const [mobile, setMobile] = useState('');
+  const [brandId, setBrandId] = useState('');
+  const [chances, setChances] = useState('');
+  const [done, setDone] = useState<string | null>(null);
+  return (
+    <div className="ad-panel" data-testid="add-member">
+      <h2>เพิ่มสมาชิกทีละราย</h2>
+      <p className="ad-muted">ใช้กติกาเดียวกับการนำเข้าไฟล์: เพิ่มได้เฉพาะรายใหม่ ไม่แก้ไขสมาชิกเดิม เบอร์หรือ ID ที่ซ้ำกับที่มีอยู่จะถูกปฏิเสธ ถ้าแคมเปญตรวจสิทธิ์ด้วยเบอร์โทร เว้นช่อง ID ว่างได้</p>
+      {done ? <Alert kind="ok">{done}</Alert> : null}
+      <ReasonForm label="เพิ่มสมาชิก" onSubmit={async (reason) => {
+        setDone(null);
+        const r = await api<{ totalChances: number; idTyped: boolean }>(`${base}/customers`, { method: 'POST', body: { mobile: mobile.trim(), brandId: brandId.trim() || null, ...(chances.trim() ? { totalChances: Number(chances) } : {}), reason } });
+        setDone(`เพิ่มสมาชิกแล้ว (${r.totalChances} สิทธิ์${r.idTyped ? '' : ' • ไม่มี ID ใช้เบอร์โทรอย่างเดียว'})`);
+        setMobile(''); setBrandId(''); setChances('');
+      }}>
+        <div className="ad-form">
+          <label className="f">เบอร์มือถือ (จำเป็น)<input value={mobile} onChange={(e) => setMobile(e.target.value)} inputMode="tel" autoComplete="off" maxLength={20} placeholder="08XXXXXXXX" required /></label>
+          <label className="f">ID บัญชี (ถ้ามี)<input value={brandId} onChange={(e) => setBrandId(e.target.value)} autoComplete="off" maxLength={64} /></label>
+          <label className="f">จำนวนสิทธิ์ (เว้นว่าง = ค่าเริ่มต้นของแคมเปญ)<input value={chances} onChange={(e) => setChances(e.target.value.replace(/\D/g, ''))} inputMode="numeric" maxLength={4} /></label>
+        </div>
+      </ReasonForm>
+    </div>
   );
 }
 

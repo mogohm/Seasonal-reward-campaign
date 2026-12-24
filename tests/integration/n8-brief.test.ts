@@ -7,6 +7,7 @@ import { verifyCustomer } from '@/server/eligibility/verify';
 import { commitImport, previewImport } from '@/server/imports/service';
 import { exportWinners, SHEET_HEADERS } from '@/server/claims/service';
 import { flushSheetOutbox, sheetSyncStatus } from '@/server/sheets/sync';
+import { addMember } from '@/server/admin-customers';
 import { listRewards, updateReward } from '@/server/rewards/admin';
 import { ownResults } from '@/server/rewards/draw';
 import { drawOnce, errCode, makeAdmin, makeCampaign, makeCustomer as rawCustomer, signIn, snapshot, type TestCampaign } from '../helpers/db';
@@ -415,5 +416,30 @@ describe('verification by phone alone + phone-only member upload', () => {
     await drawOnce(c, cust);
     expect(await verify(c, 'SomethingElse', cust.mobile)).toMatchObject({ remaining: 0, hasHistory: true });
     expect(await nickOf()).toBe('Corrected');
+  });
+
+  it('a member typed in by hand follows the import rules: phone alone or phone + ID, never a second entry for the same phone or ID', async () => {
+    const c = await phoneCampaign();
+    const op = await makeAdmin(c, ['OWNER']);
+    const count = async () => Number((await pool().query(`SELECT count(*) AS n FROM eligibilities WHERE campaign_id = $1`, [c.id])).rows[0].n);
+    const p1 = ph(1), p2 = ph(2), p3 = ph(3);
+    const id2 = `M${Math.floor(Math.random() * 1e9)}`;
+    expect(await addMember(op, { mobile: p1, reason: 'manual add' }, 'req')).toMatchObject({ totalChances: 1, idTyped: false });
+    expect(await addMember(op, { mobile: `+66${p2.slice(1)}`, brandId: ` ${id2} `, reason: 'manual add' }, 'req')).toMatchObject({ totalChances: 1, idTyped: true });
+    expect((await pool().query(`SELECT brand_id FROM customers WHERE normalized_mobile = $1`, [p2])).rows[0].brand_id).toBe(id2);
+    expect((await verify(c, '', p1)).remaining).toBe(1);
+    expect((await verify(c, '', p2)).remaining).toBe(1);
+    expect(await errCode(addMember(op, { mobile: p1, reason: 'again' }, 'req'))).toBe('ALREADY_MEMBER');
+    expect(await errCode(addMember(op, { mobile: p1, brandId: 'OTHER-ID', reason: 'again' }, 'req'))).toBe('PHONE_ALREADY_MEMBER');
+    expect(await errCode(addMember(op, { mobile: p3, brandId: id2, reason: 'again' }, 'req'))).toBe('PHONE_MISMATCH_EXISTING');
+    expect(await errCode(addMember(op, { mobile: '12345', reason: 'bad' }, 'req'))).toBe('INVALID_MOBILE');
+    expect(await errCode(addMember(op, { mobile: p3, totalChances: 0, reason: 'bad' }, 'req'))).toBe('CHANCES_REQUIRED');
+    expect(await count()).toBe(2);
+    const audit = (await pool().query(`SELECT redacted_changes::text AS t FROM audit_events WHERE campaign_id = $1 AND action = 'MEMBER_ADDED'`, [c.id])).rows;
+    expect(audit).toHaveLength(2);
+    for (const a of audit) { expect(a.t).not.toContain(p1); expect(a.t).not.toContain(p2); expect(a.t).not.toContain(id2); }
+    // A campaign that verifies by ID needs the ID.
+    const other = await makeCampaign();
+    expect(await errCode(addMember(await makeAdmin(other, ['OWNER']), { mobile: p3, reason: 'no id' }, 'req'))).toBe('ID_REQUIRED');
   });
 });
