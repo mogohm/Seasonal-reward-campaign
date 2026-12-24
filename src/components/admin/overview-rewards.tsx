@@ -48,7 +48,7 @@ export function OverviewPage() {
   );
   const peak = Math.max(1, ...(data?.trend ?? []).map((t) => t.draws));
   return (
-    <>
+    <div className="ov">
       <section className="ov-hero" data-testid="overview-hero">
         <div className="ov-hero-top">
           <div>
@@ -148,7 +148,7 @@ export function OverviewPage() {
             <tbody>{data.recentActions.map((x, i) => <tr key={i}><td>{fmt(x.createdAt)}</td><td>{x.actor}</td><td>{actionTh(x.action)}</td><td>{x.entityType}</td></tr>)}</tbody></table>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }
 
