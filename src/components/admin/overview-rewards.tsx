@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { api } from '@/lib/http-gateway';
-import { Alert, Denied, Drawer, fmt, NoCampaign, ReasonForm, StatusTag, Tag, useAdmin, useLoad } from './ui';
+import { Alert, CampaignLink, Denied, Drawer, fmt, NoCampaign, ReasonForm, StatusTag, Tag, useAdmin, useLoad } from './ui';
 
 /* ───────────────────────── Overview ───────────────────────── */
 interface Dash {
@@ -37,6 +37,7 @@ export function OverviewPage() {
           <button type="button" onClick={reload} disabled={loading}>รีเฟรช</button>
         </div>
       </div>
+      <div className="ad-panel"><CampaignLink slug={campaign.slug} /></div>
       {error ? <Alert kind="bad">{error}</Alert> : null}
       {data && data.limited ? <Alert kind="warn">สิทธิ์ของคุณดูได้แบบจำกัด: เฉพาะจำนวนการรับสิทธิ์</Alert> : null}
       {data && !data.limited ? (

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { api } from '@/lib/http-gateway';
 import type { GatewayError } from '@/lib/types';
+import { campaignBasePath } from '@/lib/short-links';
 import { errorTh, statusTh } from './th';
 
 export interface AdminCampaign { id: string; slug: string; title: string; status: string; roles: string[]; permissions: string[] }
@@ -55,6 +56,27 @@ export const StatusTag = ({ status }: { status: string }) => <Tag kind={STATUS_K
 
 export function Alert({ kind, children }: { kind: 'ok' | 'bad' | 'warn'; children: ReactNode }) {
   return <div className={`ad-alert ${kind}`} role={kind === 'bad' ? 'alert' : 'status'}>{children}</div>;
+}
+
+/** The customer link of a campaign (full address of this site) with a copy button. */
+export function CampaignLink({ slug }: { slug: string }) {
+  const [origin, setOrigin] = useState('');
+  const [note, setNote] = useState('');
+  const box = useRef<HTMLInputElement>(null);
+  useEffect(() => { setOrigin(window.location.origin); }, []);
+  const url = `${origin}${campaignBasePath(slug)}`;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); setNote('คัดลอกแล้ว'); }
+    catch { box.current?.select(); setNote('คัดลอกอัตโนมัติไม่ได้ — เลือกข้อความไว้ให้แล้ว กด Ctrl+C'); }
+    setTimeout(() => setNote(''), 4000);
+  };
+  return (
+    <div className="ad-row" data-testid="campaign-link">
+      <label className="f" style={{ flex: '1 1 320px' }}>ลิงก์กิจกรรมสำหรับลูกค้า<input ref={box} value={url} readOnly onFocus={(e) => e.currentTarget.select()} /></label>
+      <button type="button" onClick={copy} disabled={!origin}>คัดลอกลิงก์</button>
+      <span className="ad-muted" role="status">{note}</span>
+    </div>
+  );
 }
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: readonly (readonly [T, string])[]; value: T; onChange: (t: T) => void }) {
