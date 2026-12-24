@@ -99,6 +99,7 @@ function CustomerDrawer({ id, canAdjust, onClose, onChanged }: { id: string; can
   const { data, error, reload } = useLoad<Detail>(`${base}/customers/${id}`);
   const [total, setTotal] = useState<number | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const [newId, setNewId] = useState('');
   return (
     <Drawer title="ข้อมูลลูกค้า" onClose={onClose}>
       {error ? <Alert kind="bad">{error}</Alert> : null}
@@ -130,6 +131,18 @@ function CustomerDrawer({ id, canAdjust, onClose, onChanged }: { id: string; can
                 </div>
                 <p className="ad-muted">การนำเข้าไฟล์จะไม่เปลี่ยนจำนวนสิทธิ์ที่มีอยู่ การปรับสิทธิ์ทำได้จากหน้านี้เท่านั้น และระบบบันทึกทุกครั้ง</p>
               </ReasonForm>
+              <h3>แก้ไข ID บัญชี</h3>
+              <div data-testid="change-id">
+                <ReasonForm label="ยืนยันการแก้ไข ID" onSubmit={async (reason) => {
+                  await api(`${base}/customers/${id}`, { method: 'PATCH', body: { brandId: newId.trim(), reason } });
+                  setNewId(''); reload(); onChanged();
+                }}>
+                  <div className="ad-form">
+                    <label className="f">ID ใหม่<input value={newId} onChange={(e) => setNewId(e.target.value)} autoComplete="off" maxLength={64} required /></label>
+                  </div>
+                  <p className="ad-muted">เปลี่ยนเฉพาะ ID เบอร์โทร สิทธิ์ และผลการเล่นไม่เปลี่ยน ID ที่เป็นของสมาชิกรายอื่นจะถูกปฏิเสธ แถวที่ส่งเข้าชีตไปแล้วจะยังเป็น ID เดิม</p>
+                </ReasonForm>
+              </div>
             </>
           ) : null}
         </>

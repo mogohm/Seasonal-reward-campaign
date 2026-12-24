@@ -101,3 +101,7 @@ win, no sheet sync, closes at the real start time) is created by `npm run setup:
 ## Adding one member by hand (24 Dec 2026)
 
 Back office → ลูกค้าและการนำเข้า → เพิ่มทีละราย (`POST /api/v1/admin/campaigns/:id/customers`, permission `import.manage`). Phone is required; the ID is optional only in a campaign that verifies by phone. It follows the import rules: it only inserts a new member, and refuses a phone or ID that is already registered (`ALREADY_MEMBER`, `PHONE_ALREADY_MEMBER`, `PHONE_MISMATCH_EXISTING`, `SAME_MOBILE_MULTIPLE_IDS`). A reason is required; the audit entry (`MEMBER_ADDED`) holds no phone number or ID.
+
+## Correcting the ID of an existing member (24 Dec 2026)
+
+Back office → ลูกค้าและการนำเข้า → open the member → แก้ไข ID บัญชี (`PATCH /api/v1/admin/campaigns/:id/customers/:customerId`, permission `eligibility.adjust`). Only the ID changes; phone, chances and results stay. Refused when the ID belongs to another member (`ID_IN_USE`) or the member is also in another campaign (`MEMBER_IN_OTHER_CAMPAIGN`). A reason is required; the audit entry (`MEMBER_ID_CHANGED`) holds masked IDs only. Rows already sent to the marketing sheet keep the old ID.

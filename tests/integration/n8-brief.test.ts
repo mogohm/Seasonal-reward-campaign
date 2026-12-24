@@ -7,7 +7,7 @@ import { verifyCustomer } from '@/server/eligibility/verify';
 import { commitImport, previewImport } from '@/server/imports/service';
 import { exportWinners, SHEET_HEADERS } from '@/server/claims/service';
 import { flushSheetOutbox, sheetSyncStatus } from '@/server/sheets/sync';
-import { addMember } from '@/server/admin-customers';
+import { addMember, changeMemberId, customerDetail } from '@/server/admin-customers';
 import { listRewards, updateReward } from '@/server/rewards/admin';
 import { ownResults } from '@/server/rewards/draw';
 import { drawOnce, errCode, makeAdmin, makeCampaign, makeCustomer as rawCustomer, signIn, snapshot, type TestCampaign } from '../helpers/db';
@@ -441,5 +441,29 @@ describe('verification by phone alone + phone-only member upload', () => {
     // A campaign that verifies by ID needs the ID.
     const other = await makeCampaign();
     expect(await errCode(addMember(await makeAdmin(other, ['OWNER']), { mobile: p3, reason: 'no id' }, 'req'))).toBe('ID_REQUIRED');
+  });
+
+  it('the ID of an existing member can be corrected: phone, chance and result stay; a taken ID or a member shared with another campaign is refused', async () => {
+    const c = await phoneCampaign();
+    const op = await makeAdmin(c, ['OWNER']);
+    const p1 = ph(1), p2 = ph(2);
+    const idA = `A${Math.floor(Math.random() * 1e9)}`, idB = `B${Math.floor(Math.random() * 1e9)}`;
+    const m1 = await addMember(op, { mobile: p1, reason: 'manual add' }, 'req');
+    await addMember(op, { mobile: p2, brandId: idB, reason: 'manual add' }, 'req');
+    expect(await errCode(changeMemberId(op, m1.customerId, { brandId: idB, reason: 'fix' }, 'req'))).toBe('ID_IN_USE');
+    expect(await errCode(changeMemberId(op, m1.customerId, { brandId: '   ', reason: 'fix' }, 'req'))).toBe('INVALID_BRAND_ID');
+    await changeMemberId(op, m1.customerId, { brandId: ` ${idA} `, reason: 'fix' }, 'req');
+    expect(await errCode(changeMemberId(op, m1.customerId, { brandId: idA, reason: 'fix' }, 'req'))).toBe('ID_UNCHANGED');
+    expect(await customerDetail(op, m1.customerId)).toMatchObject({ brandId: idA, mobile: p1, totalChances: 1, usedChances: 0 });
+    expect((await verify(c, '', p1)).remaining).toBe(1);
+    const audit = (await pool().query(`SELECT redacted_changes::text AS t FROM audit_events WHERE campaign_id = $1 AND action = 'MEMBER_ID_CHANGED'`, [c.id])).rows;
+    expect(audit).toHaveLength(1);
+    expect(audit[0].t).not.toContain(idA);
+    // Someone from another campaign's list is not reachable from here, and a shared member is not changed from here.
+    const other = await phoneCampaign();
+    const outsider = await rawCustomer(other);
+    expect(await errCode(changeMemberId(op, outsider.id, { brandId: 'X-1', reason: 'fix' }, 'req'))).toBe('NOT_FOUND');
+    await pool().query(`INSERT INTO eligibilities(campaign_id, customer_id, total_chances) VALUES ($1, $2, 1)`, [other.id, m1.customerId]);
+    expect(await errCode(changeMemberId(op, m1.customerId, { brandId: 'X-2', reason: 'fix' }, 'req'))).toBe('MEMBER_IN_OTHER_CAMPAIGN');
   });
 });

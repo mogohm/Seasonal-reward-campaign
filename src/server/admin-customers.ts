@@ -108,3 +108,29 @@ export async function addMember(ctx: AdminCtx, input: { mobile: string; brandId?
     return { customerId, totalChances: chances, idTyped: typedId !== null };
   });
 }
+
+/**
+ * Changes the account ID of ONE existing member (24 Dec 2026). The phone, chances and results are not touched. Refused when the
+ * ID belongs to someone else, or when the member is also in another campaign (the ID is shared, so it must be changed there on purpose).
+ * The audit entry keeps masked IDs only.
+ */
+export async function changeMemberId(ctx: AdminCtx, customerId: string, input: { brandId: string; reason: string }, requestId: string) {
+  const next = cleanBrandId(input.brandId);
+  if (!next) throw new ApiError(422, 'INVALID_BRAND_ID', 'ID is not valid.');
+  return withTx(async (tx) => {
+    const c = await campaignById(tx, ctx.campaignId, true);
+    if (!c) throw fail(404, 'NOT_FOUND');
+    const cu = (await tx.query<{ brand_id: string }>(
+      `SELECT cu.brand_id FROM customers cu JOIN eligibilities e ON e.customer_id = cu.id AND e.campaign_id = $1 WHERE cu.id = $2 FOR UPDATE OF cu`, [c.id, customerId])).rows[0];
+    if (!cu) throw fail(404, 'NOT_FOUND');
+    if (cu.brand_id === next) throw new ApiError(422, 'ID_UNCHANGED', 'This is already the ID of the member.');
+    const elsewhere = await tx.query(`SELECT 1 FROM eligibilities WHERE customer_id = $1 AND campaign_id <> $2 LIMIT 1`, [customerId, c.id]);
+    if (elsewhere.rowCount) throw new ApiError(409, 'MEMBER_IN_OTHER_CAMPAIGN', 'This member is also in another campaign, so the ID cannot be changed from here.');
+    const taken = await tx.query(`SELECT 1 FROM customers WHERE brand_id = $1 AND id <> $2`, [next, customerId]);
+    if (taken.rowCount) throw new ApiError(409, 'ID_IN_USE', 'This ID already belongs to another member.');
+    await tx.query(`UPDATE customers SET brand_id = $2 WHERE id = $1`, [customerId, next]);
+    await writeAudit(tx, { campaignId: c.id, adminId: ctx.admin.id, roles: ctx.roles, requestId, action: 'MEMBER_ID_CHANGED', entityType: 'eligibility', entityId: customerId,
+      changes: { brandId: { from: maskBrandId(cu.brand_id), to: maskBrandId(next) } }, reason: input.reason });
+    return { customerId, brandId: has(ctx, 'customers.pii') ? next : maskBrandId(next) };
+  });
+}
