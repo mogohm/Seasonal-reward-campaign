@@ -104,11 +104,11 @@ export const bangkokStamp = (d: Date): string => new Date(d.getTime() + 7 * 3_60
 export async function exportWinners(ctx: AdminCtx, f: WinnerFilters, format: 'csv' | 'xlsx', requestId: string, layout: 'full' | 'sheet' = 'full'): Promise<{ body: Buffer; contentType: string; filename: string }> {
   const r = await queryWinners(ctx.campaignId, { ...f, cursor: null }, EXPORT_MAX);
   const sheet = layout === 'sheet';
-  const headers = sheet ? [...SHEET_HEADERS] : ['Reference', 'Brand ID', 'Registered Mobile', 'Outcome', 'Reward', 'Value', 'Claim status', 'Chance no', 'Drawn at (UTC)'];
+  const headers = sheet ? [...SHEET_HEADERS] : ['Reference', 'Brand ID', 'Registered Mobile', 'Nickname', 'Outcome', 'Reward', 'Value', 'Claim status', 'Chance no', 'Drawn at (UTC)'];
   const rows = sheet
     // Oldest first, Thai time, one row per draw. A draw without a prize is listed too (the sheet collects every draw).
     ? [...r.rows].reverse().map((x) => [bangkokStamp(x.created_at), x.brand_id, x.normalized_mobile, x.nickname ?? '', x.outcome === 'COUPON' ? (x.display_value ?? '') : 'ไม่ได้รับรางวัล'])
-    : r.rows.map((x) => [x.reference_id, x.brand_id, x.normalized_mobile, x.outcome, x.reward_name ?? '', x.display_value ?? '', x.claim_status, String(x.chance_no), x.created_at.toISOString()]);
+    : r.rows.map((x) => [x.reference_id, x.brand_id, x.normalized_mobile, x.nickname ?? '', x.outcome, x.reward_name ?? '', x.display_value ?? '', x.claim_status, String(x.chance_no), x.created_at.toISOString()]);
   await writeAudit(pool(), { campaignId: ctx.campaignId, adminId: ctx.admin.id, roles: ctx.roles, requestId, action: 'WINNERS_EXPORTED', entityType: 'export', changes: { rows: rows.length, format, layout, filters: { status: f.status ?? null, rewardId: f.rewardId ?? null, from: f.from ?? null, to: f.to ?? null, hasQuery: Boolean(f.q) } } });
   const stamp = new Date().toISOString().slice(0, 10);
   if (format === 'csv') return { body: Buffer.from(toCsv(headers, rows), 'utf8'), contentType: 'text/csv; charset=utf-8', filename: `${sheet ? 'draw-sheet' : 'winners'}-${stamp}.csv` };

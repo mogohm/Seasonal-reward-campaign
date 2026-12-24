@@ -124,7 +124,7 @@ export function ReasonForm({ label, danger, disabled, onSubmit, children }: { la
         <input value={reason} onChange={(e) => setReason(e.target.value)} minLength={3} maxLength={500} required />
       </label>
       {error ? <Alert kind="bad">{error}</Alert> : null}
-      <div className="ad-row end"><button type="submit" className={danger ? 'danger' : 'primary'} disabled={busy || disabled || reason.trim().length < 3}>{busy ? 'กำลังบันทึก…' : label}</button></div>
+      <div className="ad-row end">{!busy && !disabled && reason.trim().length < 3 ? <span className="ad-muted" data-testid="reason-hint">กรอก “เหตุผล” ด้านบนก่อน จึงจะกดยืนยันได้</span> : null}<button type="submit" className={danger ? 'danger' : 'primary'} disabled={busy || disabled || reason.trim().length < 3}>{busy ? 'กำลังบันทึก…' : label}</button></div>
     </form>
   );
 }

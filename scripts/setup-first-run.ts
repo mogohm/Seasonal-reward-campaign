@@ -8,6 +8,7 @@
 //
 // A database that is not on this computer additionally needs ALLOW_REMOTE_SETUP=I_HAVE_APPROVAL.
 // The password is never printed or written to a file.
+import { isDeepStrictEqual } from 'node:util';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -48,11 +49,14 @@ async function main() {
       // Re-applies wording and display settings from the config file (versioned and audited). Dates, prizes, members, approvals and status are not touched.
       const cur = (existing.config ?? {}) as Record<string, unknown>;
       const copyNow = (cur.copy ?? {}) as Record<string, unknown>;
-      await updateSettings({ admin: owner, campaignId: existing.id, roles: ['OWNER', 'EXPORTER'] }, existing.config_version, {
-        config: { ...cur, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, logoCentered: n8.logoCentered, hideTermsVersion: n8.hideTermsVersion, hideNoRewardDetails: n8.hideNoRewardDetails,
-          verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, copy: { ...n8.copy, disclosure: copyNow.disclosure ?? null } },
-      }, 'set-up sync: wording and display settings from the config file', 'setup');
-      console.log(`[setup] campaign ${n8.slug} wording and display settings re-applied`);
+      const next = { ...cur, brandLogo: n8.brandLogo, brandLogoCompact: n8.brandLogoCompact, logoCentered: n8.logoCentered, hideTermsVersion: n8.hideTermsVersion, hideNoRewardDetails: n8.hideNoRewardDetails,
+        verifyBy: n8.verifyBy, collectNickname: n8.collectNickname, copy: { ...n8.copy, disclosure: copyNow.disclosure ?? null } };
+      // Nothing to change → no new settings version and no audit entry on every deploy.
+      if (isDeepStrictEqual(JSON.parse(JSON.stringify(next)), JSON.parse(JSON.stringify(cur)))) console.log(`[setup] campaign ${n8.slug} wording and display settings already up to date`);
+      else {
+        await updateSettings({ admin: owner, campaignId: existing.id, roles: ['OWNER', 'EXPORTER'] }, existing.config_version, { config: next }, 'set-up sync: wording and display settings from the config file', 'setup');
+        console.log(`[setup] campaign ${n8.slug} wording and display settings re-applied`);
+      }
     } else console.log(`[setup] campaign ${n8.slug} already exists — left untouched`);
     await closePool();
     return;

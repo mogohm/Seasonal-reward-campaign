@@ -331,9 +331,19 @@ describe('dashboard and audit', () => {
     const own = await auditLog(op, {});
     expect(own.scope).toBe('own');
     expect(own.items.map((i) => i.action)).toEqual(['REWARD_UPDATED']);
-    const text = JSON.stringify(all);
+    // Nothing personal is STORED in the trail …
+    const stored = (await pool().query(`SELECT redacted_changes::text || coalesce(reason, '') || coalesce(entity_id, '') AS t FROM audit_events WHERE campaign_id = $1`, [c.id])).rows.map((x) => x.t).join('|');
+    expect(stored).not.toContain(cust.mobile);
+    expect(stored).not.toContain(cust.brandId);
+    // … the member is looked up when the list is read: in full for a role with customers.pii, masked for everyone else.
+    expect(all.items.find((i) => i.action === 'DRAW_COMMITTED')!.member).toMatchObject({ mobile: cust.mobile, brandId: cust.brandId });
+    expect(all.items.find((i) => i.action === 'REWARD_UPDATED')!.member).toBeNull();
+    const seenByAuditor = await auditLog(await makeAdmin(c, ['AUDITOR']), {});
+    expect(seenByAuditor.memberMasked).toBe(true);
+    const text = JSON.stringify(seenByAuditor);
     expect(text).not.toContain(cust.mobile);
     expect(text).not.toContain(cust.brandId);
+    expect(seenByAuditor.items.find((i) => i.action === 'DRAW_COMMITTED')!.member).toMatchObject({ nickname: null });
     expect(all.items.find((i) => i.action === 'REWARD_UPDATED')).toMatchObject({ reason: 'tune', actor: op.admin.subject, roles: 'OPERATION' });
   });
 

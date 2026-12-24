@@ -71,6 +71,15 @@ const CODE_TH: Record<string, string> = {
   NETWORK: 'การเชื่อมต่อขัดข้อง กรุณาลองใหม่',
   INTERNAL: 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง',
 };
+/** Short Thai label for the audit actions people read most. Unknown actions fall back to the code. */
+const ACTION_TH: Record<string, string> = {
+  DRAW_COMMITTED: 'ลูกค้าเปิดของขวัญ', CLAIM_STATUS_CHANGED: 'เปลี่ยนสถานะการรับสิทธิ์', ELIGIBILITY_ADJUSTED: 'ปรับสิทธิ์ลูกค้า', MEMBER_ADDED: 'เพิ่มสมาชิกทีละราย', MEMBER_ID_CHANGED: 'แก้ไข ID สมาชิก',
+  CUSTOMER_PII_VIEWED: 'เปิดดูข้อมูลลูกค้า', WINNER_PII_VIEWED: 'เปิดดูข้อมูลผู้ได้รับรางวัล', CUSTOMER_SEARCH: 'ค้นหาลูกค้า', IMPORT_PREVIEWED: 'ตรวจไฟล์นำเข้า', IMPORT_COMMITTED: 'ยืนยันการนำเข้า',
+  REWARD_CREATED: 'เพิ่มรางวัล', REWARD_UPDATED: 'แก้ไขรางวัล', SETTINGS_UPDATED: 'แก้ไขการตั้งค่า', CAMPAIGN_ACTIVATED: 'เปิดใช้งานแคมเปญ', CAMPAIGN_STATUS_CHANGED: 'เปลี่ยนสถานะแคมเปญ',
+  TERMS_PUBLISHED: 'เผยแพร่เงื่อนไข', WINNERS_EXPORTED: 'ส่งออกรายชื่อ', SHEET_SYNC_RUN: 'ส่งข้อมูลเข้าชีต', ADMIN_LOGIN: 'เข้าสู่ระบบหลังบ้าน', ACCESS_DENIED: 'ถูกปฏิเสธสิทธิ์',
+};
+export const actionTh = (a: string): string => ACTION_TH[a] ?? a;
+
 export function errorTh(code: string | undefined, message: string | undefined): string {
   return (message && MESSAGE_TH[message]) || (code && CODE_TH[code]) || message || 'ทำรายการไม่สำเร็จ';
 }

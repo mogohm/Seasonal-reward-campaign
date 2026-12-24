@@ -43,7 +43,7 @@ export async function listRewards(campaignId: string) {
      FROM rewards r WHERE r.campaign_id = $1 ORDER BY r.created_at, r.id`, [campaignId, parseConfig(c.config).timezone ?? 'Asia/Bangkok']);
   const odds = effectiveOdds(r.rows.map((x) => ({ id: x.id, weight: x.weight, stockRemaining: x.stock_remaining, locked: x.locked, active: x.active, available: availableNow(x) })),
     c.reward_mode === 'ALLOW_NO_REWARD' ? c.no_reward_weight : null, c.redistribution === 'TO_NO_REWARD' ? 'TO_NO_REWARD' : 'RENORMALIZE');
-  return { rewardMode: c.reward_mode, redistribution: c.redistribution, noRewardPercent: odds.noReward, configVersion: c.config_version,
+  return { rewardMode: c.reward_mode, redistribution: c.redistribution, noRewardPercent: odds.noReward, noRewardWeight: c.reward_mode === 'ALLOW_NO_REWARD' ? (c.no_reward_weight ?? 0) : 0, configVersion: c.config_version,
     note: 'Effective % is the chance per draw right now over rewards that can be drawn (active, unlocked, weight>0, stock>0, inside the release window, under today\'s cap). It is not a guaranteed outcome.',
     rewards: r.rows.map((x) => view(x, odds.byReward[x.id] ?? 0)) };
 }

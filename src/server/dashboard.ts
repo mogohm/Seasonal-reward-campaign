@@ -1,4 +1,5 @@
 import 'server-only';
+import { maskBrandId, maskMobile } from '@/lib/phone';
 import { pool } from './db/pool';
 import { has, type AdminCtx } from './auth/admin';
 
@@ -44,10 +45,13 @@ export async function auditLog(ctx: AdminCtx, f: { action?: string | null; actor
   const all = has(ctx, 'audit.viewAll');
   const limit = Math.min(Math.max(f.limit ?? 50, 1), 200);
   const cursor = f.cursor && /^\d{4}-.*\|[0-9a-f-]{36}$/.test(f.cursor) ? f.cursor.split('|') : null;
-  const r = await pool().query<{ id: string; action: string; entityType: string; entityId: string | null; changes: unknown; reason: string | null; createdAt: Date; actor: string | null; roles: string | null; cur: string }>(
+  const r = await pool().query<{ id: string; action: string; entityType: string; entityId: string | null; changes: unknown; reason: string | null; createdAt: Date; actor: string | null; roles: string | null; cur: string; m_mobile: string | null; m_brand: string | null; m_nick: string | null }>(
     `SELECT a.id, a.action, a.entity_type AS "entityType", a.entity_id AS "entityId", a.redacted_changes AS changes, a.reason, a.created_at AS "createdAt",
-            COALESCE(u.auth_subject, 'system/customer') AS actor, a.actor_roles AS roles, to_char(a.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cur
+            COALESCE(u.auth_subject, 'system/customer') AS actor, a.actor_roles AS roles, to_char(a.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cur,
+            cu.normalized_mobile AS m_mobile, cu.brand_id AS m_brand, cu.nickname AS m_nick
      FROM audit_events a LEFT JOIN admin_users u ON u.id = a.admin_id
+       LEFT JOIN draws d ON a.entity_type = 'draw' AND d.campaign_id = a.campaign_id AND d.reference_id = a.entity_id
+       LEFT JOIN customers cu ON cu.id = COALESCE(d.customer_id, CASE WHEN a.entity_type IN ('eligibility', 'customer') AND a.entity_id ~ '^[0-9a-fA-F-]{36}$' THEN a.entity_id::uuid END)
      WHERE a.campaign_id = $1 AND ($2::uuid IS NULL OR a.admin_id = $2) AND ($3::text IS NULL OR a.action = $3) AND ($4::text IS NULL OR u.auth_subject = $4)
        AND ($5::timestamptz IS NULL OR a.created_at >= $5) AND ($6::timestamptz IS NULL OR a.created_at < $6)
        AND ($7::timestamptz IS NULL OR (a.created_at, a.id) < ($7, $8::uuid))
@@ -55,5 +59,10 @@ export async function auditLog(ctx: AdminCtx, f: { action?: string | null; actor
     [ctx.campaignId, all ? null : ctx.admin.id, f.action || null, f.actor?.trim().toLowerCase() || null, f.from || null, f.to || null, cursor?.[0] ?? null, cursor?.[1] ?? null, limit + 1]);
   const page = r.rows.slice(0, limit);
   const last = page[page.length - 1];
-  return { scope: all ? 'all' : 'own', items: page.map(({ cur: _cur, ...rest }) => rest), nextCursor: r.rows.length > limit && last ? `${last.cur}|${last.id}` : null };
+  // The member an entry is about is looked up when the list is read and is never written into the trail itself.
+  // Full phone / ID only with customers.pii; everyone else gets the masked form. The nickname is shown only with customers.pii.
+  const full = has(ctx, 'customers.pii');
+  return { scope: all ? 'all' : 'own', memberMasked: !full,
+    items: page.map(({ cur: _cur, m_mobile, m_brand, m_nick, ...rest }) => ({ ...rest,
+      member: m_mobile && m_brand ? { mobile: full ? m_mobile : maskMobile(m_mobile), brandId: full ? m_brand : maskBrandId(m_brand), nickname: full ? m_nick : null } : null })), nextCursor: r.rows.length > limit && last ? `${last.cur}|${last.id}` : null };
 }

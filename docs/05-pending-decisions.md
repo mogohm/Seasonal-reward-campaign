@@ -135,3 +135,10 @@ and conditions buttons; earlier result shown again with "already took part".
   mitigations: docs/22-phone-only-members.md. Needs sign-off by the campaign approver before production activation.
 - Open: which deposits count as "through Line official"; what to do with the 349 non-mobile usernames; how a later
   nickname / ID list would be merged.
+
+## 24 Dec 2026 — owner requests after go-live (N8TH Secret Santa)
+
+- **Audit list shows who an entry is about.** The owner asked to see the phone and name next to each entry. The trail itself still stores no phone number or ID; the member is looked up when the list is read. Full phone / ID / nickname only for a role with `customers.pii`; other roles see the masked form and no nickname. This narrows "personal data in the audit list is hidden" to "not stored, and hidden from roles without `customers.pii`".
+- **Winners export (full layout) has a Nickname column** after the phone.
+- **Rewards page:** "chance by weight %" column and a "wanted chance (%)" field that computes the integer weight; the server still stores weights only.
+- **Set-up sync** writes no settings version when nothing changed.

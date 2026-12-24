@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { api } from '@/lib/http-gateway';
 import { Alert, Denied, Drawer, fmt, NoCampaign, ReasonForm, StatusTag, Tabs, useAdmin, useLoad } from './ui';
-import { ROLE_TH, statusTh } from './th';
+import { actionTh, ROLE_TH, statusTh } from './th';
 
 /* ───────────────────────── Winners & Claims ───────────────────────── */
 interface Winner { reference: string; brandId: string; mobile: string; outcome: string; claimStatus: string; rewardName: string | null; displayValue: string | null; chanceNo: number; createdAt: string }
@@ -178,7 +178,12 @@ function AuditLog() {
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(filters)) if (v) qs.set(k, v);
   if (cursor) qs.set('cursor', cursor);
-  const { data, error } = useLoad<{ scope: string; nextCursor: string | null; items: { id: string; action: string; entityType: string; entityId: string | null; changes: unknown; reason: string | null; createdAt: string; actor: string; roles: string | null }[] }>(`${base}/audit?${qs}`);
+  const { data, error } = useLoad<{ scope: string; nextCursor: string | null; items: { id: string; action: string; entityType: string; entityId: string | null; changes: unknown; reason: string | null; createdAt: string; actor: string; roles: string | null; member: { mobile: string; brandId: string; nickname: string | null } | null }[]; memberMasked?: boolean }>(`${base}/audit?${qs}`);
+  const outcome = (a: { action: string; changes: unknown }): string | null => {
+    if (a.action !== 'DRAW_COMMITTED' || !a.changes || typeof a.changes !== 'object') return null;
+    const o = (a.changes as { outcome?: unknown }).outcome;
+    return o === 'COUPON' ? 'ได้รางวัล' : o === 'NO_REWARD' ? 'ไม่ได้รางวัล' : null;
+  };
   return (
     <div className="ad-panel">
       <form className="ad-row" onSubmit={(e: FormEvent) => { e.preventDefault(); setCursor(null); setFilters({ action: form.action.trim(), actor: form.actor.trim() }); }}>
@@ -186,13 +191,13 @@ function AuditLog() {
         <label className="f">บัญชีผู้ทำรายการ<input value={form.actor} onChange={(e) => setForm({ ...form, actor: e.target.value })} /></label>
         <button type="submit" className="primary">กรอง</button>
       </form>
-      <p className="ad-muted">{data?.scope === 'all' ? 'แสดงทุกรายการของแคมเปญนี้' : 'แสดงเฉพาะรายการของคุณ'} ข้อมูลส่วนบุคคลในรายการถูกปิดบัง รายการไม่สามารถแก้ไขหรือลบได้</p>
+      <p className="ad-muted">{data?.scope === 'all' ? 'แสดงทุกรายการของแคมเปญนี้' : 'แสดงเฉพาะรายการของคุณ'} คอลัมน์ “ลูกค้า” บอกว่ารายการนั้นเป็นของใคร {data?.memberMasked ? '(ปิดบังบางส่วนตามสิทธิ์ของคุณ)' : '(แสดงเต็มตามสิทธิ์ของคุณ)'} ตัวประวัติเองไม่เก็บเบอร์หรือ ID ไว้ รายการไม่สามารถแก้ไขหรือลบได้</p>
       {error ? <Alert kind="bad">{error}</Alert> : null}
       <div className="ad-scroll">
         <table>
-          <thead><tr><th>เวลา</th><th>ผู้ทำรายการ (สิทธิ์)</th><th>การกระทำ</th><th>ข้อมูลที่เกี่ยวข้อง</th><th>เหตุผล</th><th>การเปลี่ยนแปลง (ปิดบังข้อมูลแล้ว)</th></tr></thead>
+          <thead><tr><th>เวลา</th><th>ผู้ทำรายการ (สิทธิ์)</th><th>การกระทำ</th><th>ลูกค้า</th><th>ข้อมูลที่เกี่ยวข้อง</th><th>เหตุผล</th><th>การเปลี่ยนแปลง (ปิดบังข้อมูลแล้ว)</th></tr></thead>
           <tbody>{data?.items.map((a) => (
-            <tr key={a.id}><td style={{ whiteSpace: 'nowrap' }}>{fmt(a.createdAt)}</td><td>{a.actor}{a.roles ? ` (${a.roles})` : ''}</td><td>{a.action}</td><td>{a.entityType}{a.entityId ? `: ${a.entityId}` : ''}</td><td>{a.reason ?? '—'}</td><td><pre>{JSON.stringify(a.changes)}</pre></td></tr>
+            <tr key={a.id}><td style={{ whiteSpace: 'nowrap' }}>{fmt(a.createdAt)}</td><td>{a.actor}{a.roles ? ` (${a.roles})` : ''}</td><td><b>{actionTh(a.action)}</b>{outcome(a) ? <> — {outcome(a)}</> : null}<br /><span className="ad-muted">{a.action}</span></td><td data-testid="audit-member" style={{ whiteSpace: 'nowrap' }}>{a.member ? <>{a.member.mobile}{a.member.nickname ? <><br />{a.member.nickname}</> : null}<br /><span className="ad-muted">ID {a.member.brandId}</span></> : '—'}</td><td>{a.entityType}{a.entityId ? `: ${a.entityId}` : ''}</td><td>{a.reason ?? '—'}</td><td><pre>{JSON.stringify(a.changes)}</pre></td></tr>
           ))}</tbody>
         </table>
       </div>
