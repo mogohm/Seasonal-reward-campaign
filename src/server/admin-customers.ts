@@ -83,7 +83,9 @@ export async function addMember(ctx: AdminCtx, input: { mobile: string; brandId?
     const cfg = parseConfig(c.config);
     const phoneOnly = cfg.verifyBy === 'PHONE';
     if (!typedId && !phoneOnly) throw new ApiError(422, 'ID_REQUIRED', 'This campaign needs an ID for every member.');
-    const brandId = typedId ?? phoneMemberId(mobile);
+    // Phone campaign, no ID typed: the phone is the member, so a phone the system already knows (one record) is reused as it is.
+    const known = !typedId && phoneOnly ? (await tx.query<{ brand_id: string }>(`SELECT brand_id FROM customers WHERE normalized_mobile = $1 LIMIT 2`, [mobile])).rows : [];
+    const brandId = typedId ?? (known.length === 1 ? known[0]!.brand_id : phoneMemberId(mobile));
     const chances = input.totalChances ?? cfg.defaultChances ?? null;
     if (chances === null) throw new ApiError(422, 'CHANCES_REQUIRED', 'Number of chances is required (the campaign has no default).');
     if (chances < (cfg.importPolicy?.allowZeroChances ? 0 : 1)) throw new ApiError(422, 'CHANCES_REQUIRED', 'Number of chances must be at least 1.');

@@ -6,8 +6,8 @@ import { Alert, Denied, Drawer, fmt, NoCampaign, ReasonForm, StatusTag, Tabs, us
 import { actionTh, ROLE_TH, statusTh } from './th';
 
 /* ───────────────────────── Winners & Claims ───────────────────────── */
-interface Winner { reference: string; brandId: string; mobile: string; outcome: string; claimStatus: string; rewardName: string | null; displayValue: string | null; chanceNo: number; createdAt: string }
-interface WinnerDetail { masked: boolean; reference: string; brandId: string; mobile: string; outcome: string; claimStatus: string; reward: { name: string; displayValue: string; conditions: string } | null; termsVersion: string | null;
+interface Winner { reference: string; brandId: string; mobile: string; nickname: string | null; outcome: string; claimStatus: string; rewardName: string | null; displayValue: string | null; chanceNo: number; createdAt: string }
+interface WinnerDetail { masked: boolean; reference: string; brandId: string; mobile: string; nickname: string | null; outcome: string; claimStatus: string; reward: { name: string; displayValue: string; conditions: string } | null; termsVersion: string | null;
   chanceNo: number; createdAt: string; version: number; allowedTransitions: string[]; history: { from: string; to: string; reason: string; at: string; actor: string }[] }
 
 interface SheetStatus { enabled: boolean; configured: boolean; pending: number; sent: number; failedAttempts: number; lastError: string | null; lastSentAt: string | null }
@@ -79,10 +79,10 @@ export function WinnersPage() {
         {error ? <Alert kind="bad">{error}</Alert> : null}
         <div className="ad-scroll">
           <table>
-            <thead><tr><th>เลขอ้างอิง</th><th>Brand ID</th><th>เบอร์มือถือ</th><th>ผล</th><th>การรับสิทธิ์</th><th>เวลาที่สุ่ม</th></tr></thead>
+            <thead><tr><th>เลขอ้างอิง</th><th>Brand ID</th><th>เบอร์มือถือ</th><th>Nickname</th><th>ผล</th><th>การรับสิทธิ์</th><th>เวลาที่สุ่ม</th></tr></thead>
             <tbody>{data?.items.map((w) => (
               <tr key={w.reference} className="click" tabIndex={0} onClick={() => setOpen(w.reference)} onKeyDown={(e) => { if (e.key === 'Enter') setOpen(w.reference); }}>
-                <td>{w.reference}</td><td>{w.brandId}</td><td>{w.mobile}</td><td>{w.outcome === 'COUPON' ? `${w.rewardName} ${w.displayValue}` : 'ไม่ได้รางวัล'}</td><td><StatusTag status={w.claimStatus} /></td><td>{fmt(w.createdAt)}</td>
+                <td>{w.reference}</td><td>{w.brandId}</td><td>{w.mobile}</td><td data-testid="winner-nickname">{w.nickname ?? '—'}</td><td>{w.outcome === 'COUPON' ? `${w.rewardName} ${w.displayValue}` : 'ไม่ได้รางวัล'}</td><td><StatusTag status={w.claimStatus} /></td><td>{fmt(w.createdAt)}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -124,7 +124,7 @@ function WinnerDrawer({ reference, onClose, onChanged }: { reference: string; on
         <>
           {data.masked ? <Alert kind="warn">ข้อมูลระบุตัวตนถูกปิดบังตามสิทธิ์ของคุณ</Alert> : <Alert kind="ok">แสดงข้อมูลระบุตัวตนเต็มเพื่อการตรวจสอบ ระบบบันทึกการเปิดดูนี้</Alert>}
           <dl className="ad-dl">
-            <dt>เลขอ้างอิง</dt><dd><b>{data.reference}</b></dd><dt>Brand ID</dt><dd>{data.brandId}</dd><dt>เบอร์มือถือที่ลงทะเบียน</dt><dd>{data.mobile}</dd>
+            <dt>เลขอ้างอิง</dt><dd><b>{data.reference}</b></dd><dt>Brand ID</dt><dd>{data.brandId}</dd><dt>เบอร์มือถือที่ลงทะเบียน</dt><dd>{data.mobile}</dd><dt>Nickname</dt><dd>{data.nickname ?? '—'}</dd>
             <dt>ผล</dt><dd>{data.reward ? `${data.reward.name} — ${data.reward.displayValue}` : 'ไม่ได้รางวัล'}</dd>
             {data.reward ? <><dt>เงื่อนไข</dt><dd>{data.reward.conditions}</dd></> : null}
             <dt>เวลาที่สุ่ม</dt><dd>{fmt(data.createdAt)} (สิทธิ์ครั้งที่ {data.chanceNo}, เงื่อนไขเวอร์ชัน {data.termsVersion ?? '—'})</dd><dt>สถานะการรับสิทธิ์</dt><dd><StatusTag status={data.claimStatus} /></dd>

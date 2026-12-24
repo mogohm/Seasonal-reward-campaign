@@ -438,6 +438,12 @@ describe('verification by phone alone + phone-only member upload', () => {
     const audit = (await pool().query(`SELECT redacted_changes::text AS t FROM audit_events WHERE campaign_id = $1 AND action = 'MEMBER_ADDED'`, [c.id])).rows;
     expect(audit).toHaveLength(2);
     for (const a of audit) { expect(a.t).not.toContain(p1); expect(a.t).not.toContain(p2); expect(a.t).not.toContain(id2); }
+    // A phone the system already knows (here: with an ID, from the first campaign) joins another phone campaign without retyping the ID.
+    const second = await phoneCampaign();
+    const op2 = await makeAdmin(second, ['OWNER']);
+    await addMember(op2, { mobile: p2, reason: 'same person, second campaign' }, 'req');
+    expect(Number((await pool().query(`SELECT count(*) AS n FROM customers WHERE normalized_mobile = $1`, [p2])).rows[0].n)).toBe(1);
+    expect((await verify(second, '', p2)).remaining).toBe(1);
     // A campaign that verifies by ID needs the ID.
     const other = await makeCampaign();
     expect(await errCode(addMember(await makeAdmin(other, ['OWNER']), { mobile: p3, reason: 'no id' }, 'req'))).toBe('ID_REQUIRED');

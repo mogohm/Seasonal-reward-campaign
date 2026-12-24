@@ -50,7 +50,9 @@ export async function listWinners(ctx: AdminCtx, f: WinnerFilters) {
   return {
     masked: true, // the list is always masked; full values appear only in the audited detail view
     canSeeDetailPii: full,
-    items: page.map((x) => ({ reference: x.reference_id, brandId: maskBrandId(x.brand_id), mobile: maskMobile(x.normalized_mobile), outcome: x.outcome, claimStatus: x.claim_status,
+    items: page.map((x) => ({ reference: x.reference_id, brandId: maskBrandId(x.brand_id), mobile: maskMobile(x.normalized_mobile),
+      // The nickname is the name the member typed; shown only to roles that may see winner details in full.
+      nickname: full ? x.nickname : null, outcome: x.outcome, claimStatus: x.claim_status,
       rewardId: x.reward_id, rewardName: x.reward_name, displayValue: x.display_value, chanceNo: x.chance_no, createdAt: x.created_at, version: x.version })),
     nextCursor: r.rows.length > limit && last ? `${last.cur}|${last.id}` : null,
   };
@@ -69,7 +71,7 @@ export async function winnerDetail(ctx: AdminCtx, reference: string) {
      FROM claims_history h JOIN admin_users u ON u.id = h.admin_id WHERE h.draw_id = $1 ORDER BY h.created_at`, [x.id]);
   await writeAudit(pool(), { campaignId: ctx.campaignId, adminId: ctx.admin.id, roles: ctx.roles, action: full ? 'WINNER_PII_VIEWED' : 'WINNER_VIEWED', entityType: 'draw', entityId: x.reference_id });
   return {
-    masked: !full, reference: x.reference_id, brandId: full ? x.brand_id : maskBrandId(x.brand_id), mobile: full ? x.normalized_mobile : maskMobile(x.normalized_mobile),
+    masked: !full, reference: x.reference_id, brandId: full ? x.brand_id : maskBrandId(x.brand_id), mobile: full ? x.normalized_mobile : maskMobile(x.normalized_mobile), nickname: full ? (x.nickname as string | null) : null,
     outcome: x.outcome, claimStatus: x.claim_status, reward: x.outcome === 'COUPON' ? { name: x.reward_snapshot.name, displayValue: x.reward_snapshot.displayValue, conditions: x.reward_snapshot.conditions } : null,
     termsVersion: x.reward_snapshot.termsVersion ?? null, chanceNo: x.chance_no, createdAt: x.created_at, version: x.version, configVersion: x.config_version,
     allowedTransitions: (TRANSITIONS[x.claim_status] ?? []).filter((t) => (t === 'CANCELLED' ? has(ctx, 'claims.cancel') : has(ctx, 'claims.update'))),
