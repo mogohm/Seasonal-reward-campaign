@@ -1,3 +1,6 @@
 {
-  "buildCommand": "node scripts/deploy-prepare.mjs && npm run build"
+  "buildCommand": "node scripts/deploy-prepare.mjs && npm run build",
+  "regions": [
+    "sin1"
+  ]
 }

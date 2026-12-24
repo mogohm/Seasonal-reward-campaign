@@ -13,6 +13,14 @@ if (process.env.VERCEL_ENV !== 'production') { console.log('[deploy-prepare] not
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) { console.log('[deploy-prepare] no DATABASE_URL — skipped'); process.exit(0); }
 
+// Where the database lives, so the functions can be placed next to it (vercel.json "regions"). Only the cloud region
+// label and whether the pooled address is in use are printed: never the host, user or password.
+try {
+  const runtimeHost = new URL(process.env.DATABASE_URL ?? url).hostname;
+  const region = /\.([a-z]{2}-[a-z]+-\d)\./.exec(runtimeHost)?.[1] ?? 'unknown';
+  console.log(`[deploy-prepare] database region: ${region}; pooled address at runtime: ${runtimeHost.includes('-pooler') ? 'yes' : 'no'}`);
+} catch { console.log('[deploy-prepare] database region: unreadable'); }
+
 if (process.env.ALLOW_REMOTE_MIGRATE === 'I_HAVE_APPROVAL') {
   const c = new pg.Client({ connectionString: url });
   await c.connect();
