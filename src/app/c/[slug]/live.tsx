@@ -6,6 +6,7 @@ import { FlowProvider, type Step } from '@/components/campaign/flow';
 import { LandingScreen, TermsScreen, VerifyScreen } from '@/components/campaign/screens-entry';
 import { CouponScreen, GiftsScreen, OpeningScreen, ResultScreen } from '@/components/campaign/screens-draw';
 import { httpGateway } from '@/lib/http-gateway';
+import { campaignBasePath } from '@/lib/short-links';
 import type { PublicCampaign } from '@/lib/types';
 import type { ThemeManifest } from '@/themes/registry';
 
@@ -14,7 +15,7 @@ export function LiveProvider({ campaign, theme, children }: { campaign: PublicCa
   const router = useRouter();
   const gateway = useMemo(() => httpGateway(campaign.slug), [campaign.slug]);
   const go = useCallback((step: Step, opts?: { replace?: boolean }) => {
-    const url = `/c/${campaign.slug}${step === 'landing' ? '' : `/${step}`}`;
+    const url = `${campaignBasePath(campaign.slug)}${step === 'landing' ? '' : `/${step}`}`;
     if (opts?.replace) router.replace(url); else router.push(url);
   }, [router, campaign.slug]);
   return <FlowProvider campaign={campaign} theme={theme} gateway={gateway} go={go} simulationLabel={null}>{children}</FlowProvider>;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/http-gateway';
+import { campaignBasePath } from '@/lib/short-links';
 import { Alert, Denied, fmt, NoCampaign, ReasonForm, StatusTag, Tabs, Tag, useAdmin, useLoad } from './ui';
 import { detailTh, readinessTh, statusTh } from './th';
 
@@ -82,7 +83,7 @@ export function SettingsPage() {
           <ReasonForm label="บันทึกการตั้งค่าทั่วไป" disabled={!canEdit} onSubmit={(r) => save({ title: d.title, startAt: d.startAt, endAtExclusive: d.endAtExclusive, config: { copy: d.config.copy ?? null } }, r)}>
             <div className="ad-form">
               {text('ชื่อแคมเปญ', d.title, (v) => setD({ ...d, title: v }))}
-              <label className="f">ลิงก์สำหรับลูกค้า<input value={`/c/${s.slug}`} readOnly /></label>
+              <label className="f">ลิงก์สำหรับลูกค้า<input value={campaignBasePath(s.slug)} readOnly /></label>
               <label className="f">เริ่ม (เวลา Asia/Bangkok)<input type="datetime-local" value={toLocal(d.startAt)} onChange={(e) => setD({ ...d, startAt: fromLocal(e.target.value) })} disabled={!canEdit} /></label>
               <label className="f">สิ้นสุด ไม่รวมเวลานั้น (เวลา Asia/Bangkok)<input type="datetime-local" value={toLocal(d.endAtExclusive)} onChange={(e) => setD({ ...d, endAtExclusive: fromLocal(e.target.value) })} disabled={!canEdit} /></label>
               {text('บรรทัดเล็กเหนือชื่อแคมเปญ', d.config.copy?.eyebrow, (v) => copy('eyebrow', v), { wide: true })}

@@ -5,6 +5,12 @@
 const target = process.env.APP_TARGET === 'demo' ? 'demo' : 'production';
 const dev = process.env.NODE_ENV !== 'production';
 
+// Short customer links (24 Dec 2026): SHORT_LINKS="rewards=n8th-secret-santa" serves that campaign at /rewards
+// (and its steps at /rewards/<step>). Nothing is short-linked unless the variable is set; /c/<slug> keeps working.
+const RESERVED = new Set(['admin', 'api', 'c', 'themes', '_next']);
+const shortLinks = target === 'demo' ? [] : (process.env.SHORT_LINKS ?? '').split(',').map((p) => p.trim().split('='))
+  .filter(([path, slug]) => /^[a-z0-9-]{2,40}$/.test(path ?? '') && /^[a-z0-9-]{2,80}$/.test(slug ?? '') && !RESERVED.has(path));
+
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
@@ -37,12 +43,19 @@ const nextConfig = {
   devIndicators: false, // no framework badge on screen while developing (it showed up in recorded videos)
   reactStrictMode: true,
   serverExternalPackages: ['pg', 'exceljs'],
-  env: { NEXT_PUBLIC_APP_TARGET: target },
+  env: { NEXT_PUBLIC_APP_TARGET: target, NEXT_PUBLIC_SHORT_LINKS: shortLinks.map((p) => p.join('=')).join(',') },
+  async rewrites() {
+    return shortLinks.flatMap(([path, slug]) => [
+      { source: `/${path}`, destination: `/c/${slug}` },
+      { source: `/${path}/:step`, destination: `/c/${slug}/:step` },
+    ]);
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
       // PII-bearing surfaces must never be cached by browsers or intermediaries.
       { source: '/c/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
+      ...shortLinks.map(([path]) => ({ source: `/${path}/:path*`, headers: [{ key: 'Cache-Control', value: 'no-store' }] })),
       { source: '/admin/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
       { source: '/api/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
       { source: '/themes/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },

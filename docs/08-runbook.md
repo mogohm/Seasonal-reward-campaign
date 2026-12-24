@@ -60,6 +60,7 @@ Steps:
 2. **Production target**: `npm ci && npm run build && npm run verify:artifact` (the check needs both artifacts; build
    the demo too or run the check in CI where both exist). Run `npm run start` (or the platform equivalent) with
    `APP_ENV=production`, `DATABASE_URL`, `AUTH_SECRET` (≥ 32 random chars), `APP_BASE_URL=https://<public host>`.
+   Optional: `SHORT_LINKS=rewards=<campaign slug>` serves that campaign at `/rewards` (read at build time; `/c/<slug>` keeps working).
    Do not set any `DEMO_*` variable here.
 3. **Hosts**: serve the customer site on the public host. Expose `/admin` and `/api/v1/admin` only on an internal
    hostname or behind the corporate network/VPN. The reverse proxy must set `x-forwarded-for` itself and terminate TLS.
