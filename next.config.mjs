@@ -44,6 +44,10 @@ const nextConfig = {
   reactStrictMode: true,
   serverExternalPackages: ['pg', 'exceljs'],
   env: { NEXT_PUBLIC_APP_TARGET: target, NEXT_PUBLIC_SHORT_LINKS: shortLinks.map((p) => p.join('=')).join(',') },
+  // The site root goes to the first short link, when one is configured (temporary redirect: it follows the setting).
+  async redirects() {
+    return shortLinks.length ? [{ source: '/', destination: `/${shortLinks[0][0]}`, permanent: false }] : [];
+  },
   async rewrites() {
     return shortLinks.flatMap(([path, slug]) => [
       { source: `/${path}`, destination: `/c/${slug}` },
