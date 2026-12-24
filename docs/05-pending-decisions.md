@@ -142,3 +142,5 @@ and conditions buttons; earlier result shown again with "already took part".
 - **Winners export (full layout) has a Nickname column** after the phone.
 - **Rewards page:** "chance by weight %" column and a "wanted chance (%)" field that computes the integer weight; the server still stores weights only.
 - **Set-up sync** writes no settings version when nothing changed.
+- **Hosting and limits (owner request, traffic above the approved peak).** Functions run in Singapore next to the database (`vercel.json`). The sheet sender runs one at a time per server instance. The owner approved raising the per-IP verification limit on the live site from 30 to 200 per 10 minutes (`VERIFY_RATE_IP_MAX=200` in the hosting settings; the default in code and `.env.example` stays 30) because members on one mobile carrier share addresses; the per-phone limit (8) and per-session limit (10) are unchanged.
+- **Back office colours** follow the campaign theme; the overview page was redesigned (same figures).
