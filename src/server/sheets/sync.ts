@@ -70,6 +70,29 @@ export async function flushSheetOutbox(campaignId: string, fetcher: typeof fetch
   });
 }
 
+/**
+ * Used after a draw. At most one sender runs per server instance and campaign: under load a sender per draw would
+ * each hold a database connection for the seconds the sheet takes to answer. A draw that arrives while a sender is
+ * running asks for one more pass, so its row is picked up as soon as the current batch is done.
+ */
+const senders = new Map<string, { again: boolean }>();
+export function flushSheetOutboxSoon(campaignId: string): Promise<void> {
+  const running = senders.get(campaignId);
+  if (running) { running.again = true; return Promise.resolve(); }
+  const state = { again: false };
+  senders.set(campaignId, state);
+  return (async () => {
+    try {
+      for (let pass = 0; pass < 20; pass++) {
+        state.again = false;
+        const r = await flushSheetOutbox(campaignId);
+        if (!r.configured || r.failed > 0 || (r.sent === 0 && !state.again)) break;
+      }
+    } catch { /* rows stay queued for the next draw or the admin "send now" button */ }
+    finally { senders.delete(campaignId); }
+  })();
+}
+
 /** Admin "send now": drains the queue batch by batch (bounded) and records who did it. */
 export async function resendSheetOutbox(ctx: AdminCtx, requestId: string): Promise<{ configured: boolean; sent: number; failed: number }> {
   let sent = 0, failed = 0, configured = true;
